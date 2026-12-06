@@ -1,0 +1,42 @@
+/* VERDIKT Check – website: "Nézd meg élőben" – three real videos (a screen recording from the app and two phone
+   videos of real checks). Uses the colours and fonts of site.css. */
+.rvid-grid{display:grid;gap:22px;align-items:start}
+.rvid-side{display:grid;gap:22px}
+.rvid{margin:0}
+.rvid-box{position:relative;overflow:hidden;background:#07080A;border:1px solid var(--line2,rgba(255,255,255,.14));box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.rvid-box video{display:block;width:100%;height:100%;object-fit:cover}
+.rvid-wide .rvid-box{border-radius:20px;aspect-ratio:16/9}
+.rvid-wide .rvid-box::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.36),transparent 26%,transparent 70%,rgba(0,0,0,.45))}
+/* the app recording sits in a phone */
+.rvid-phone{display:flex;flex-direction:column;align-items:center}
+.rvid-phone .rvid-frame{position:relative;width:min(74vw,290px);padding:9px;border-radius:36px;background:linear-gradient(160deg,#2A2D35,#121419);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(200,240,74,.14)}
+.rvid-phone .rvid-box{border-radius:28px;aspect-ratio:432/712;border:0;box-shadow:none}
+.rvid-live{position:absolute;z-index:2;left:12px;top:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(11,12,15,.74);border:1px solid rgba(255,255,255,.14);font:700 11.5px/1 var(--f-m,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.rvid-live i{width:8px;height:8px;border-radius:50%;background:#FF5A4E;box-shadow:0 0 10px #FF5A4E;animation:rvidRec 1.6s ease-in-out infinite}
+@keyframes rvidRec{50%{opacity:.35}}
+.rvid-len{position:absolute;z-index:2;right:12px;top:12px;padding:6px 9px;border-radius:9px;background:rgba(11,12,15,.74);font:700 12px/1 var(--f-m,ui-monospace,monospace);color:var(--fg2,#C3C7CE)}
+.rvid-hit{position:absolute;z-index:2;left:12px;bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 13px 9px 10px;border-radius:14px;background:var(--lime,#C8F04A);color:var(--ink,#0B0C0F);font:900 16px/1 var(--f-d,system-ui,sans-serif);letter-spacing:.02em;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 40px rgba(200,240,74,.45);opacity:0;transform:translateY(10px) scale(.9);transition:opacity .25s ease,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.rvid-hit svg{width:18px;height:18px}
+.rvid-hit.on{opacity:1;transform:none}
+.rvid-phone .rvid-hit{left:50%;bottom:22px;transform:translate(-50%,10px) scale(.9);white-space:nowrap}
+.rvid-phone .rvid-hit.on{transform:translate(-50%,0)}
+.rvid-play{position:absolute;z-index:3;inset:0;display:none;align-items:center;justify-content:center;border:0;background:rgba(0,0,0,.3);cursor:pointer}
+.rvid-play span{width:62px;height:62px;border-radius:50%;background:var(--lime,#C8F04A);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.rvid-play svg{width:24px;height:24px;margin-left:4px;color:var(--ink,#0B0C0F)}
+.rvid.paused .rvid-play{display:flex}
+.rvid-fs{position:absolute;z-index:4;right:10px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(11,12,15,.66);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rvid-fs svg{width:19px;height:19px}
+.rvid-phone .rvid-fs{top:10px;bottom:auto;width:40px;height:40px}
+.rvid-bar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
+.rvid-bar i{display:block;height:100%;width:0;background:var(--lime,#C8F04A)}
+.rvid figcaption{padding:12px 4px 0}
+.rvid-phone figcaption{max-width:340px;text-align:center}
+.rvid figcaption b{display:block;font:800 19px/1.25 var(--f-d,system-ui,sans-serif);color:var(--fg,#F4F5F2)}
+.rvid figcaption span{display:block;margin-top:4px;font-size:16px;line-height:1.5;color:var(--fg2,#C3C7CE)}
+.rvid-note{display:flex;gap:10px;align-items:flex-start;margin:26px 0 0;font-size:15px;line-height:1.5;color:var(--muted,#8E939C)}
+.rvid-note svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--amber,#FFB020)}
+@media (min-width:900px){
+  .rvid-grid{grid-template-columns:auto 1fr;gap:40px}
+  .rvid-phone .rvid-frame{width:300px}
+}
+@media (prefers-reduced-motion:reduce){.rvid-live i{animation:none}.rvid-hit{transition:none}}
