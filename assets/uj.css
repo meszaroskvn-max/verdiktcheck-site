@@ -127,7 +127,7 @@ html.js:not(.rm) .state span{opacity:clamp(.13,calc(var(--p,0) * 3.4 - var(--i) 
 .num b{display:block;font:900 clamp(64px,21vw,148px)/.9 var(--f-d);letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .num .nl{display:block;font:800 clamp(14px,4.4vw,17px)/1.2 var(--f-d);margin-top:8px;overflow-wrap:break-word}
 .num small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:6px}
-@media (min-width:900px){.num-grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){.num-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px}.num b{font-size:clamp(72px,8vw,120px)}}
 
 /* 4–6. step scenes: text + phone */
 .split{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;gap:28px;align-items:center}
