@@ -22,6 +22,8 @@
   --vh:100vh;
 }
 @supports (height:100svh){:root{--vh:100svh}}
+/* scroll progress: written by JS only on the elements that move, and not passed down to their children */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 8px)}
 body{background:var(--ink);color:var(--fg);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -108,7 +110,7 @@ html[lang="en"] .hero-t{font-size:min(13.6vw,140px)}
 .hero .fine{margin-top:14px}
 .hero-ph{margin-top:36px;z-index:2}
 .hero-bg{position:absolute;left:0;right:0;bottom:12%;z-index:1;display:flex;justify-content:center;pointer-events:none}
-.mega{display:block;font:900 min(25vw,42vh)/.8 var(--f-d);letter-spacing:-.045em;white-space:nowrap;padding:.06em .04em;
+.mega{display:block;font:900 min(23vw,42vh)/.8 var(--f-d);letter-spacing:-.045em;white-space:nowrap;padding:.06em .04em;
   background:linear-gradient(180deg,#E2FF7A 0%,#C8F04A 40%,rgba(200,240,74,.16) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-glow{--gs:min(150vw,1100px);top:auto;bottom:-30%;margin-top:0;opacity:.8}
 /* static (no motion): the phone stands in front of the word */
@@ -116,10 +118,11 @@ html[lang="en"] .hero-t{font-size:min(13.6vw,140px)}
 html.js:not(.rm) .hero{overflow:visible}
 html.js:not(.rm) .hero-copy{padding-top:calc(var(--hdr) + 24px);transform:translate3d(0,calc(var(--p,0) * -30 * var(--vh) / 100),0);opacity:calc(1 - var(--p,0) * 2.4)}
 html.js:not(.rm) .hero-copy:focus-within{opacity:1;transform:none}
-html.js:not(.rm) .hero .stage{--q:min(1,var(--p,0) * 1.25);--m0:.42}
+html.js:not(.rm) .hero .stage{--m0:.42}
+html.js:not(.rm) .hero-bg,html.js:not(.rm) .hero-glow,html.js:not(.rm) .hero-ph,html.js:not(.rm) .hero-ph .phone{--q:min(1,var(--p,0) * 1.25)}
 html.js:not(.rm) .hero-bg{inset:0;bottom:auto;height:100%;align-items:center;
   opacity:calc(var(--m0) + var(--p,0) * 1.4);
-  transform:translate3d(0,calc((1 - var(--q)) * 27 * var(--vh) / 100),0) scale(calc(.92 + var(--q) * .16))}
+  transform:translate3d(0,calc((1 - var(--q)) * 27 * var(--vh) / 100),0) scale(calc(.96 + var(--q) * .12))}
 html.js:not(.rm) .hero-glow{top:54%;bottom:auto;opacity:calc(.22 + var(--p,0) * 1.2);transform:scale(calc(.55 + var(--q) * .55))}
 html.js:not(.rm) .hero-ph{position:absolute;left:0;right:0;top:50%;margin:0;
   transform:translate3d(0,calc(-50% + var(--hdr) / 2 + (1 - var(--q)) * 58 * var(--vh) / 100),0)}
@@ -174,6 +177,14 @@ html.lite:not(.rm) [data-words].in{opacity:1;transform:none}
 .num .nl{display:block;font:800 clamp(14px,4.4vw,17px)/1.2 var(--f-d);margin-top:8px;overflow-wrap:break-word}
 .num small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:6px}
 @media (min-width:900px){.num-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px}.num b{font-size:clamp(72px,8vw,120px)}}
+/* rolling digits (built by JS): each column is a strip of digits that slides up; the colour runs across the number */
+.count.odo{display:flex;--lh:1em}
+.num b.odo{background:none;color:var(--lime);--lh:.9em;height:var(--lh);line-height:var(--lh)}
+.odo .dg{display:block;height:var(--lh);overflow:hidden}
+.odo .st{display:block;transform:translate3d(0,0,0);transition:transform 2.4s cubic-bezier(.16,.84,.3,1)}
+.odo .st i{display:block;font-style:normal;height:var(--lh);line-height:var(--lh)}
+.num .odo .st{background:linear-gradient(90deg,#C8F04A 0%,#E6F25A 40%,#FFB020 100%);background-size:calc(var(--cols) * 100%) 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.odo.go .st{transform:translate3d(0,calc(var(--k) * var(--lh) * -1),0)}
 
 /* 4–6. step scenes: text + phone */
 .split{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;gap:28px;align-items:center}
@@ -271,7 +282,7 @@ html.lite .how .phone,html.lite .link .phone,html.lite .res .phone{transform:non
 .cstats{display:flex;gap:10px;margin:22px 0 18px;flex-wrap:wrap}
 .cstats div{flex:1 1 0;min-width:0;border:1px solid var(--line2);border-radius:16px;padding:12px clamp(10px,3vw,14px)}
 .cstats b{display:block;white-space:nowrap;font:900 clamp(22px,7vw,36px)/1 var(--f-d);color:var(--lime);font-variant-numeric:tabular-nums}
-.cstats span{font-size:13px;color:var(--muted)}
+.cstats div>span{font-size:13px;color:var(--muted)}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chips li{font-size:13.5px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .clean .ph-wrap{margin-top:8px}
@@ -324,7 +335,7 @@ html.js:not(.rm) .clean .phone.tilt{transform:rotateY(-12deg) rotateX(4deg)}
 .fin-glow{--gs:min(170vw,1300px)}
 .fin-line{display:block;width:min(440px,64vw);height:2px;margin:26px auto 30px;background:linear-gradient(90deg,rgba(200,240,74,0),var(--lime),rgba(200,240,74,0))}
 html.js:not(.rm) .final .stage{justify-content:center}
-html.js:not(.rm) .final .stage{--r:min(1,var(--p,0) * 2.2)}
+html.js:not(.rm) .fin-glow,html.js:not(.rm) .mega-t .f2{--r:min(1,var(--p,0) * 2.2)}
 html.js:not(.rm) .fin-glow{opacity:var(--r);transform:scale(calc(.45 + var(--r) * .6))}
 html.js:not(.rm) .mega-t .f2{opacity:calc(var(--p,0) * 2.6 - .1);transform:scale(calc(1.6 - var(--r) * .6))}
 html.js:not(.rm) .fin-line{transform:scaleX(clamp(0,calc(var(--p,0) * 3 - .9),1))}
@@ -354,3 +365,4 @@ html.js:not(.rm) .d1{transition-delay:.08s}html.js:not(.rm) .d2{transition-delay
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+

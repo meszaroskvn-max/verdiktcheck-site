@@ -119,6 +119,7 @@
   scenes.forEach(function (sc) {
     sc._n = +sc.getAttribute('data-steps') || 0;
     sc._at = $$('[data-at]', sc); sc._at.forEach(function (el) { el._at = parseFloat(el.getAttribute('data-at')); });
+    sc._pt = $$('.hero-copy, .hero-bg, .hero-glow, .hero-ph, .hero-ph .phone, .hint, .steps .phone, .fin-glow, .f2, .fin-line, .fin-cta', sc);
     var k = sc.getAttribute('data-rm');
     if (k != null) $$('.screen img[data-s], .glow[data-s]', sc).forEach(function (el) { if (inList(el, k)) el.classList.add('rmon'); });
   });
@@ -173,7 +174,8 @@
       var sc = live[k], span = sc._h - vh;
       var q = span > 0 ? (y - sc._top) / span : 0;
       var p = Math.round(Math.min(1, Math.max(0, q)) * 10000) / 10000;
-      if (sc._p !== p) { sc._p = p; sc.style.setProperty('--p', String(p)); }
+      // the step scenes' phones only turn in the full mode; the light mode needs just the step number there
+      if (sc._p !== p && !(sc._n && lite())) { sc._p = p; for (var m = 0; m < sc._pt.length; m++) sc._pt[m].style.setProperty('--p', String(p)); }
       if (sc._n) setStep(sc, Math.min(sc._n - 1, Math.floor(p * sc._n * 0.999)));
       for (var j = 0; j < sc._at.length; j++) { var el = sc._at[j], on = q >= el._at; if (on !== el._on) { el._on = on; el.classList.toggle('in', on); } }
     }
@@ -193,7 +195,7 @@
       var d = mon.d; mon.d = [];
       var avg = d.reduce(function (a, b) { return a + b; }, 0) / d.length;
       var slow = d.filter(function (x) { return x > 40; }).length / d.length;
-      var bad = avg > 26 || slow > 0.2;
+      var bad = avg > 22 || slow > 0.1; // under ~45 fps on average, or 1 frame in 10 visibly late
       fx.windows.push({ fps: Math.round(1000 / avg), slowPct: Math.round(slow * 100), bad: bad });
       if (bad && ++mon.bad >= 2) { doc.classList.add('lite'); fx.mode = 'lite'; fx.why = 'slow frames'; }
       if (mon.bad >= 2 || fx.windows.length >= 8) { mon.on = false; return; }
@@ -215,20 +217,25 @@
     }, { rootMargin: '10% 0px 10% 0px' });
   }
 
-  // counters: 0 → the true number from the app, once
-  function countUp(el) {
-    var to = +el.getAttribute('data-to');
-    if (calm() || !to) { el.textContent = String(to); return; }
-    var t0 = 0, dur = 1500 + Math.min(900, to * 2);
-    el.textContent = '0';
-    var step = function (t) {
-      if (!t0) t0 = t;
-      var x = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - x, 3);
-      el.textContent = String(Math.round(to * e));
-      if (x < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  /* counters: 0 → the true number from the app, once. Built as rolling digit strips, so counting up only moves
+     them (no text is redrawn while it rolls). Screen readers get the plain number. */
+  function odometer(el) {
+    if (el._odo) return;
+    var to = el.getAttribute('data-to'), cols = to.length, html = '<span class="sr">' + to + '</span>';
+    for (var c = 0; c < cols; c++) {
+      var d = +to[c], steps = Math.floor(+to / Math.pow(10, cols - 1 - c));
+      if (steps > 29) steps = 20 + d; // the right-hand digits spin a couple of turns, then land on the true digit
+      var lines = [];
+      for (var k = 0; k <= steps; k++) lines.push(k === 0 && c < cols - 1 ? '\u00a0' : String(k % 10));
+      var pos = cols > 1 ? (c / (cols - 1)) * 100 : 0;
+      html += '<span class="dg" aria-hidden="true"><span class="st" style="--k:' + steps + ';background-position:' + pos + '% 0"><i>' + lines.join('</i><i>') + '</i></span></span>';
+    }
+    el.style.setProperty('--cols', String(cols));
+    el.innerHTML = html;
+    el.classList.add('odo');
+    el._odo = true;
   }
+  function countUp(el) { el.classList.add('go'); }
   var counters = $$('.count');
   var cio = null, rio = null, cvio = null;
 
@@ -257,7 +264,7 @@
       $$('.rv:not(.in)').forEach(function (el) { rio.observe(el); });
       wordEls.forEach(function (el) { if (!el.hasAttribute('data-at') && !el.classList.contains('in')) rio.observe(el); });
       if (!cio) cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target._done) { e.target._done = true; countUp(e.target); cio.unobserve(e.target); } }); }, { threshold: 0.6 });
-      counters.forEach(function (el) { if (!el._done) { el.textContent = '0'; cio.observe(el); } });
+      counters.forEach(function (el) { if (!el._done) { odometer(el); cio.observe(el); } });
       if (!cvio) { cvio = new IntersectionObserver(function (es) { es.forEach(function (e) { cycle(e.isIntersecting); }); }); cyc.forEach(function (c) { cvio.observe(c); }); }
     } else {
       $$('.rv, [data-words]').forEach(function (el) { el.classList.add('in'); });
@@ -270,9 +277,9 @@
     window.removeEventListener('scroll', onScroll);
     if (ro) ro.disconnect();
     mon.on = false;
-    scenes.forEach(function (s) { s.style.removeProperty('--p'); s._p = null; s._step = null; });
+    scenes.forEach(function (s) { s._pt.forEach(function (el) { el.style.removeProperty('--p'); }); s._p = null; s._step = null; });
     $$('.rv, [data-words]').forEach(function (el) { el.classList.add('in'); });
-    counters.forEach(function (el) { el._done = true; el.textContent = el.getAttribute('data-to'); });
+    counters.forEach(function (el) { el._done = true; el.classList.add('go'); });
     cycle(false);
   }
   if (calm()) disable(); else enable();
