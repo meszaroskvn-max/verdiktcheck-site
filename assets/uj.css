@@ -314,6 +314,33 @@ html.js:not(.rm) .clean .phone.tilt{transform:rotateY(-12deg) rotateX(4deg)}
 @media (min-width:760px){.tbox{padding:56px}}
 @media (max-width:359px){.tbox{padding:28px 16px}.tbox .btn-big{padding:0 16px;font-size:15px}}
 
+/* "tell me when it's out" (signup: 'notify' in config.js) */
+html:not(.notify-mode) [data-notify]{display:none}
+html.beta-closed .t-go{display:none}
+.anc{display:block;position:relative;height:0;overflow:hidden}
+.hero-notify{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;color:var(--fg2);font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.hero-notify svg{width:18px;height:18px;color:var(--lime);flex:none}
+.notify{margin-top:26px;padding-top:24px;border-top:1px solid var(--line2);max-width:560px}
+html.beta-closed .notify{margin-top:6px;padding-top:0;border-top:0}
+.nform{position:relative}
+.nf-t{font:800 18px/1.3 var(--f-d);margin-bottom:12px}
+.nf-row{display:flex;gap:8px}
+.nf-row input{flex:1;min-width:0;height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--fg);font:16px var(--f-b)}
+.nf-row input::placeholder{color:var(--muted)}
+.nf-row input:focus{outline:2px solid var(--lime);outline-offset:2px;border-color:transparent}
+.nf-row .btn{min-height:52px;flex:none;padding:0 18px}
+.nform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nform .ok{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--fg2);cursor:pointer}
+.nform .ok input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--lime)}
+.nform .ok a{color:var(--lime)}
+.nform .msg{min-height:1.4em;margin-top:8px;font-size:14px;color:var(--fg2)}
+.nform .msg.err{color:#FF8A80}
+.nform.sent{display:none}
+.nf-done{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--lime)}
+.nf-done svg{width:22px;height:22px;flex:none}
+@media (max-width:359px){.nf-row .btn{padding:0 14px}.nf-row input{padding:0 14px}}
+@media (max-height:640px){html.js:not(.rm) .hero-notify{display:none}}
+
 /* 11. FAQ */
 .faq .h2{margin-bottom:24px}
 .qa details{border-top:1px solid var(--line2)}
