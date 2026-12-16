@@ -1,5 +1,7 @@
 /* VERDIKT Check – new homepage (uj.html). Dark, lime, big type, scroll-driven scenes.
-   Motion only with JS and without "reduce motion"; everything is readable without both. */
+   Motion only with JS and without "reduce motion"; everything is readable without both.
+   Only transform and opacity move. Blurs, glows and shadows are drawn once and never animated.
+   html.lite (weak phone / data saver / slow frames): the same content with fewer, simpler effects. */
 @font-face{font-family:'Inter Display';src:url(../fonts/interdisplay-900.woff) format('woff');font-weight:900;font-display:swap}
 @font-face{font-family:'Inter Display';src:url(../fonts/interdisplay-800.woff) format('woff');font-weight:800;font-display:swap}
 @font-face{font-family:'Inter';src:url(../fonts/inter-400.woff) format('woff');font-weight:400;font-display:swap}
@@ -56,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* header */
 .hdr{position:fixed;left:0;right:0;top:0;z-index:40;height:var(--hdr);display:flex;align-items:center;gap:10px;padding:0 max(var(--pad),env(safe-area-inset-left));
-  background:linear-gradient(rgba(11,12,15,.92),rgba(11,12,15,.72));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  background:rgba(11,12,15,.94);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:7px;text-decoration:none;margin-right:auto;min-height:44px}
 .logo svg{width:20px;height:20px}
 .logo b{font:900 17px/1 var(--f-d);letter-spacing:.02em}
@@ -78,39 +80,83 @@ html.js:not(.rm) .stage{position:sticky;top:0;height:var(--vh);overflow:hidden;p
 /* the phone */
 .ph-wrap{perspective:1400px;display:flex;justify-content:center}
 .phone{--pw:min(300px,66vw);position:relative;width:var(--pw);padding:calc(var(--pw) * .03);border-radius:calc(var(--pw) * .15);
-  background:linear-gradient(150deg,#3A3E47 0%,#16181D 38%,#0E0F13 62%,#2B2E35 100%);
-  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -30px rgba(200,240,74,.32);transform-style:preserve-3d}
+  z-index:1;background:linear-gradient(150deg,#3A3E47 0%,#16181D 38%,#0E0F13 62%,#2B2E35 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 1px rgba(0,0,0,.6)}
+.scene.live .phone{will-change:transform}
+html.lite .scene.live .phone{will-change:auto}
+html.lite .hero.live .hero-ph .phone{will-change:transform}
+/* soft light behind a phone or a title: a radial gradient, drawn once; only its opacity and scale change */
+.ph-wrap{position:relative}
+.glow{--gc:200 240 74;--gs:min(130vw,720px);position:absolute;left:50%;top:50%;width:var(--gs);height:var(--gs);margin:calc(var(--gs) / -2) 0 0 calc(var(--gs) / -2);border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,rgb(var(--gc) / var(--ga,.34)),rgb(var(--gc) / calc(var(--ga,.34) * .35)) 48%,rgb(var(--gc) / 0) 100%)}
+.res .glow{--ga:.6}
+.g-hq{--gc:255 176 32}.g-lq{--gc:255 90 78}.g-inc{--gc:159 178 204}
 .phone::after{content:'';position:absolute;left:50%;top:calc(var(--pw) * .055);width:calc(var(--pw) * .035);aspect-ratio:1;border-radius:50%;background:#050507;transform:translateX(-50%);box-shadow:0 0 0 2px #15171c}
 .screen{position:relative;aspect-ratio:600/1267;border-radius:calc(var(--pw) * .12);overflow:hidden;background:#0B0C0F}
-.screen img{position:absolute;inset:0;backface-visibility:hidden;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1);transform:scale(1.04)}
+.screen img{position:absolute;inset:0;backface-visibility:hidden;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s cubic-bezier(.4,0,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transform:scale(1.06) translate3d(0,1.5%,0)}
 .screen img.on{opacity:1;transform:none}
+html.lite .screen img{transform:none;transition:opacity .45s ease}
 .phone .tag{position:absolute;z-index:2;top:calc(var(--pw) * -.05);right:calc(var(--pw) * -.04);font:700 11px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;background:var(--amber);color:#0B0C0F;padding:7px 10px;border-radius:999px;box-shadow:0 8px 20px -6px rgba(0,0,0,.7)}
 
-/* 1. opening */
+/* 1. opening: a giant VERDIKT behind, the phone floats in front of it, lime light behind the phone */
 .hero .stage{flex-direction:column;justify-content:flex-start}
-.hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-html.js:not(.rm) .hero-copy{padding-top:calc(var(--hdr) + 24px);transform:translate3d(0,calc(var(--p,0) * -22 * var(--vh) / 100),0);opacity:calc(1 - var(--p,0) * 1.8)}
+.hero-copy{position:relative;z-index:3;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .hero-t{font:900 min(15.5vw,150px)/.94 var(--f-d);letter-spacing:-.035em;margin:2px 0 18px}
 html[lang="en"] .hero-t{font-size:min(13.6vw,140px)}
-.hero-t span{display:block}
+.hero-t>span{display:block}
 .hero .lead{margin-bottom:20px}
 .hero .fine{margin-top:14px}
-.hero-ph{margin-top:36px}
-html.js:not(.rm) .hero-ph{position:absolute;left:0;right:0;top:50%;margin:0;z-index:1;
-  transform:translate3d(0,calc(-50% + (1 - var(--p,0)) * 47 * var(--vh) / 100),0)}
+.hero-ph{margin-top:36px;z-index:2}
+.hero-bg{position:absolute;left:0;right:0;bottom:12%;z-index:1;display:flex;justify-content:center;pointer-events:none}
+.mega{display:block;font:900 min(25vw,42vh)/.8 var(--f-d);letter-spacing:-.045em;white-space:nowrap;padding:.06em .04em;
+  background:linear-gradient(180deg,#E2FF7A 0%,#C8F04A 40%,rgba(200,240,74,.16) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-glow{--gs:min(150vw,1100px);top:auto;bottom:-30%;margin-top:0;opacity:.8}
+/* static (no motion): the phone stands in front of the word */
+.hero{overflow:hidden}
+html.js:not(.rm) .hero{overflow:visible}
+html.js:not(.rm) .hero-copy{padding-top:calc(var(--hdr) + 24px);transform:translate3d(0,calc(var(--p,0) * -30 * var(--vh) / 100),0);opacity:calc(1 - var(--p,0) * 2.4)}
+html.js:not(.rm) .hero-copy:focus-within{opacity:1;transform:none}
+html.js:not(.rm) .hero .stage{--q:min(1,var(--p,0) * 1.25);--m0:.42}
+html.js:not(.rm) .hero-bg{inset:0;bottom:auto;height:100%;align-items:center;
+  opacity:calc(var(--m0) + var(--p,0) * 1.4);
+  transform:translate3d(0,calc((1 - var(--q)) * 27 * var(--vh) / 100),0) scale(calc(.92 + var(--q) * .16))}
+html.js:not(.rm) .hero-glow{top:54%;bottom:auto;opacity:calc(.22 + var(--p,0) * 1.2);transform:scale(calc(.55 + var(--q) * .55))}
+html.js:not(.rm) .hero-ph{position:absolute;left:0;right:0;top:50%;margin:0;
+  transform:translate3d(0,calc(-50% + var(--hdr) / 2 + (1 - var(--q)) * 58 * var(--vh) / 100),0)}
 html.js:not(.rm) .hero-ph .phone{--pw:min(300px,64vw,calc(var(--vh) * .6 * .44));
-  transform:rotateX(calc((1 - var(--p,0)) * 30deg)) rotateZ(calc((1 - var(--p,0)) * -9deg)) scale(calc(.8 + var(--p,0) * .2))}
+  transform:rotateX(calc((1 - var(--q)) * 26deg)) rotateY(calc(var(--q) * -14deg)) rotateZ(calc((1 - var(--q)) * -7deg + var(--q) * 1.5deg)) scale(calc(.74 + var(--q) * .3))}
+html.js:not(.rm) .hero.live .hero-bg,html.js:not(.rm) .hero.live .hero-glow,html.js:not(.rm) .hero.live .hero-copy{will-change:transform,opacity}
+/* light: no 3D turn, the phone just rises and comes closer */
+html.lite:not(.rm) .hero-ph .phone{transform:scale(calc(.8 + var(--q) * .22))}
+html.lite:not(.rm) .hero-glow{transform:none;opacity:calc(.3 + var(--p,0))}
 .hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:none;align-items:center;gap:8px;font:700 11px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:3;opacity:calc(1 - var(--p,0) * 5)}
 html.js:not(.rm) .hint{display:flex}
 .hint i{width:18px;height:28px;border:2px solid var(--line2);border-radius:10px;position:relative}
 .hint i::after{content:'';position:absolute;left:50%;top:5px;width:3px;height:6px;border-radius:2px;background:var(--lime);transform:translateX(-50%);animation:hint 1.6s ease-in-out infinite}
 @keyframes hint{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,9px)}}
-@media (max-height:700px){html.js:not(.rm) .hero .fine{display:none}html.js:not(.rm) .hero .lead{font-size:15px;margin-bottom:14px}html.js:not(.rm) .hero-t{margin-bottom:12px}}
+@media (min-width:900px){
+  .mega{font-size:min(22vw,34vh)}
+  html.js:not(.rm) .hero-bg{transform:translate3d(0,calc((1 - var(--q)) * 31 * var(--vh) / 100),0) scale(calc(.92 + var(--q) * .16))}
+  html.js:not(.rm) .hero-ph .phone{--pw:min(330px,calc(var(--vh) * .68 * .44))}
+}
+@media (max-height:700px){html.js:not(.rm) .hero .fine{display:none}html.js:not(.rm) .hero .lead{font-size:15px;margin-bottom:14px}html.js:not(.rm) .hero-t{margin-bottom:12px}html.js:not(.rm) .hero .stage{--m0:.2}}
+
+/* big sentences: word by word, each floats up and comes into focus (a still, pre-blurred copy fades out) */
+.lime{--wc:var(--lime)}
+[data-words] .w{display:inline-block;position:relative}
+[data-words] .wc{display:inline-block}
+[data-words] .wg{display:none}
+html.js:not(.rm):not(.lite) [data-words] .wc{opacity:0;transform:translate3d(0,.36em,0);transition:opacity .55s ease calc(var(--i) * 60ms + .12s),transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 60ms)}
+html.js:not(.rm):not(.lite) [data-words].in .wc{opacity:1;transform:none}
+html.js:not(.rm):not(.lite) [data-words] .wg{display:block;position:absolute;left:0;top:0;color:transparent;text-shadow:0 0 .12em var(--wc,#F4F5F2);opacity:0;pointer-events:none;-webkit-user-select:none;user-select:none}
+html.js:not(.rm):not(.lite) [data-words].in .wg{animation:wg 1.1s ease calc(var(--i) * 60ms) both}
+@keyframes wg{0%{opacity:0;transform:translate3d(0,.36em,0) scale(1.05)}30%{opacity:.85}100%{opacity:0;transform:none}}
+html.lite:not(.rm) [data-words]{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s ease,transform .7s ease}
+html.lite:not(.rm) [data-words].in{opacity:1;transform:none}
 
 /* 2. what it is */
 .state{font:900 clamp(34px,9.4vw,86px)/1.04 var(--f-d);letter-spacing:-.03em;text-wrap:balance}
-.state span{display:block;margin-bottom:.32em}
-html.js:not(.rm) .state span{opacity:clamp(.13,calc(var(--p,0) * 3.4 - var(--i) * 1.05 + .35),1);transform:translate3d(0,calc(clamp(0,(1 - (var(--p,0) * 3.4 - var(--i) * 1.05 + .35)),1) * 22px),0)}
+.state>span{display:block;margin-bottom:.32em}
 .who{padding-top:0}
 .who-grid{display:grid;gap:14px}
 .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px}
@@ -141,13 +187,25 @@ html.js:not(.rm) .state span{opacity:clamp(.13,calc(var(--p,0) * 3.4 - var(--i) 
 .bars{display:none;gap:6px;margin-top:20px}
 .bars i{flex:1;height:4px;border-radius:4px;background:var(--line2);overflow:hidden;position:relative}
 .bars i::after{content:'';position:absolute;inset:0;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.res .bars{gap:4px}
 .bars i.on::after,.bars i.done::after{transform:none}
 .vchips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.vchips li{font:700 11px/1 var(--f-m);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);transition:background .35s,color .35s,border-color .35s}
+.vchips li{position:relative;isolation:isolate;font:700 11px/1 var(--f-m);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
 .vchips .v-ok{--vc:var(--lime)}.vchips .v-hq{--vc:var(--amber)}.vchips .v-lq{--vc:var(--red)}.vchips .v-inc{--vc:var(--slate)}
 .vchips li{border-color:color-mix(in srgb,var(--vc) 45%,transparent);color:var(--vc)}
 html.js:not(.rm) .vchips li{border-color:var(--line2);color:var(--muted)}
-html.js:not(.rm) .vchips li.on{background:var(--vc);border-color:var(--vc);color:#0B0C0F}
+html.js:not(.rm) .vchips li{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+html.js:not(.rm) .vchips li::before,html.js:not(.rm) .vchips li::after{content:'';position:absolute;inset:-1px;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .45s ease}
+html.js:not(.rm) .vchips li::before{background:var(--vc)}
+html.js:not(.rm) .vchips li::after{border:1px solid var(--vc)}
+html.js:not(.rm) .vchips li.on{color:var(--vc);transform:scale(1.06)}
+html.js:not(.rm) .vchips li.on::before{opacity:.2}
+html.js:not(.rm) .vchips li.on::after{opacity:1}
+html.lite .vchips li{transform:none!important}
+/* the light behind the phone takes the verdict's colour */
+.res .glow{opacity:0;transition:opacity .9s ease}
+html.js:not(.rm) .res .glow.on,html.rm .res .glow.rmon,html:not(.js) .res .glow.g-hq{opacity:1}
+.steps .glow{--gs:min(135vw,80vh,820px)}
 /* without motion every step is listed; the phone shows one screen */
 html:not(.js) .steps .screen img,html.rm .steps .screen img{opacity:0;transform:none;transition:none}
 html:not(.js) .steps .screen img.on,html.rm .steps .screen img.rmon{opacity:1}
@@ -159,7 +217,7 @@ html.js:not(.rm) .steps .stx{display:block;position:relative;min-height:122px}
 html.js:not(.rm) .steps .stx li{position:absolute;left:0;right:0;top:0;opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 html.js:not(.rm) .steps .stx li.on{opacity:1;transform:none;pointer-events:auto}
 html.js:not(.rm) .steps .bars{display:flex}
-html.js:not(.rm) .steps .ph-wrap{min-height:0;align-items:flex-start}
+html.js:not(.rm) .steps .ph-wrap{min-height:0;align-items:center}
 html.js:not(.rm) .steps .phone{--pw:min(300px,64vw,calc((var(--vh) - var(--hdr) - var(--reserve,330px)) * .455))}
 html.js:not(.rm) .steps .eyebrow{margin-bottom:8px}
 html.js:not(.rm) .steps .note{display:none}
@@ -172,6 +230,7 @@ html.js:not(.rm) .res{--reserve:300px}
 html.js:not(.rm) .how .phone{transform:rotateY(calc((.5 - var(--p,0)) * 22deg)) rotateX(6deg)}
 html.js:not(.rm) .link .phone{transform:rotateY(calc((var(--p,0) - .5) * -40deg)) rotateZ(calc((var(--p,0) - .5) * 4deg))}
 html.js:not(.rm) .res .phone{transform:scale(calc(.94 + var(--p,0) * .06)) rotateY(calc((.5 - var(--p,0)) * 14deg))}
+html.lite .how .phone,html.lite .link .phone,html.lite .res .phone{transform:none}
 @media (min-width:900px){
   .split{grid-template-columns:1.05fr .95fr;gap:56px}
   .split.flip .txt{order:2}
@@ -255,10 +314,24 @@ html.js:not(.rm) .clean .phone.tilt{transform:rotateY(-12deg) rotateX(4deg)}
 .qa p{color:var(--fg2);padding:0 2px 20px;font-size:15.5px}
 .qa a{color:var(--lime)}
 
-/* final */
-.final{text-align:center;padding:100px 0 110px}
-.mega-t{font:900 clamp(44px,13vw,128px)/.95 var(--f-d);letter-spacing:-.04em;margin-bottom:30px}
-.mega-t span{display:block}
+/* final: a big, glowing closing scene */
+.final{text-align:center}
+.final .stage{padding:100px 0 110px}
+.final .wrap{position:relative;z-index:1}
+.mega-t{font:900 clamp(40px,12vw,112px)/.95 var(--f-d);letter-spacing:-.04em}
+.mega-t>span{display:block}
+.mega-t .f2{font-size:min(1.5em,21vw);line-height:.95;margin-top:.04em;text-shadow:0 0 .22em rgba(200,240,74,.45)}
+.fin-glow{--gs:min(170vw,1300px)}
+.fin-line{display:block;width:min(440px,64vw);height:2px;margin:26px auto 30px;background:linear-gradient(90deg,rgba(200,240,74,0),var(--lime),rgba(200,240,74,0))}
+html.js:not(.rm) .final .stage{justify-content:center}
+html.js:not(.rm) .final .stage{--r:min(1,var(--p,0) * 2.2)}
+html.js:not(.rm) .fin-glow{opacity:var(--r);transform:scale(calc(.45 + var(--r) * .6))}
+html.js:not(.rm) .mega-t .f2{opacity:calc(var(--p,0) * 2.6 - .1);transform:scale(calc(1.6 - var(--r) * .6))}
+html.js:not(.rm) .fin-line{transform:scaleX(clamp(0,calc(var(--p,0) * 3 - .9),1))}
+html.js:not(.rm) .fin-cta{opacity:clamp(0,calc(var(--p,0) * 4 - 1.6),1);transform:translate3d(0,calc((1 - clamp(0,calc(var(--p,0) * 4 - 1.6),1)) * 18px),0)}
+html.js:not(.rm) .fin-cta:focus-visible{opacity:1;transform:none}
+html.js:not(.rm) .final.live .mega-t .f2,html.js:not(.rm) .final.live .fin-glow{will-change:transform,opacity}
+html.lite:not(.rm) .fin-glow{transform:none}
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:44px 0 calc(36px + env(safe-area-inset-bottom));color:var(--muted)}

@@ -94,6 +94,7 @@
     $$('[data-ia]').forEach(function (el) { var v = D[el.getAttribute('data-ia')]; if (v != null) el.setAttribute('aria-label', v); });
     $$('.vchips').forEach(function (el) { el.setAttribute('aria-label', D.vlist); });
     $$('[data-img]').forEach(function (im) { var s = 'img/uj/' + im.getAttribute('data-img') + '-' + cur + '.webp'; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
+    if (window.__vkSplit) window.__vkSplit();
     document.title = D._title;
     if (md) md.setAttribute('content', D._desc);
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === cur)); });
@@ -107,12 +108,20 @@
   /* ---------- motion ---------- */
   var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
   var calm = function () { return !!(mq && mq.matches); };
+  var lite = function () { return doc.classList.contains('lite'); };
+  // what the page decided, readable in the browser console (no data leaves the phone)
+  var fx = window.__vkfx = { mode: lite() ? 'lite' : 'full', why: lite() ? 'device' : '', windows: [] };
   var scenes = $$('[data-scene]');
-  // the screen each step scene shows when nothing may move
-  scenes.forEach(function (sc) { var k = sc.getAttribute('data-rm'); if (k != null) $$('.screen img[data-s="' + k + '"]', sc).forEach(function (im) { im.classList.add('rmon'); }); });
 
   function inList(el, i) { var s = el.getAttribute('data-s'); return s != null && s.split(',').indexOf(String(i)) >= 0; }
   function maxOf(el) { return Math.max.apply(null, (el.getAttribute('data-s') || '-1').split(',').map(Number)); }
+  // the screen (and light) each step scene shows when nothing may move
+  scenes.forEach(function (sc) {
+    sc._n = +sc.getAttribute('data-steps') || 0;
+    sc._at = $$('[data-at]', sc); sc._at.forEach(function (el) { el._at = parseFloat(el.getAttribute('data-at')); });
+    var k = sc.getAttribute('data-rm');
+    if (k != null) $$('.screen img[data-s], .glow[data-s]', sc).forEach(function (el) { if (inList(el, k)) el.classList.add('rmon'); });
+  });
   function setStep(sc, i) {
     if (sc._step === i) return;
     sc._step = i;
@@ -123,21 +132,75 @@
     });
   }
 
-  var live = [];
-  var ticking = false;
+  /* big sentences, word by word: each word gets a crisp copy and a still, pre-blurred copy (hidden from screen readers) */
+  var wordEls = $$('[data-words]'), splitOn = false;
+  function unsplit(el) {
+    $$('.w', el).forEach(function (w) { var c = w.querySelector('.wc'); w.parentNode.replaceChild(document.createTextNode(c ? c.textContent : ''), w); });
+    el.normalize();
+  }
+  function split(el) {
+    unsplit(el);
+    var tw = document.createTreeWalker(el, 4, null), nodes = [], t, i = 0;
+    while ((t = tw.nextNode())) if (!(t.parentNode.closest && t.parentNode.closest('.sr'))) nodes.push(t);
+    nodes.forEach(function (node) {
+      var f = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { f.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span'), c = document.createElement('span'), g = document.createElement('span');
+        w.className = 'w'; w.style.setProperty('--i', String(Math.min(i++, 14)));
+        c.className = 'wc'; c.textContent = part;
+        g.className = 'wg'; g.setAttribute('aria-hidden', 'true'); g.textContent = part;
+        w.appendChild(c); w.appendChild(g); f.appendChild(w);
+      });
+      node.parentNode.replaceChild(f, node);
+    });
+  }
+  window.__vkSplit = function () { if (splitOn) wordEls.forEach(split); };
+
+  /* scroll progress of the pinned scenes: positions are measured once (and again on resize), then only scrollY is read */
+  var live = [], ticking = false, geo = false;
+  function measure() {
+    var y = window.pageYOffset;
+    scenes.forEach(function (sc) { var r = sc.getBoundingClientRect(); sc._top = r.top + y; sc._h = r.height; });
+    geo = true;
+  }
   function frame() {
     ticking = false;
-    var vh = window.innerHeight;
+    if (!geo) measure();
+    var vh = window.innerHeight, y = window.pageYOffset;
     for (var k = 0; k < live.length; k++) {
-      var sc = live[k], r = sc.getBoundingClientRect();
-      var span = r.height - vh;
-      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      if (Math.abs((sc._p || 0) - p) > 0.0005 || sc._p == null) { sc._p = p; sc.style.setProperty('--p', p.toFixed(4)); }
-      var n = +sc.getAttribute('data-steps');
-      if (n) setStep(sc, Math.min(n - 1, Math.floor(p * n * 0.999)));
+      var sc = live[k], span = sc._h - vh;
+      var q = span > 0 ? (y - sc._top) / span : 0;
+      var p = Math.round(Math.min(1, Math.max(0, q)) * 10000) / 10000;
+      if (sc._p !== p) { sc._p = p; sc.style.setProperty('--p', String(p)); }
+      if (sc._n) setStep(sc, Math.min(sc._n - 1, Math.floor(p * sc._n * 0.999)));
+      for (var j = 0; j < sc._at.length; j++) { var el = sc._at[j], on = q >= el._at; if (on !== el._on) { el._on = on; el.classList.toggle('in', on); } }
     }
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  function onScroll() { monKick(); if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  function remeasure() { geo = false; onScroll(); }
+
+  /* frame-rate check: while the visitor scrolls, watch how fast frames come. If they come slowly twice,
+     switch to the light mode for the rest of the visit. Nothing is stored or sent anywhere. */
+  var mon = { on: !lite() && !/[?&]fx=full/.test(location.search), last: 0, d: [], bad: 0, raf: 0, seen: 0 };
+  function monLoop(t) {
+    mon.raf = 0;
+    if (!mon.on) return;
+    if (mon.last) { var dt = t - mon.last; if (dt < 1000) mon.d.push(dt); }
+    mon.last = t;
+    if (mon.d.length >= 45) {
+      var d = mon.d; mon.d = [];
+      var avg = d.reduce(function (a, b) { return a + b; }, 0) / d.length;
+      var slow = d.filter(function (x) { return x > 40; }).length / d.length;
+      var bad = avg > 26 || slow > 0.2;
+      fx.windows.push({ fps: Math.round(1000 / avg), slowPct: Math.round(slow * 100), bad: bad });
+      if (bad && ++mon.bad >= 2) { doc.classList.add('lite'); fx.mode = 'lite'; fx.why = 'slow frames'; }
+      if (mon.bad >= 2 || fx.windows.length >= 8) { mon.on = false; return; }
+    }
+    if (performance.now() - mon.seen < 160) mon.raf = requestAnimationFrame(monLoop); else mon.last = 0;
+  }
+  function monKick() { if (!mon.on) return; mon.seen = performance.now(); if (!mon.raf) mon.raf = requestAnimationFrame(monLoop); }
 
   var io = null;
   if ('IntersectionObserver' in window) {
@@ -146,6 +209,7 @@
         var i = live.indexOf(e.target);
         if (e.isIntersecting && i < 0) live.push(e.target);
         if (!e.isIntersecting && i >= 0) live.splice(i, 1);
+        e.target.classList.toggle('live', e.isIntersecting);
       });
       onScroll();
     }, { rootMargin: '10% 0px 10% 0px' });
@@ -166,10 +230,10 @@
     requestAnimationFrame(step);
   }
   var counters = $$('.count');
-  var cio = null, rio = null;
+  var cio = null, rio = null, cvio = null;
 
   // the cleaning guide's two screens take turns while on screen
-  var cyc = $$('.cycle'), cycT = null, cycVis = false;
+  var cyc = $$('.cycle'), cycT = null;
   function cycle(on) {
     clearInterval(cycT); cycT = null;
     if (!on || calm()) return;
@@ -178,30 +242,36 @@
     }, 2600);
   }
 
+  var ro = window.ResizeObserver ? new ResizeObserver(function () { remeasure(); }) : null;
   function enable() {
     doc.classList.remove('rm');
+    if (!lite() && !splitOn) { splitOn = true; window.__vkSplit(); }
     if (io) scenes.forEach(function (s) { io.observe(s); }); else live = scenes.slice();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('load', remeasure);
+    if (ro) ro.observe(document.body);
+    remeasure();
     if ('IntersectionObserver' in window) {
-      if (!rio) rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      if (!rio) rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
       $$('.rv:not(.in)').forEach(function (el) { rio.observe(el); });
+      wordEls.forEach(function (el) { if (!el.hasAttribute('data-at') && !el.classList.contains('in')) rio.observe(el); });
       if (!cio) cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target._done) { e.target._done = true; countUp(e.target); cio.unobserve(e.target); } }); }, { threshold: 0.6 });
       counters.forEach(function (el) { if (!el._done) { el.textContent = '0'; cio.observe(el); } });
-      var cvio = new IntersectionObserver(function (es) { es.forEach(function (e) { cycVis = e.isIntersecting; cycle(cycVis); }); });
-      cyc.forEach(function (c) { cvio.observe(c); });
+      if (!cvio) { cvio = new IntersectionObserver(function (es) { es.forEach(function (e) { cycle(e.isIntersecting); }); }); cyc.forEach(function (c) { cvio.observe(c); }); }
     } else {
-      $$('.rv').forEach(function (el) { el.classList.add('in'); });
+      $$('.rv, [data-words]').forEach(function (el) { el.classList.add('in'); });
     }
   }
   function disable() {
     doc.classList.add('rm');
-    if (io) scenes.forEach(function (s) { io.unobserve(s); });
+    if (io) scenes.forEach(function (s) { io.unobserve(s); s.classList.remove('live'); });
     live = [];
     window.removeEventListener('scroll', onScroll);
+    if (ro) ro.disconnect();
+    mon.on = false;
     scenes.forEach(function (s) { s.style.removeProperty('--p'); s._p = null; s._step = null; });
-    $$('.rv').forEach(function (el) { el.classList.add('in'); });
+    $$('.rv, [data-words]').forEach(function (el) { el.classList.add('in'); });
     counters.forEach(function (el) { el._done = true; el.textContent = el.getAttribute('data-to'); });
     cycle(false);
   }

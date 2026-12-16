@@ -18,7 +18,17 @@
 <link rel="preload" href="fonts/interdisplay-900.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="img/uj/home-hu.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="assets/uj.css">
-<script>document.documentElement.className += ' js';</script>
+<script>
+/* Motion setup before the first paint. "rm": the visitor asked for reduced motion (everything stands still).
+   "lite": a weak phone or data saver – the same content with fewer, simpler effects. deviceMemory only exists in
+   Chrome-based browsers (most Android phones); iPhones report a capped core count, so they are judged by frame rate later. */
+(function (d, n, q) {
+  var c = n.connection || {}, m = n.deviceMemory, k = n.hardwareConcurrency;
+  d.className += ' js';
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
+  if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite';
+})(document.documentElement, navigator, location.search);
+</script>
 <script src="config.js"></script>
 </head>
 <body>
@@ -41,11 +51,13 @@
 <main id="top">
 
 <!-- ============ 1. opening ============ -->
-<section class="scene hero" data-scene style="--len:2.2" aria-labelledby="hero-t">
+<section class="scene hero" data-scene style="--len:2.4" aria-labelledby="hero-t">
   <div class="stage">
+    <div class="glow hero-glow" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true"><span class="mega">VERDIKT</span></div>
     <div class="hero-copy">
       <p class="eyebrow" data-i="hero_eye">AI-becslés fotókból</p>
-      <h1 class="hero-t" id="hero-t"><span data-i="hero_1">Eredeti?</span> <span data-i="hero_2">Replika?</span> <span class="lime">VERDIKT.</span></h1>
+      <h1 class="hero-t" id="hero-t" data-words><span data-i="hero_1">Eredeti?</span> <span data-i="hero_2">Replika?</span> <span class="sr">VERDIKT.</span></h1>
       <p class="lead" data-i="hero_lead">Fotózd le a márkás cipőt, ruhát vagy táskát, és az AI kb. egy perc alatt megbecsüli, eredeti-e – indoklással.</p>
       <div class="ctas">
         <a class="btn btn-lime btn-big" href="#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -63,14 +75,14 @@
 <div id="tartalom"></div>
 
 <!-- ============ 2. what it is and who it is for ============ -->
-<section class="scene what" data-scene style="--len:1.9" aria-labelledby="what-t">
+<section class="scene what" data-scene style="--len:2.1" aria-labelledby="what-t">
   <div class="stage">
     <div class="wrap">
       <p class="eyebrow" data-i="what_eye">Mi ez?</p>
       <h2 class="state" id="what-t">
-        <span style="--i:0" data-i="what_1">Láttál egy márkás sneakert Vinteden?</span>
-        <span style="--i:1" data-i="what_2">Egy kabátot egy Insta-hirdetésben?</span>
-        <span style="--i:2" class="lime" data-i="what_3">Mielőtt fizetsz, kérd ki a VERDIKT-et.</span>
+        <span data-words data-at="-0.3" data-i="what_1">Láttál egy márkás sneakert Vinteden?</span>
+        <span data-words data-at="0.2" data-i="what_2">Egy kabátot egy Insta-hirdetésben?</span>
+        <span data-words data-at="0.5" class="lime" data-i="what_3">Mielőtt fizetsz, kérd ki a VERDIKT-et.</span>
       </h2>
     </div>
   </div>
@@ -91,7 +103,7 @@
 <section class="sec nums" aria-labelledby="nums-t">
   <div class="wrap">
     <p class="eyebrow rv" data-i="nums_eye">Számokban</p>
-    <h2 class="h2 rv d1" id="nums-t" data-i="nums_t">Amit az app ma tud.</h2>
+    <h2 class="h2" id="nums-t" data-i="nums_t" data-words>Amit az app ma tud.</h2>
     <div class="num-grid">
       <div class="num rv"><b class="count" data-to="510">510</b><span class="nl" data-i="n1">márka a márkaválasztóban</span><small data-i="n1s">és bármilyen más márkát beírhatsz</small></div>
       <div class="num rv d1"><b class="count" data-to="8">8</b><span class="nl" data-i="n2">termékkategória</span><small data-i="n2s">cipő, pulóver, póló, kabát, táska, sapka, öv és egyéb</small></div>
@@ -107,7 +119,7 @@
     <div class="split">
       <div class="txt">
         <p class="eyebrow" data-i="how_eye">Így működik</p>
-        <h2 class="h2" id="how-t" data-i="how_t">Három lépés. Kb. egy perc.</h2>
+        <h2 class="h2" id="how-t" data-i="how_t" data-words>Három lépés. Kb. egy perc.</h2>
         <ol class="stx">
           <li data-s="0" class="on"><em>01</em><h3 data-i="how1_t">Fotózd le</h3><p data-i="how1">2–8 fotó. A fotózási segéd megmutatja, mit fotózz: oldalnézet, talp, címke, logó, varrás.</p></li>
           <li data-s="1"><em>02</em><h3 data-i="how2_t">Az AI átnézi</h3><p data-i="how2">Felismeri a terméket, és részletenként megvizsgálja a címkéket, a varrást, a logót és a kellékeket.</p></li>
@@ -116,10 +128,11 @@
         <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i></div>
       </div>
       <div class="ph-wrap" aria-hidden="true">
+        <i class="glow"></i>
         <div class="phone"><div class="screen">
-          <img class="on" data-s="0" src="img/uj/photos-hu.webp" data-img="photos" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="1" src="img/uj/analyze-hu.webp" data-img="analyze" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="2" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy">
+          <img class="on" data-s="0" src="img/uj/photos-hu.webp" data-img="photos" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/analyze-hu.webp" data-img="analyze" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>
@@ -132,7 +145,7 @@
     <div class="split flip">
       <div class="txt">
         <p class="eyebrow"><span data-i="link_eye">Link-csekk</span> <span class="pro">PRO</span></p>
-        <h2 class="h2" id="link-t" data-i="link_t">Láttál egy hirdetést? Csekkold, mielőtt fizetsz.</h2>
+        <h2 class="h2" id="link-t" data-i="link_t" data-words>Láttál egy hirdetést? Csekkold, mielőtt fizetsz.</h2>
         <ol class="stx">
           <li data-s="0" class="on"><em>01</em><h3 data-i="link1_t">Másold be a linket</h3><p data-i="link1">Az app felismeri az oldalt, és a linkből beolvassa a címet, az árat és a fő fotót.</p></li>
           <li data-s="1"><em>02</em><h3 data-i="link2_t">A többit képernyőképekből</h3><p data-i="link2">Termékfotók, leírás, az eladó profilja és értékelései: megmutatja, miről készíts képernyőképet, és kipipálja, ami megvan.</p></li>
@@ -142,10 +155,11 @@
         <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i></div>
       </div>
       <div class="ph-wrap" aria-hidden="true">
+        <i class="glow"></i>
         <div class="phone"><div class="screen">
-          <img class="on" data-s="0" src="img/uj/link-hu.webp" data-img="link" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="1" src="img/uj/link-list-hu.webp" data-img="link-list" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="2" src="img/uj/link-seller-hu.webp" data-img="link-seller" alt="" width="600" height="1267" loading="lazy">
+          <img class="on" data-s="0" src="img/uj/link-hu.webp" data-img="link" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/link-list-hu.webp" data-img="link-list" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/link-seller-hu.webp" data-img="link-seller" alt="" width="600" height="1267" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>
@@ -153,32 +167,34 @@
 </section>
 
 <!-- ============ 6. the result and its reasons ============ -->
-<section class="scene steps res" id="eredmeny" data-scene data-steps="5" data-rm="2" style="--len:4.4" aria-labelledby="res-t">
+<section class="scene steps res" id="eredmeny" data-scene data-steps="6" data-rm="4" style="--len:5.4" aria-labelledby="res-t">
   <div class="stage">
     <div class="split">
       <div class="txt">
         <p class="eyebrow" data-i="res_eye">Az eredmény</p>
-        <h2 class="h2" id="res-t" data-i="res_t">Nem csak ítélet. Indoklás is.</h2>
+        <h2 class="h2" id="res-t" data-i="res_t" data-words>Nem csak ítélet. Indoklás is.</h2>
         <ul class="vchips" aria-label="Ítéletek">
-          <li class="v-ok" data-s="0" data-i="v1">Eredeti</li>
-          <li class="v-hq" data-s="1,2" data-i="v2">Minőségi replika</li>
-          <li class="v-lq" data-i="v3">Rossz minőségű replika</li>
-          <li class="v-inc" data-s="3,4" data-i="v4">Nem eldönthető</li>
+          <li class="v-ok on" data-s="0" data-i="v1">Eredeti</li>
+          <li class="v-hq" data-s="1,4" data-i="v2">Minőségi replika</li>
+          <li class="v-lq" data-s="2" data-i="v3">Rossz minőségű replika</li>
+          <li class="v-inc" data-s="3,5" data-i="v4">Nem eldönthető</li>
         </ul>
         <ol class="stx">
-          <li data-s="0" class="on"><em>01</em><h3 data-i="res1_t">Ítélet és bizonyosság</h3><p data-i="res1">Négyféle ítélet, és mellette, mennyire biztos benne az AI.</p></li>
-          <li data-s="1,2"><em>02</em><h3 data-i="res2_t">Ha replika, megmondja, miért</h3><p data-i="res2">Jelről jelre: melyik fotón, mit lát ezen a darabon, és milyen az eredetin.</p></li>
-          <li data-s="3,4"><em>03</em><h3 data-i="res3_t">Ha bizonytalan, megmondja, milyen fotó kell még</h3><p data-i="res3">Pontosan leírja, mit fotózz le. Ha pótolod, egyszer ingyen újranézi az összes fotót.</p></li>
+          <li data-s="0,1,2,3" class="on"><em>01</em><h3 data-i="res1_t">Ítélet és bizonyosság</h3><p data-i="res1">Négyféle ítélet, és mellette, mennyire biztos benne az AI.</p></li>
+          <li data-s="4"><em>02</em><h3 data-i="res2_t">Ha replika, megmondja, miért</h3><p data-i="res2">Jelről jelre: melyik fotón, mit lát ezen a darabon, és milyen az eredetin.</p></li>
+          <li data-s="5"><em>03</em><h3 data-i="res3_t">Ha bizonytalan, megmondja, milyen fotó kell még</h3><p data-i="res3">Pontosan leírja, mit fotózz le. Ha pótolod, egyszer ingyen újranézi az összes fotót.</p></li>
         </ol>
-        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1,2"></i><i data-s="3,4"></i></div>
+        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i><i data-s="4"></i><i data-s="5"></i></div>
       </div>
       <div class="ph-wrap" aria-hidden="true">
+        <i class="glow g-ok on" data-s="0"></i><i class="glow g-hq" data-s="1,4"></i><i class="glow g-lq" data-s="2"></i><i class="glow g-inc" data-s="3,5"></i>
         <div class="phone"><span class="tag" data-i="sample">Mintaeredmény</span><div class="screen">
-          <img class="on" data-s="0" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="1" src="img/uj/replica-hu.webp" data-img="replica" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="2" src="img/uj/reasons-hu.webp" data-img="reasons" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="3" src="img/uj/unsure-hu.webp" data-img="unsure" alt="" width="600" height="1267" loading="lazy">
-          <img data-s="4" src="img/uj/morephotos-hu.webp" data-img="morephotos" alt="" width="600" height="1267" loading="lazy">
+          <img class="on" data-s="0" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/replica-hu.webp" data-img="replica" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/lowrep-hu.webp" data-img="lowrep" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="3" src="img/uj/unsure-hu.webp" data-img="unsure" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="4" src="img/uj/reasons-hu.webp" data-img="reasons" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="5" src="img/uj/morephotos-hu.webp" data-img="morephotos" alt="" width="600" height="1267" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>
@@ -195,16 +211,16 @@
 <section class="sec tools" id="eszkozok" aria-labelledby="tools-t">
   <div class="wrap">
     <p class="eyebrow rv"><span data-i="tools_eye">Eszköztár</span> <span class="pro">PRO</span></p>
-    <h2 class="h2 rv d1" id="tools-t" data-i="tools_t">Hat eszköz. Minden helyzetre.</h2>
+    <h2 class="h2" id="tools-t" data-i="tools_t" data-words>Hat eszköz. Minden helyzetre.</h2>
     <p class="lead rv d2" data-i="tools_lead">Húzd oldalra a kártyákat.</p>
   </div>
   <div class="rail" tabindex="0" role="region" aria-labelledby="tools-t">
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-refund-hu.webp" data-img="t-refund" alt="" width="600" height="1267" loading="lazy"></div><div class="tbody"><span class="tn">01</span><h3 data-i="tb1t">Visszatérítés-segéd</h3><p data-i="tb1">Replikát kaptál? 4 lépésben megírja a panaszt a Vintednek, a PayPalnak vagy a bankodnak, és mellé teszi az ellenőrzés jelentését PDF-ben.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-pickup-hu.webp" data-img="t-pickup" alt="" width="600" height="1267" loading="lazy"></div><div class="tbody"><span class="tn">02</span><h3 data-i="tb2t">Gyors átvétel</h3><p data-i="tb2">Személyes átvételnél: 30 másodperces ellenőrzőlista és gyors fotós csekk, még mielőtt kifizeted.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-resell-hu.webp" data-img="t-resell" alt="" width="600" height="1267" loading="lazy"></div><div class="tbody"><span class="tn">03</span><h3 data-i="tb4t">Reseller mód</h3><p data-i="tb4">Vételár, eladási ár, díjak és profit darabonként, készletlistával – ha adsz-veszel, mindig látod, mennyit hozott.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-drops-hu.webp" data-img="t-drops" alt="" width="600" height="1267" loading="lazy"></div><div class="tbody"><span class="tn">04</span><h3 data-i="tb3t">Megjelenési naptár</h3><p data-i="tb3">Közelgő sneaker- és streetwear-megjelenések képpel, bolti árral és becsült viszonteladói árral – a kedvenc márkáidra szűrve.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-care-hu.webp" data-img="t-care" alt="" width="600" height="1267" loading="lazy"></div><div class="tbody"><span class="tn">05</span><h3 data-i="tb5t">Ápolás</h3><p data-i="tb5">Tisztítási és tárolási útmutató minden darabhoz, emlékeztetővel – a jól ápolt darab az értékét is megtartja.</p></div></article>
-    <article class="tcard"><div class="tshot doc"><img src="img/uj/t-ins-hu.webp" data-img="t-ins" alt="" width="600" height="849" loading="lazy"></div><div class="tbody"><span class="tn">06</span><h3 data-i="tb6t">Biztosítási jelentés</h3><p data-i="tb6">A gardróbod egyetlen PDF-ben, értékekkel és fotókkal – lakásbiztosításhoz vagy kárbejelentéshez.</p></div></article>
+    <article class="tcard"><div class="tshot"><img src="img/uj/t-refund-hu.webp" data-img="t-refund" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">01</span><h3 data-i="tb1t">Visszatérítés-segéd</h3><p data-i="tb1">Replikát kaptál? 4 lépésben megírja a panaszt a Vintednek, a PayPalnak vagy a bankodnak, és mellé teszi az ellenőrzés jelentését PDF-ben.</p></div></article>
+    <article class="tcard"><div class="tshot"><img src="img/uj/t-pickup-hu.webp" data-img="t-pickup" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">02</span><h3 data-i="tb2t">Gyors átvétel</h3><p data-i="tb2">Személyes átvételnél: 30 másodperces ellenőrzőlista és gyors fotós csekk, még mielőtt kifizeted.</p></div></article>
+    <article class="tcard"><div class="tshot"><img src="img/uj/t-resell-hu.webp" data-img="t-resell" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">03</span><h3 data-i="tb4t">Reseller mód</h3><p data-i="tb4">Vételár, eladási ár, díjak és profit darabonként, készletlistával – ha adsz-veszel, mindig látod, mennyit hozott.</p></div></article>
+    <article class="tcard"><div class="tshot"><img src="img/uj/t-drops-hu.webp" data-img="t-drops" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">04</span><h3 data-i="tb3t">Megjelenési naptár</h3><p data-i="tb3">Közelgő sneaker- és streetwear-megjelenések képpel, bolti árral és becsült viszonteladói árral – a kedvenc márkáidra szűrve.</p></div></article>
+    <article class="tcard"><div class="tshot"><img src="img/uj/t-care-hu.webp" data-img="t-care" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">05</span><h3 data-i="tb5t">Ápolás</h3><p data-i="tb5">Tisztítási és tárolási útmutató minden darabhoz, emlékeztetővel – a jól ápolt darab az értékét is megtartja.</p></div></article>
+    <article class="tcard"><div class="tshot doc"><img src="img/uj/t-ins-hu.webp" data-img="t-ins" alt="" width="600" height="849" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">06</span><h3 data-i="tb6t">Biztosítási jelentés</h3><p data-i="tb6">A gardróbod egyetlen PDF-ben, értékekkel és fotókkal – lakásbiztosításhoz vagy kárbejelentéshez.</p></div></article>
   </div>
 </section>
 
@@ -213,7 +229,7 @@
   <div class="wrap split">
     <div class="txt">
       <p class="eyebrow rv"><span data-i="clean_eye">Tisztítás-segéd</span> <span class="pro">PRO</span></p>
-      <h2 class="h2 rv d1" id="clean-t" data-i="clean_t">Tisztítás lépésről lépésre.</h2>
+      <h2 class="h2" id="clean-t" data-i="clean_t" data-words>Tisztítás lépésről lépésre.</h2>
       <p class="lead rv d2" data-i="clean_lead">Anyag szerint, kis animációkkal és időzítővel. Az Ápolás eszköz része.</p>
       <div class="cstats rv d2">
         <div><b class="count" data-to="12">12</b><span data-i="cs1">útmutató</span></div>
@@ -229,8 +245,8 @@
     </div>
     <div class="ph-wrap rv" aria-hidden="true">
       <div class="phone tilt"><div class="screen cycle">
-        <img class="on" src="img/uj/clean-hu.webp" data-img="clean" alt="" width="600" height="1267" loading="lazy">
-        <img src="img/uj/clean2-hu.webp" data-img="clean2" alt="" width="600" height="1267" loading="lazy">
+        <img class="on" src="img/uj/clean-hu.webp" data-img="clean" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        <img src="img/uj/clean2-hu.webp" data-img="clean2" alt="" width="600" height="1267" loading="lazy" decoding="async">
       </div></div>
     </div>
   </div>
@@ -240,7 +256,7 @@
 <section class="sec plans" id="pro" aria-labelledby="plans-t">
   <div class="wrap">
     <p class="eyebrow rv" data-i="plans_eye">Ingyen vagy PRO</p>
-    <h2 class="h2 rv d1" id="plans-t" data-i="plans_t">Kezdd ingyen. Válts, ha kell.</h2>
+    <h2 class="h2" id="plans-t" data-i="plans_t" data-words>Kezdd ingyen. Válts, ha kell.</h2>
     <div class="tbl rv d2" role="table" aria-labelledby="plans-t">
       <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader" data-i="col_free">Ingyen</span><span role="columnheader" class="pcol">PRO</span></div>
       <div class="tr" role="row"><span role="rowheader" data-i="r1">AI-ellenőrzés fotókból</span><span role="cell" data-i="r1f">1 / telefon</span><span role="cell" class="pcol" data-i="r1p">Teljes eredmény</span></div>
@@ -260,7 +276,7 @@
   <div class="wrap">
     <div class="tbox rv">
       <p class="eyebrow" data-i="t_eye">Zárt teszt · Android</p>
-      <h2 class="h2" id="teszt-t" data-i="t_t">Próbáld ki elsőként.</h2>
+      <h2 class="h2" id="teszt-t" data-i="t_t" data-words>Próbáld ki elsőként.</h2>
       <p class="lead" data-i="t_lead">A VERDIKT Check most zárt tesztben van a Google Play-en. Jelentkezz tesztelőnek, és küldjük a meghívót.</p>
       <ul class="req">
         <li data-i="b_r1">Androidos telefon</li>
@@ -281,7 +297,7 @@
 <section class="sec faq" id="gyik" aria-labelledby="faq-t">
   <div class="wrap narrow">
     <p class="eyebrow rv" data-i="faq_eye">GYIK</p>
-    <h2 class="h2 rv d1" id="faq-t" data-i="faq_t">Kérdésed van? Itt a válasz.</h2>
+    <h2 class="h2" id="faq-t" data-i="faq_t" data-words>Kérdésed van? Itt a válasz.</h2>
     <div class="qa rv d2">
       <details><summary data-i="q1">Biztosan megmondja, hogy eredeti?</summary><p data-i="a1">Nem. Az eredmény fotók alapján készült AI-becslés, nem hivatalos hitelesítés. Megmondja, mennyire biztos benne, és ha a fotókból nem lehet dönteni, „nem eldönthető” ítéletet ad, és leírja, milyen fotó kell még.</p></details>
       <details><summary data-i="q2">Mennyibe kerül?</summary><p data-i="a2">Telefononként 1 ellenőrzés ingyenes, az ítélettel. A teljes eredményhez PRO előfizetés vagy kredit kell; a PRO 3 napig ingyen kipróbálható. Az árakat vásárlás előtt a Google Play mutatja.</p></details>
@@ -294,11 +310,15 @@
   </div>
 </section>
 
-<!-- ============ final ============ -->
-<section class="sec final" aria-labelledby="fin-t">
-  <div class="wrap">
-    <h2 class="mega-t rv" id="fin-t"><span data-i="fin_1">Mielőtt fizetsz,</span> <span class="lime">VERDIKT.</span></h2>
-    <a class="btn btn-lime btn-big rv d1" href="#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<!-- ============ final: a glowing closing scene ============ -->
+<section class="scene final" data-scene style="--len:2" aria-labelledby="fin-t">
+  <div class="stage">
+    <div class="glow fin-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="mega-t" id="fin-t"><span class="f1" data-i="fin_1" data-words data-at="-0.25">Mielőtt fizetsz,</span> <span class="f2 lime">VERDIKT.</span></h2>
+      <i class="fin-line" aria-hidden="true"></i>
+      <a class="btn btn-lime btn-big fin-cta" href="#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 </main>
