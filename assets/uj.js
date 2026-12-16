@@ -51,7 +51,7 @@
     cg7: 'Wool / knitwear', cg8: 'Down jacket', cg9: 'Technical jacket', cg10: 'Leather bag / belt', cg11: 'Baseball cap', cg12: 'Storage',
     clean_fine: 'General guidance – always check the item’s care label and the maker’s advice.',
     plans_eye: 'Free or PRO', plans_t: 'Start free. Upgrade when you need it.', col_free: 'Free',
-    r1: 'AI check from photos', r1f: '1 per phone', r1p: 'The full result for every check',
+    r1: 'AI check from photos', r1f: '1 / phone', r1p: 'Full result',
     r2: 'Verdict and certainty', r3: 'Reasons sign by sign', r3f: 'Summary only', r4: 'Price verdict and resale price',
     r5: 'Link check', r6: 'Video check', r7: 'The 6 tools and the cleaning helper',
     plans_note: 'You can try PRO free for 3 days. Without a subscription you can unlock a single check with a credit (1 credit = 1 full check). Google Play shows the prices before you buy.',

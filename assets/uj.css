@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-lime{background:var(--lime);color:#0B0C0F;box-shadow:0 8px 30px -8px rgba(200,240,74,.55)}
 .btn-lime:hover{background:#D8FF5C}
-.btn-big{min-height:56px;padding:0 26px;font-size:17px}
+.btn-big{min-height:56px;padding:0 26px;font-size:17px;max-width:100%;white-space:normal;text-align:center;line-height:1.2}
 .store{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 18px 0 14px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03)}
 .store svg{width:24px;height:24px}
 .store span{display:flex;flex-direction:column;line-height:1.1}
@@ -65,7 +65,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lang button{min-width:40px;min-height:36px;border-radius:999px;font:700 13px/1 var(--f-b);color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--fg);color:var(--ink)}
 .hdr-cta{min-height:40px;padding:0 14px;font-size:14px}
-@media (max-width:379px){.logo i{display:none}.hdr{gap:8px}.hdr-cta{padding:0 12px;font-size:13px}.lang button{min-width:36px}}
+@media (max-width:439px){.logo i{display:none}.hdr{gap:8px;padding:0 16px}.hdr-cta{padding:0 13px;font-size:13.5px}.lang button{min-width:36px}}
+@media (max-width:359px){.hdr{gap:6px;padding:0 12px}.logo{gap:5px}.logo b{font-size:15px}.logo svg{width:17px;height:17px}.hdr-cta{padding:0 11px;font-size:12.5px}.lang button{min-width:33px;font-size:12px}}
+@media (max-width:400px){.btn-big{padding:0 20px;font-size:16px}}
 
 /* ---------- scenes (pinned while you scroll through them) ---------- */
 .scene{position:relative}
@@ -80,7 +82,7 @@ html.js:not(.rm) .stage{position:sticky;top:0;height:var(--vh);overflow:hidden;p
   box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -30px rgba(200,240,74,.32);transform-style:preserve-3d}
 .phone::after{content:'';position:absolute;left:50%;top:calc(var(--pw) * .055);width:calc(var(--pw) * .035);aspect-ratio:1;border-radius:50%;background:#050507;transform:translateX(-50%);box-shadow:0 0 0 2px #15171c}
 .screen{position:relative;aspect-ratio:600/1267;border-radius:calc(var(--pw) * .12);overflow:hidden;background:#0B0C0F}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1);transform:scale(1.04)}
+.screen img{position:absolute;inset:0;backface-visibility:hidden;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1);transform:scale(1.04)}
 .screen img.on{opacity:1;transform:none}
 .phone .tag{position:absolute;z-index:2;top:calc(var(--pw) * -.05);right:calc(var(--pw) * -.04);font:700 11px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;background:var(--amber);color:#0B0C0F;padding:7px 10px;border-radius:999px;box-shadow:0 8px 20px -6px rgba(0,0,0,.7)}
 
@@ -123,7 +125,7 @@ html.js:not(.rm) .state span{opacity:clamp(.13,calc(var(--p,0) * 3.4 - var(--i) 
 .num-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
 .num{border-top:1px solid var(--line2);padding-top:14px;min-width:0}
 .num b{display:block;font:900 clamp(64px,21vw,148px)/.9 var(--f-d);letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.num .nl{display:block;font:800 17px/1.2 var(--f-d);margin-top:8px}
+.num .nl{display:block;font:800 clamp(14px,4.4vw,17px)/1.2 var(--f-d);margin-top:8px;overflow-wrap:break-word}
 .num small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:6px}
 @media (min-width:900px){.num-grid{grid-template-columns:repeat(4,1fr)}}
 
@@ -140,8 +142,8 @@ html.js:not(.rm) .state span{opacity:clamp(.13,calc(var(--p,0) * 3.4 - var(--i) 
 .bars i{flex:1;height:4px;border-radius:4px;background:var(--line2);overflow:hidden;position:relative}
 .bars i::after{content:'';position:absolute;inset:0;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
 .bars i.on::after,.bars i.done::after{transform:none}
-.vchips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.vchips li{font:700 12px/1 var(--f-m);letter-spacing:.05em;text-transform:uppercase;padding:8px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);transition:background .35s,color .35s,border-color .35s}
+.vchips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.vchips li{font:700 11px/1 var(--f-m);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);transition:background .35s,color .35s,border-color .35s}
 .vchips .v-ok{--vc:var(--lime)}.vchips .v-hq{--vc:var(--amber)}.vchips .v-lq{--vc:var(--red)}.vchips .v-inc{--vc:var(--slate)}
 .vchips li{border-color:color-mix(in srgb,var(--vc) 45%,transparent);color:var(--vc)}
 html.js:not(.rm) .vchips li{border-color:var(--line2);color:var(--muted)}
@@ -161,10 +163,11 @@ html.js:not(.rm) .steps .ph-wrap{min-height:0;align-items:flex-start}
 html.js:not(.rm) .steps .phone{--pw:min(300px,64vw,calc((var(--vh) - var(--hdr) - var(--reserve,330px)) * .455))}
 html.js:not(.rm) .steps .eyebrow{margin-bottom:8px}
 html.js:not(.rm) .steps .note{display:none}
-html.js:not(.rm) .res{--reserve:372px}
-html.js:not(.rm) .res .h2{display:none}
-@media (max-height:740px){html.js:not(.rm) .steps .h2{display:none}html.js:not(.rm) .steps{--reserve:258px}html.js:not(.rm) .res{--reserve:300px}}
-@media (max-height:600px){html.js:not(.rm) .steps .stx p{display:none}html.js:not(.rm) .steps .stx{min-height:40px}html.js:not(.rm) .steps{--reserve:180px}html.js:not(.rm) .res{--reserve:224px}}
+html.js:not(.rm) .steps .h2{display:none}
+html.js:not(.rm) .steps{--reserve:250px}
+html.js:not(.rm) .res{--reserve:300px}
+@media (max-height:740px){html.js:not(.rm) .steps{--reserve:238px}html.js:not(.rm) .res{--reserve:288px}}
+@media (max-height:600px){html.js:not(.rm) .steps .stx p{display:none}html.js:not(.rm) .steps .stx{min-height:40px}html.js:not(.rm) .steps{--reserve:170px}html.js:not(.rm) .res{--reserve:222px}}
 /* phone motion in the scenes */
 html.js:not(.rm) .how .phone{transform:rotateY(calc((.5 - var(--p,0)) * 22deg)) rotateX(6deg)}
 html.js:not(.rm) .link .phone{transform:rotateY(calc((var(--p,0) - .5) * -40deg)) rotateZ(calc((var(--p,0) - .5) * 4deg))}
@@ -207,8 +210,8 @@ html.js:not(.rm) .res .phone{transform:scale(calc(.94 + var(--p,0) * .06)) rotat
 /* 8. cleaning */
 .clean .split{padding:0 var(--pad)}
 .cstats{display:flex;gap:10px;margin:22px 0 18px;flex-wrap:wrap}
-.cstats div{flex:1 1 90px;border:1px solid var(--line2);border-radius:16px;padding:12px 14px}
-.cstats b{display:block;font:900 34px/1 var(--f-d);color:var(--lime);font-variant-numeric:tabular-nums}
+.cstats div{flex:1 1 0;min-width:0;border:1px solid var(--line2);border-radius:16px;padding:12px clamp(10px,3vw,14px)}
+.cstats b{display:block;white-space:nowrap;font:900 clamp(22px,7vw,36px)/1 var(--f-d);color:var(--lime);font-variant-numeric:tabular-nums}
 .cstats span{font-size:13px;color:var(--muted)}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chips li{font-size:13.5px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
@@ -219,7 +222,7 @@ html.js:not(.rm) .clean .phone.tilt{transform:rotateY(-12deg) rotateX(4deg)}
 /* 9. plans */
 .plans .h2{margin-bottom:28px}
 .tbl{border:1px solid var(--line2);border-radius:22px;overflow:hidden;max-width:820px}
-.tr{display:grid;grid-template-columns:1.25fr .85fr 1fr;align-items:center}
+.tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr) minmax(0,.95fr);align-items:center}
 .tr>span{padding:13px 12px;font-size:14.5px;line-height:1.35;color:var(--fg2);min-width:0;border-top:1px solid var(--line)}
 .tr>span:first-child{color:var(--fg);font-weight:600}
 .tr.th>span{border-top:0;font:800 15px/1.2 var(--f-d);color:var(--fg)}
@@ -239,6 +242,7 @@ html.js:not(.rm) .clean .phone.tilt{transform:rotateY(-12deg) rotateX(4deg)}
 .req li::before{content:'';flex:none;width:18px;height:18px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0C0F' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
 .tbox .fine{margin-top:14px}
 @media (min-width:760px){.tbox{padding:56px}}
+@media (max-width:359px){.tbox{padding:28px 16px}.tbox .btn-big{padding:0 16px;font-size:15px}}
 
 /* 11. FAQ */
 .faq .h2{margin-bottom:24px}
