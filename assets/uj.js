@@ -1,4 +1,4 @@
-/* VERDIKT Check – new homepage (uj.html): language switch, scroll scenes, counters, reveals.
+/* VERDIKT Check – homepage (index.html): language switch, sign-up form, scroll scenes, counters, reveals.
    No libraries, no trackers. With "reduce motion" nothing animates: the page is laid out as plain sections. */
 (function () {
   'use strict';
@@ -72,6 +72,11 @@
     l_terms: 'Terms of use', l_privacy: 'Privacy', l_delete: 'Delete account', l_child: 'Child safety', l_verify: 'Verify a certificate', l_imp: 'Legal notice',
     indep: 'An independent service, not affiliated with any brand.', foot_disc: 'The result is an AI estimate, not an official authentication.',
     legal: 'Legal information',
+    h_link: 'Get notified at launch', h_t: 'Get notified – we’ll tell you when it’s out.', h_ph: 'Your email', h_btn: 'Notify me',
+    h_done: 'You’re on the list! We’ll tell you when it’s out.', b_label: 'Email address',
+    b_ok: 'I’m 16 or older and I accept the <a href="privacy.html#en" target="_blank" rel="noopener">privacy policy</a>.',
+    e_email: 'That doesn’t look like a valid email address.', e_ok: 'Please confirm you’re 16+ and accept the privacy policy.',
+    e_rate: 'Too many sign-ups from here. Please try again tomorrow.', e_net: 'Couldn’t send it right now. Please try again a bit later.', sending: 'Sending…',
     _title: 'VERDIKT Check – Authentic? Replica? Let’s find out.',
     _desc: 'Snap the branded sneakers, clothing or bag, and the AI estimates in about a minute whether it’s authentic – with its reasons. An AI estimate, not an official authentication.'
   };
@@ -79,7 +84,38 @@
   $$('[data-i]').forEach(function (el) { HU[el.getAttribute('data-i')] = el.textContent; });
   $$('[data-i-html]').forEach(function (el) { HU[el.getAttribute('data-i-html')] = el.innerHTML; });
   $$('[data-ia]').forEach(function (el) { HU[el.getAttribute('data-ia')] = el.getAttribute('aria-label'); });
+  $$('[data-iph]').forEach(function (el) { HU[el.getAttribute('data-iph')] = el.getAttribute('placeholder'); });
   HU.vlist = 'Ítéletek';
+  HU.e_email = 'Ez nem tűnik érvényes e-mail-címnek.';
+  HU.e_ok = 'Pipáld be, hogy elmúltál 16 éves, és elfogadod a tájékoztatót.';
+  HU.e_rate = 'Túl sok jelentkezés érkezett innen. Próbáld újra holnap.';
+  HU.e_net = 'Most nem sikerült elküldeni. Próbáld újra kicsit később.';
+  HU.sending = 'Küldés…';
+
+  /* sign-up mode (config.js), the same switches as on the old homepage:
+     signup 'notify' = the "tell me when it's out" form too; testers: false = tester sign-up not open yet; 'closed' = only "coming soon" */
+  var CFG = window.SITE || {}, MODE = CFG.signup || 'tester', CLOSED = MODE === 'closed', NOTIFY = MODE === 'notify';
+  var TCLOSED = CLOSED || (NOTIFY && CFG.testers === false);
+  if (TCLOSED) {
+    HU.t_eye = 'Zárt teszt · hamarosan'; EN.t_eye = 'Closed test · coming soon';
+    HU.t_t = 'Tesztelés hamarosan.'; EN.t_t = 'Testing soon.';
+    HU.t_lead = 'A VERDIKT Check zárt tesztje nemsokára indul a Google Play-en, Androidra. A tesztelő-jelentkezés most még zárva van.';
+    EN.t_lead = 'The closed test of VERDIKT Check starts soon on Google Play, for Android. Tester sign-ups aren’t open yet.';
+  }
+  if (NOTIFY && TCLOSED) {
+    HU.cta_tester = 'Értesíts az indulásról'; EN.cta_tester = 'Notify me at launch';
+    HU.a6 = 'Androidon. Hamarosan a Google Play-en – kérj értesítést, és szólunk, amint letölthető.';
+    EN.a6 = 'Android. Coming soon to Google Play – get notified and we’ll tell you when it’s out.';
+    $$('a[href="#teszt"]').forEach(function (a) { a.setAttribute('href', '#hsu'); });
+  }
+  if (CLOSED) {
+    HU.cta_tester = 'Tesztelés hamarosan'; EN.cta_tester = 'Testing soon';
+    HU.t_t = 'Hamarosan indulunk.'; EN.t_t = 'Coming soon.';
+    HU.t_lead = 'A VERDIKT Check zárt tesztje nemsokára indul a Google Play-en, Androidra. A jelentkezés most még zárva van. Kövess minket TikTokon és Instagramon – ott szólunk elsőként, amikor jelentkezni lehet.';
+    EN.t_lead = 'The closed test of VERDIKT Check starts soon on Google Play, for Android. Sign-ups aren’t open yet. Follow us on TikTok and Instagram – that’s where we’ll announce it first when sign-ups open.';
+    HU.a6 = 'Androidon. Hamarosan a Google Play-en – kövess minket TikTokon vagy Instagramon, ott szólunk elsőként, amikor jelentkezni lehet.';
+    EN.a6 = 'Android. Coming soon to Google Play – follow us on TikTok or Instagram, that’s where we’ll announce it first when sign-ups open.';
+  }
   HU._title = document.title;
   var md = document.querySelector('meta[name="description"]');
   HU._desc = md ? md.getAttribute('content') : '';
@@ -92,6 +128,7 @@
     $$('[data-i]').forEach(function (el) { var v = D[el.getAttribute('data-i')]; if (v != null) el.textContent = v; });
     $$('[data-i-html]').forEach(function (el) { var v = D[el.getAttribute('data-i-html')]; if (v != null) el.innerHTML = v; });
     $$('[data-ia]').forEach(function (el) { var v = D[el.getAttribute('data-ia')]; if (v != null) el.setAttribute('aria-label', v); });
+    $$('[data-iph]').forEach(function (el) { var v = D[el.getAttribute('data-iph')]; if (v != null) el.setAttribute('placeholder', v); });
     $$('.vchips').forEach(function (el) { el.setAttribute('aria-label', D.vlist); });
     $$('[data-img]').forEach(function (im) { var s = 'img/uj/' + im.getAttribute('data-img') + '-' + cur + '.webp'; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
     if (window.__vkSplit) window.__vkSplit();
@@ -101,8 +138,31 @@
   }
   var q = (location.search.match(/[?&]lang=(hu|en)\b/) || [])[1];
   var start = q || store.get('vk-lang') || ((navigator.language || 'hu').toLowerCase().indexOf('hu') === 0 ? 'hu' : 'en');
-  if (start !== 'hu') applyLang(start);
+  applyLang(start);
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { var l = b.getAttribute('data-lang'); store.set('vk-lang', l); applyLang(l); }); });
+  /* "tell me when it's out": the same request as the old homepage sent (e-mail, consent, hidden robot field) */
+  var form = document.getElementById('hsu');
+  if (form && NOTIFY) {
+    var api = ((CFG.supabaseUrl && !/IDE_IRD/.test(CFG.supabaseUrl)) ? CFG.supabaseUrl : 'https://vtiuuginymzhxndrmjxs.supabase.co').replace(/\/+$/, '') + '/functions/v1/api';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var D = cur === 'en' ? EN : HU, msg = document.getElementById('hsu-msg'), btn = document.getElementById('hsu-btn'), input = document.getElementById('hsu-email');
+      var email = input.value.trim(), ok = document.getElementById('hsu-ok').checked;
+      var err = function (k) { msg.textContent = D[k]; msg.className = 'msg err'; };
+      if (!/^[^\s@]{1,64}@[^\s@]+\.[a-z]{2,24}$/i.test(email) || email.length > 254) { err('e_email'); input.focus(); return; }
+      if (!ok) { err('e_ok'); return; }
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = D.sending;
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'tester_signup', email: email, consent: true, lang: cur, hp: form.company.value, test: false }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); })
+        .then(function (r) {
+          btn.disabled = false;
+          if (r.status === 200 && r.body && r.body.ok) { msg.textContent = ''; form.classList.add('sent'); document.getElementById('hsu-done').hidden = false; return; }
+          var c = r.body && r.body.error && r.body.error.code;
+          err(c === 'bad_email' ? 'e_email' : c === 'consent' ? 'e_ok' : c === 'rate_limited' ? 'e_rate' : 'e_net');
+        })
+        .catch(function () { btn.disabled = false; err('e_net'); });
+    });
+  }
   var y = document.getElementById('year'); if (y) y.textContent = String(new Date().getFullYear());
 
   /* ---------- motion ---------- */
