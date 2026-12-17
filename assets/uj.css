@@ -336,6 +336,7 @@ html.beta-closed .notify{margin-top:6px;padding-top:0;border-top:0}
 .nform .msg{min-height:1.4em;margin-top:8px;font-size:14px;color:var(--fg2)}
 .nform .msg.err{color:#FF8A80}
 .nform.sent{display:none}
+.nf-done[hidden]{display:none}
 .nf-done{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--lime)}
 .nf-done svg{width:22px;height:22px;flex:none}
 @media (max-width:359px){.nf-row .btn{padding:0 14px}.nf-row input{padding:0 14px}}
