@@ -206,6 +206,7 @@
   }
   var storeOK = (function () { try { localStorage.setItem('vk-t', '1'); localStorage.removeItem('vk-t'); return true; } catch (e) { return false; } })();
   var q = (location.search.match(/[?&]lang=(hu|en)\b/) || [])[1];
+  if (q) store.set('vk-lang', q); // a link that names the language keeps it for the other pages too
   var start = q || store.get('vk-lang') || ((navigator.language || 'hu').toLowerCase().indexOf('hu') === 0 ? 'hu' : 'en');
   applyLang(start);
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { var l = b.getAttribute('data-lang'); store.set('vk-lang', l); applyLang(l); }); });
@@ -390,7 +391,7 @@
   function Disc(root) {
     var stage = root.querySelector('.dk-stage'), top = root.querySelector('.dk-top'), its = $$('.dk-it', root);
     var info = root.querySelector('.dk-info'), nEl = root.querySelector('.dk-n'), nameEl = root.querySelector('.dk-name'), list = root.querySelector('.dk-list');
-    var dots = $$('.dk-dots i', root), cats = $$('.dk-grid > li', root), all = root.parentNode.querySelector('.dk-all');
+    var dots = $$('.dk-dots i', root), cats = $$('.dk-grid > li', root.parentNode), all = root.parentNode.querySelector('.dk-all');
     var N = its.length, STEP = 360 / N, th = 0, target = 0, raf = 0, last = 0, front = -1, W = 0, H = 0;
     var anim = true, autoOn = true, vis = false, autoT = 0, slow = false, drag = null;
     function size() { W = stage.clientWidth; H = stage.clientHeight; }
@@ -489,7 +490,7 @@
       stage._p = null; root.classList.remove('drag');
       if (p.on) {
         drag = null; slow = false;
-        var proj = th + (anim ? p.v * 160 / (W || 300) * 150 : 0);
+        var proj = th + (anim ? p.v * 110 / (W || 300) * 150 : 0);
         target = Math.round(proj / STEP) * STEP;
         kick();
       } else if (e.type === 'pointerup' && p.it) { // a tap on a category brings it to the front

@@ -219,6 +219,10 @@ html.lite:not(.rm) [data-words].in{opacity:1;transform:none}
 .odo .dg{display:block;height:var(--lh);overflow:hidden}
 .odo .st{display:block;transform:translate3d(0,0,0);transition:transform 2.4s cubic-bezier(.16,.84,.3,1)}
 .odo .st i{display:block;font-style:normal;height:var(--lh);line-height:var(--lh)}
+/* the columns hug each other (a narrow 1 next to a wide 0 would otherwise leave a gap) */
+.count.odo{font-variant-numeric:proportional-nums}
+.odo .sr + .dg:not(:last-child) .st i{text-align:right}
+.odo .dg:last-child:not(.sr + .dg) .st i{text-align:left}
 .num .odo .st{background:linear-gradient(90deg,#C8F04A 0%,#E6F25A 40%,#FFB020 100%);background-size:calc(var(--cols) * 100%) 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .odo.go .st{transform:translate3d(0,calc(var(--k) * var(--lh) * -1),0)}
 
