@@ -199,8 +199,8 @@ html.lite:not(.rm) [data-words].in{opacity:1;transform:none}
 .who{padding-top:0}
 .who-grid{display:grid;gap:14px}
 .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px}
-.card .ic,.go .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(200,240,74,.12);color:var(--lime);margin-bottom:14px}
-.card .ic svg,.go .ic svg{width:22px;height:22px}
+.card .ic,.gcard .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(200,240,74,.12);color:var(--lime);margin-bottom:14px}
+.card .ic svg,.gcard .ic svg{width:22px;height:22px}
 .card h3{font:800 20px/1.2 var(--f-d);margin-bottom:6px}
 .card p{color:var(--fg2);font-size:15px}
 @media (min-width:760px){.who-grid{grid-template-columns:repeat(3,1fr)}}
@@ -528,9 +528,9 @@ html.lite .dk-it{will-change:auto}
 /* home: one card for each of the other tabs */
 .more .h2{margin-bottom:24px}
 .go-grid{display:grid;gap:12px}
-.go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 16px 18px 18px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));text-decoration:none}
-.go:hover{border-color:rgba(200,240,74,.45)}
-.go .ic{margin:0}
+.gcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 16px 18px 18px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));text-decoration:none}
+.gcard:hover{border-color:rgba(200,240,74,.45)}
+.gcard .ic{margin:0}
 .go-t{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .go-t b{font:800 19px/1.2 var(--f-d)}
 .go-p{display:block;margin-top:4px;color:var(--fg2);font-size:14.5px;line-height:1.45}
