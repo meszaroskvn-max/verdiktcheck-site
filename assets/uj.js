@@ -1,5 +1,6 @@
-/* VERDIKT Check – homepage (index.html): language switch, sign-up form, scroll scenes, counters, reveals.
-   No libraries, no trackers. With "reduce motion" nothing animates: the page is laid out as plain sections. */
+/* VERDIKT Check – the site's pages (index, funkciok, butik, eszkozok, pro, gyik): language switch, tabs, sign-up form,
+   scroll scenes, counters, the category disc, reveals. No libraries, no trackers.
+   With "reduce motion" nothing animates: the pages are laid out as plain sections. */
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -62,7 +63,7 @@
     t_btn: 'Apply as a tester', t_fine: 'A short form – about a minute.',
     faq_eye: 'FAQ', faq_t: 'Questions? Here are the answers.',
     q1: 'Does it tell me for sure that it’s genuine?', a1: 'No. The result is an AI estimate based on photos, not an official authentication. It tells you how sure it is, and if the photos aren’t enough, it gives an “inconclusive” verdict and describes which photos it still needs.',
-    q2: 'How much does it cost?', a2: 'One check per phone is free, with the verdict. The full result needs PRO or a credit; you can try PRO free for 3 days. Google Play shows the prices before you buy.',
+    q2: 'How much does it cost?', a2: 'One check per phone is free, with the verdict and its certainty. With PRO you always get the full result, for up to 60 checks a day, and it opens the video check, the Link check and the Toolbox, among others. You can try PRO free for 3 days; without a subscription you can unlock a single check with a credit. Google Play shows the prices before you buy. All the details are on the <a href="pro.html">PRO page</a>.',
     q3: 'What can it check?', a3: 'Branded sneakers, hoodies, T-shirts, jackets, bags, caps, belts and other items. The brand picker lists 510 brands, but you can type any brand.',
     q4: 'How does the Link check work?', a4: 'Paste the listing’s link: the app reads the title, the price and the main photo from it. The rest – the item photos, the description, the seller’s profile and reviews – it reviews from your screenshots.',
     q5: 'What happens to my photos?', a5: 'For the analysis they are sent over a secure connection to our AI provider (Anthropic). Details in the <a href="privacy.html">privacy policy</a>.',
@@ -77,6 +78,62 @@
     b_ok: 'I’m 16 or older and I accept the <a href="privacy.html#en" target="_blank" rel="noopener">privacy policy</a>.',
     e_email: 'That doesn’t look like a valid email address.', e_ok: 'Please confirm you’re 16+ and accept the privacy policy.',
     e_rate: 'Too many sign-ups from here. Please try again tomorrow.', e_net: 'Couldn’t send it right now. Please try again a bit later.', sending: 'Sending…',
+    // header, tabs, page heads
+    logo_l: 'VERDIKT Check – Home', nav_l: 'Pages', tab_home: 'Home', tab_feat: 'Features', tab_btq: 'Boutique', tab_tools: 'Tools', tab_faq: 'FAQ',
+    status: 'Closed test', jump_l: 'On this page',
+    fp_eye: 'Features', fp_t: 'Photo, video, link. One verdict.', fp_lead: 'How a check works, the video check and the Link check – and what the result looks like.',
+    bp_eye: 'Your own boutique', bp_t: 'Your wardrobe, with a shop window.', bp_lead: 'Your public wardrobe appears on your profile as your own boutique – and you fit it out.',
+    ep_eye: 'Tools', ep_t: 'It doesn’t stop at the check.', ep_lead: 'Six PRO tools from buying to insurance, and a cleaning helper that goes step by step.',
+    pp_lead: 'One check per phone is free. PRO opens everything – try it free for 3 days.',
+    gp_lead: 'Can’t find the answer? Write to us: <a data-site="email" href="mailto:support@verdiktcheck.com">support@verdiktcheck.com</a>',
+    // home: the disc and the cards
+    spin_eye: 'Photo helper', spin_t: 'What should you shoot?', spin_lead: 'For each category, the app shows which photos it needs. 8 categories – give it a spin and see.',
+    spin_cap: 'Drag or spin the disc', dk_l: 'Category disc: turn it with the left and right arrow keys.', dk_prev: 'Previous category', dk_next: 'Next category',
+    dk_cat: 'Category', dk_shoot: 'Shoot these:', dk_all: 'All 8 categories as a list',
+    c_shoes: 'Shoes', c_hoodie: 'Hoodie', c_tshirt: 'T-shirt', c_jacket: 'Jacket', c_bag: 'Bag', c_cap: 'Cap', c_belt: 'Belt', c_other: 'Other',
+    s_side: 'Side view', s_sole: 'Sole', s_insole: 'Inside label', s_logo: 'Logo', s_stitch: 'Stitching', s_box: 'Box label', s_front: 'Front', s_neck: 'Neck label',
+    s_care: 'Care label', s_zip: 'Zip & hardware', s_inside: 'Inside label / code', s_hardware: 'Hardware', s_dust: 'Dust bag / box', s_back: 'Back',
+    more_eye: 'Explore', more_t: 'More than a verdict.',
+    go1_t: 'Video check', go1: 'Walk around the piece: the AI also looks at the 6 sharpest moments of the video.',
+    go2_t: 'Link check', go2: 'Paste the listing’s link; the rest it reviews from your screenshots.',
+    go3_t: 'Your own boutique', go3: 'Your public wardrobe with a shop window, fitted out in 12 styles.',
+    go4_t: 'PRO', go4: 'What’s free and what PRO adds – in one table.',
+    // video check
+    video_eye: 'Video check', video_t: 'Walk around it. More angles, a sharper verdict.',
+    vid1_t: 'Walk around the piece', vid1: 'Next to the photos you can add a video: walk slowly around the piece in 10–20 seconds – every side, the sole, the label, the logo. Record it in the app or pick one from your gallery (3 seconds to 3 minutes).',
+    vid2_t: 'The 6 sharpest moments', vid2: 'From the whole video the app picks the 6 sharpest moments and skips dark or blurred parts. The video itself is not uploaded – only these frames.',
+    vid3_t: 'More angles, a more accurate verdict', vid3: 'The AI looks at these frames as well as the photos, so it sees the piece from more angles and the verdict is more accurate. The result shows it too: “Video: 6 frames”.',
+    // own boutique
+    btq_t: 'The boutique in short', bs1: 'styles', bs2: 'tabs to fit it out', bs3: 'podiums in the window', bs_styles: 'The 12 styles',
+    th1: 'Sneaker lab', th2: 'Street', th3: 'Vintage', th4: 'Gallery', th5: 'Tokyo', th6: 'Miami', th7: 'Garage', th8: 'Arcade', th9: 'Luxury', th10: 'Vault', th11: 'Holo', th12: 'Space',
+    bs_pro: 'The boutique is free, but some items are PRO: for example the Luxury, Vault, Holo and Space styles, the LED lights, and the gold and glass podiums.',
+    bf_t: 'A window outside, podiums inside.',
+    bf1_t: 'The shop window', bf1: 'It has a sign and an awning. In the window, 3 podiums hold your pinned or most valuable pieces; the rest go on the shelf. An OPEN sign hangs outside and Verdi stands in the door. If only you can see the wardrobe, the sign says CLOSED.',
+    bf2_t: 'Step inside', bf2: 'Inside, the featured pieces stand on the podiums, with a shoe wall, a rail and a shelf. Tap a piece to see it up close, with the AI estimate and a note that it is not an official authentication. Visitors can give it a Verdi-like, save it to their wishlist or start their own check.',
+    bf3_t: 'You fit it out', bf3: 'Fitting it out has 11 tabs:',
+    bt1: 'Photos', bt2: 'Style', bt3: 'Wall', bt4: 'LED', bt5: 'Light', bt6: 'Podium', bt7: 'Awning', bt8: 'Sign', bt9: 'Letters', bt10: 'Verdi', bt11: 'Window',
+    bf4: 'The leaderboard only shows the brand, the model and the estimated value – never a photo.',
+    // free or PRO
+    g1: 'Checks', g2: 'Buying and selling', g3: 'Wardrobe and tools', g4: 'Profile and style',
+    p1: 'AI check from photos', p1f: '1 / phone', p1p: 'Up to 60 a day, always with the full result',
+    p2: 'Verdict and certainty', p3: 'Reasons sign by sign', p3f: 'Summary only', p4: 'Video check', p5: 'Link check (Vinted, Instagram, Facebook…)',
+    p6: 'Price verdict', p7: 'Suggested resale price and listing writer', p8: 'Genuine for less', p8s: 'Shows where you can get the original for less.',
+    p9: 'Price drop alerts', p10: 'Check certificate for selling, with a code',
+    p10s: 'Can be checked on the <a href="verify.html">certificate check page</a>. It is an AI estimate too, not an official authentication.',
+    p11: 'Wardrobe value and monthly report', p12: 'The 6 Toolbox tools and the cleaning helper',
+    p12s: 'Refund helper, Quick pickup, Reseller mode, Release calendar, Care, Insurance report',
+    p13: 'Your own boutique', p13f: 'Yes, with the basic styles', p13p: 'Yes, with PRO styles, LED lights, gold and glass podiums',
+    p14: 'App icons', p14f: '20 icons: 2 right away, 18 unlock with daily use', p14p: 'Plus 4 PRO-only icons: Gold, Volt, Sunset, Bling',
+    p15: 'Video cover and video profile picture', p15f: 'After 500 and 1,000 Verdi-likes', p15p: 'Right away',
+    p16: 'PRO badge on your profile picture and boutique',
+    q8: 'What is the video check?', a8: 'A PRO feature: next to the photos you can add a short video in which you walk slowly around the piece in 10–20 seconds. From the whole video the app picks the 6 sharpest moments, and the AI looks at them as well as the photos, so it sees the piece from more angles. The video itself is not uploaded – only the chosen frames go to the analysis.',
+    q9: 'What is the own boutique?', a9: 'Your public wardrobe appears on your profile as your own boutique: with a shop window, 3 podiums and a shelf, and you can fit it out in 12 styles. Visitors can step inside, see the pieces up close with the AI estimate, give a Verdi-like or save them to their wishlist. The boutique is free; some styles and items are PRO. The leaderboard never shows a photo.',
+    // page titles and descriptions
+    _title_funkciok: 'Features – VERDIKT Check', _desc_funkciok: 'How a check from photos works, the video check, the Link check – and what the result looks like, with its reasons. An AI estimate, not an official authentication.',
+    _title_butik: 'Your own boutique – VERDIKT Check', _desc_butik: 'Your public wardrobe appears on your profile as your own boutique: a shop window, 3 podiums, 12 styles and 11 tabs to fit it out.',
+    _title_eszkozok: 'Tools – VERDIKT Check', _desc_eszkozok: 'Six PRO tools – Refund helper, Quick pickup, Reseller mode, Release calendar, Care, Insurance report – and a step-by-step cleaning helper.',
+    _title_pro: 'Free or PRO – VERDIKT Check', _desc_pro: 'What you get free and what PRO adds: the full result, video check, Link check, resale price, tools, your own boutique. Try PRO free for 3 days.',
+    _title_gyik: 'FAQ – VERDIKT Check', _desc_gyik: 'Frequently asked questions about VERDIKT Check: how sure it is, what it costs, what it can check, how the Link check, the video check and the own boutique work.',
     _title: 'VERDIKT Check – Authentic? Replica? Let’s find out.',
     _desc: 'Snap the branded sneakers, clothing or bag, and the AI estimates in about a minute whether it’s authentic – with its reasons. An AI estimate, not an official authentication.'
   };
@@ -91,12 +148,14 @@
   HU.e_rate = 'Túl sok jelentkezés érkezett innen. Próbáld újra holnap.';
   HU.e_net = 'Most nem sikerült elküldeni. Próbáld újra kicsit később.';
   HU.sending = 'Küldés…';
+  var PAGE = doc.getAttribute('data-page') || 'home';
 
   /* sign-up mode (config.js), the same switches as on the old homepage:
      signup 'notify' = the "tell me when it's out" form too; testers: false = tester sign-up not open yet; 'closed' = only "coming soon" */
   var CFG = window.SITE || {}, MODE = CFG.signup || 'tester', CLOSED = MODE === 'closed', NOTIFY = MODE === 'notify';
   var TCLOSED = CLOSED || (NOTIFY && CFG.testers === false);
   if (TCLOSED) {
+    HU.status = 'Hamarosan'; EN.status = 'Coming soon';
     HU.t_eye = 'Zárt teszt · hamarosan'; EN.t_eye = 'Closed test · coming soon';
     HU.t_t = 'Tesztelés hamarosan.'; EN.t_t = 'Testing soon.';
     HU.t_lead = 'A VERDIKT Check zárt tesztje nemsokára indul a Google Play-en, Androidra. A tesztelő-jelentkezés most még zárva van.';
@@ -106,7 +165,7 @@
     HU.cta_tester = 'Értesíts az indulásról'; EN.cta_tester = 'Notify me at launch';
     HU.a6 = 'Androidon. Hamarosan a Google Play-en – kérj értesítést, és szólunk, amint letölthető.';
     EN.a6 = 'Android. Coming soon to Google Play – get notified and we’ll tell you when it’s out.';
-    $$('a[href="#teszt"]').forEach(function (a) { a.setAttribute('href', '#hsu'); });
+    $$('a[href$="#teszt"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/#teszt$/, '#hsu')); });
   }
   if (CLOSED) {
     HU.cta_tester = 'Tesztelés hamarosan'; EN.cta_tester = 'Testing soon';
@@ -116,6 +175,8 @@
     HU.a6 = 'Androidon. Hamarosan a Google Play-en – kövess minket TikTokon vagy Instagramon, ott szólunk elsőként, amikor jelentkezni lehet.';
     EN.a6 = 'Android. Coming soon to Google Play – follow us on TikTok or Instagram, that’s where we’ll announce it first when sign-ups open.';
   }
+  // each page has its own title and description
+  if (EN['_title_' + PAGE]) { EN._title = EN['_title_' + PAGE]; EN._desc = EN['_desc_' + PAGE]; }
   HU._title = document.title;
   var md = document.querySelector('meta[name="description"]');
   HU._desc = md ? md.getAttribute('content') : '';
@@ -135,8 +196,17 @@
     document.title = D._title;
     if (md) md.setAttribute('content', D._desc);
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === cur)); });
+    $$('[data-site="email"]').forEach(function (a) { var e = CFG.email || 'support@verdiktcheck.com'; a.textContent = e; a.setAttribute('href', 'mailto:' + e); });
+    // the choice is kept in the browser; where it can't be (some private windows) the links between the pages carry it
+    if (!storeOK) $$('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href'), m = h.match(/^(\.\/|[a-z-]+\.html)(\?lang=(hu|en))?(#.*)?$/);
+      if (m && /^(\.\/|index|funkciok|butik|eszkozok|pro|gyik)/.test(m[1])) a.setAttribute('href', m[1] + '?lang=' + cur + (m[4] || ''));
+    });
+    if (window.__vkDisc) window.__vkDisc();
   }
+  var storeOK = (function () { try { localStorage.setItem('vk-t', '1'); localStorage.removeItem('vk-t'); return true; } catch (e) { return false; } })();
   var q = (location.search.match(/[?&]lang=(hu|en)\b/) || [])[1];
+  if (q) store.set('vk-lang', q); // a link that names the language keeps it for the other pages too
   var start = q || store.get('vk-lang') || ((navigator.language || 'hu').toLowerCase().indexOf('hu') === 0 ? 'hu' : 'en');
   applyLang(start);
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { var l = b.getAttribute('data-lang'); store.set('vk-lang', l); applyLang(l); }); });
@@ -165,6 +235,10 @@
   }
   var y = document.getElementById('year'); if (y) y.textContent = String(new Date().getFullYear());
 
+  // phones: the tab row scrolls sideways; the open page's tab is brought into view
+  var tabs = document.querySelector('.tabs'), act = tabs && tabs.querySelector('[aria-current="page"]');
+  if (tabs && act && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, act.offsetLeft - (tabs.clientWidth - act.offsetWidth) / 2);
+
   /* ---------- motion ---------- */
   var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
   var calm = function () { return !!(mq && mq.matches); };
@@ -179,7 +253,7 @@
   scenes.forEach(function (sc) {
     sc._n = +sc.getAttribute('data-steps') || 0;
     sc._at = $$('[data-at]', sc); sc._at.forEach(function (el) { el._at = parseFloat(el.getAttribute('data-at')); });
-    sc._pt = $$('.hero-copy, .hero-bg, .hero-glow, .hero-ph, .hero-ph .phone, .hint, .steps .phone, .fin-glow, .f2, .fin-line, .fin-cta', sc);
+    sc._pt = $$('.hero-copy, .hero-bg, .hero-glow, .hero-ph, .hero-ph .phone, .hint, .steps .phone', sc);
     var k = sc.getAttribute('data-rm');
     if (k != null) $$('.screen img[data-s], .glow[data-s]', sc).forEach(function (el) { if (inList(el, k)) el.classList.add('rmon'); });
   });
@@ -299,15 +373,144 @@
   var counters = $$('.count');
   var cio = null, rio = null, cvio = null;
 
-  // the cleaning guide's two screens take turns while on screen
+  // the screens of a phone take turns while it is on screen (the cleaning guide, the boutique)
   var cyc = $$('.cycle'), cycT = null;
-  function cycle(on) {
-    clearInterval(cycT); cycT = null;
-    if (!on || calm()) return;
+  function cycle() {
+    var any = cyc.some(function (c) { return c._vis; });
+    if (!any || calm()) { clearInterval(cycT); cycT = null; return; }
+    if (cycT) return;
     cycT = setInterval(function () {
-      cyc.forEach(function (c) { var ims = $$('img', c), i = ims.findIndex(function (x) { return x.classList.contains('on'); }); ims.forEach(function (x, k) { x.classList.toggle('on', k === (i + 1) % ims.length); }); });
+      cyc.forEach(function (c) { if (!c._vis) return; var ims = $$('img', c), i = ims.findIndex(function (x) { return x.classList.contains('on'); }); ims.forEach(function (x, k) { x.classList.toggle('on', k === (i + 1) % ims.length); }); });
     }, 2600);
   }
+
+  /* ---------- spin the disc: the 8 categories on a round podium; the one in front says what to photograph ----------
+     Items sit on an ellipse; only their transform and opacity change. Drag sideways (or use the buttons / arrow keys)
+     to turn it; on a touch screen an up-and-down swipe still scrolls the page (touch-action: pan-y). Until someone
+     touches it, it turns by itself, one category at a time, while it is on screen. */
+  function Disc(root) {
+    var stage = root.querySelector('.dk-stage'), top = root.querySelector('.dk-top'), its = $$('.dk-it', root);
+    var info = root.querySelector('.dk-info'), nEl = root.querySelector('.dk-n'), nameEl = root.querySelector('.dk-name'), list = root.querySelector('.dk-list');
+    var dots = $$('.dk-dots i', root), cats = $$('.dk-grid > li', root.parentNode), all = root.parentNode.querySelector('.dk-all');
+    var N = its.length, STEP = 360 / N, th = 0, target = 0, raf = 0, last = 0, front = -1, W = 0, H = 0;
+    var anim = true, autoOn = true, vis = false, autoT = 0, slow = false, drag = null;
+    function size() { W = stage.clientWidth; H = stage.clientHeight; }
+    function place() {
+      if (!W) size();
+      var Rx = W * 0.41, Ry = W * 0.41 * 0.34, cx = W / 2, cy = H * 0.56, S = W * 0.21;
+      for (var i = 0; i < N; i++) {
+        var a = (th + i * STEP) * Math.PI / 180, c = Math.cos(a), d = (1 + c) / 2;
+        var sc = 0.55 + 0.45 * d, x = cx + Rx * Math.sin(a) - S / 2, y = cy + Ry * c - S;
+        var el = its[i], z = Math.round(d * 40);
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
+        el.style.opacity = (0.32 + 0.68 * d).toFixed(3);
+        if (el._z !== z) { el._z = z; el.style.zIndex = String(z); }
+      }
+      top.style.transform = 'scaleY(.34) rotate(' + (-th).toFixed(2) + 'deg)';
+      var f = ((Math.round(-th / STEP) % N) + N) % N;
+      if (f !== front) setFront(f);
+    }
+    function setFront(f) {
+      front = f;
+      its.forEach(function (el, k) { el.classList.toggle('on', k === f); });
+      dots.forEach(function (el, k) { el.classList.toggle('on', k === f); });
+      render();
+      if (anim) { info.classList.remove('sw'); void info.offsetWidth; info.classList.add('sw'); }
+    }
+    function render() {
+      var c = cats[front < 0 ? 0 : front]; if (!c) return;
+      nEl.textContent = String((front < 0 ? 0 : front) + 1);
+      nameEl.textContent = c.querySelector('b').textContent;
+      list.innerHTML = '';
+      $$('ol li', c).forEach(function (li) { var x = document.createElement('li'); x.textContent = li.textContent; list.appendChild(x); });
+    }
+    function loop(t) {
+      raf = 0;
+      var dt = last ? Math.min(64, t - last) : 16; last = t;
+      if (!drag) {
+        var diff = target - th;
+        if (Math.abs(diff) < 0.05) { th = target; place(); last = 0; return; }
+        th += diff * (1 - Math.exp(-dt / (slow ? 260 : 120)));
+      }
+      place();
+      raf = requestAnimationFrame(loop);
+    }
+    function kick() { if (!anim) { th = target; place(); return; } if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
+    function go(n, byHand) {
+      if (byHand) touched();
+      slow = !byHand;
+      target = Math.round(target / STEP) * STEP - n * STEP;
+      kick();
+    }
+    function bring(k) { // the shortest way round to category k
+      var cur = ((Math.round(-target / STEP) % N) + N) % N, d = ((k - cur) % N + N) % N;
+      if (d > N / 2) d -= N;
+      go(d, true);
+    }
+    function touched() {
+      autoOn = false; clearTimeout(autoT);
+      info.setAttribute('aria-live', 'polite');
+    }
+    function auto() {
+      clearTimeout(autoT);
+      if (!autoOn || !anim || !vis || document.hidden) return;
+      autoT = setTimeout(function () { if (autoOn && vis && !document.hidden) { go(1, false); auto(); } }, 3400);
+    }
+    root.querySelectorAll('.dk-btn').forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-d'), true); }); });
+    stage.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown') { go(1, true); e.preventDefault(); }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') { go(-1, true); e.preventDefault(); }
+      else if (k === 'Home') { bring(0); e.preventDefault(); }
+      else if (k === 'End') { bring(N - 1); e.preventDefault(); }
+    });
+    // drag: sideways turns the disc; an up-and-down move is left to the page (the browser then cancels the pointer)
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      drag = null;
+      stage._p = { id: e.pointerId, x: e.clientX, y: e.clientY, th: th, on: false, t: e.timeStamp, lx: e.clientX, v: 0, it: e.target.closest ? e.target.closest('.dk-it') : null };
+    });
+    stage.addEventListener('pointermove', function (e) {
+      var p = stage._p; if (!p || p.id !== e.pointerId) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (!p.on) {
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          p.on = true; drag = p; touched(); root.classList.add('drag');
+          try { stage.setPointerCapture(e.pointerId); } catch (x) { /* older browsers */ }
+        } else if (Math.abs(dy) > 12) { stage._p = null; return; } else return;
+      }
+      var dt = Math.max(1, e.timeStamp - p.t);
+      p.v = 0.7 * p.v + 0.3 * ((e.clientX - p.lx) / dt); p.lx = e.clientX; p.t = e.timeStamp;
+      th = p.th + dx / (W || 300) * 150; target = th;
+      if (!raf) { if (anim) { last = 0; raf = requestAnimationFrame(loop); } else place(); }
+      e.preventDefault();
+    });
+    function end(e) {
+      var p = stage._p; if (!p || p.id !== e.pointerId) return;
+      stage._p = null; root.classList.remove('drag');
+      if (p.on) {
+        drag = null; slow = false;
+        var proj = th + (anim ? p.v * 110 / (W || 300) * 150 : 0);
+        target = Math.round(proj / STEP) * STEP;
+        kick();
+      } else if (e.type === 'pointerup' && p.it) { // a tap on a category brings it to the front
+        bring(+p.it.getAttribute('data-k'));
+      }
+    }
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('lostpointercapture', function () { if (drag) { drag = null; root.classList.remove('drag'); target = Math.round(th / STEP) * STEP; kick(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; auto(); }, { threshold: 0.35 }).observe(stage);
+    document.addEventListener('visibilitychange', auto);
+    window.addEventListener('resize', function () { size(); place(); });
+    size(); place();
+    return {
+      motion: function (on) { anim = on; if (all) all.open = !on; if (!on) { clearTimeout(autoT); th = target = Math.round(target / STEP) * STEP; place(); } else auto(); },
+      lang: function () { render(); }
+    };
+  }
+  var discEl = document.querySelector('[data-disc]'), disc = discEl ? Disc(discEl) : null;
+  window.__vkDisc = function () { if (disc) disc.lang(); };
 
   var ro = window.ResizeObserver ? new ResizeObserver(function () { remeasure(); }) : null;
   function enable() {
@@ -325,10 +528,12 @@
       wordEls.forEach(function (el) { if (!el.hasAttribute('data-at') && !el.classList.contains('in')) rio.observe(el); });
       if (!cio) cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target._done) { e.target._done = true; countUp(e.target); cio.unobserve(e.target); } }); }, { threshold: 0.6 });
       counters.forEach(function (el) { if (!el._done) { odometer(el); cio.observe(el); } });
-      if (!cvio) { cvio = new IntersectionObserver(function (es) { es.forEach(function (e) { cycle(e.isIntersecting); }); }); cyc.forEach(function (c) { cvio.observe(c); }); }
+      if (!cvio) { cvio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._vis = e.isIntersecting; }); cycle(); }); cyc.forEach(function (c) { cvio.observe(c); }); }
+      $$('[data-reveal]:not(.in)').forEach(function (el) { rio.observe(el); });
     } else {
-      $$('.rv, [data-words]').forEach(function (el) { el.classList.add('in'); });
+      $$('.rv, [data-words], [data-reveal]').forEach(function (el) { el.classList.add('in'); });
     }
+    if (disc) disc.motion(true);
   }
   function disable() {
     doc.classList.add('rm');
@@ -338,9 +543,10 @@
     if (ro) ro.disconnect();
     mon.on = false;
     scenes.forEach(function (s) { s._pt.forEach(function (el) { el.style.removeProperty('--p'); }); s._p = null; s._step = null; });
-    $$('.rv, [data-words]').forEach(function (el) { el.classList.add('in'); });
+    $$('.rv, [data-words], [data-reveal]').forEach(function (el) { el.classList.add('in'); });
     counters.forEach(function (el) { el._done = true; el.classList.add('go'); });
-    cycle(false);
+    clearInterval(cycT); cycT = null;
+    if (disc) disc.motion(false);
   }
   if (calm()) disable(); else enable();
   if (mq) {
