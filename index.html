@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu">
+<html lang="hu" data-page="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,23 +11,34 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://verdiktcheck.com/">
 <meta property="og:title" content="VERDIKT Check – Eredeti? Replika? Derítsük ki.">
-<meta property="og:description" content="Pár fotó, és az AI megbecsüli, eredeti-e – indoklással. AI-becslés, nem hivatalos hitelesítés.">
+<meta property="og:description" content="Fotózd le a márkás cipőt, ruhát vagy táskát, és az AI kb. egy perc alatt megbecsüli, eredeti-e – indoklással. AI-becslés, nem hivatalos hitelesítés.">
 <meta property="og:image" content="https://verdiktcheck.com/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/interdisplay-900.woff" as="font" type="font/woff" crossorigin>
+<script>
+/* Links to the old one-page homepage (verdiktcheck.com/#pro, #gyik …) lead to the part's new page. */
+(function (l) {
+  var m = { hogyan: 'funkciok.html#hogyan', how: 'funkciok.html#hogyan', video: 'funkciok.html#video', link: 'funkciok.html#link', linkcsekk: 'funkciok.html#link',
+    eredmeny: 'funkciok.html#eredmeny', butik: 'butik.html#butik', eszkozok: 'eszkozok.html#eszkozok', tools: 'eszkozok.html#eszkozok',
+    tisztitas: 'eszkozok.html#tisztitas', pro: 'pro.html#pro', gyik: 'gyik.html#gyik', faq: 'gyik.html#gyik' };
+  function go() { var t = m[(l.hash || '').slice(1).toLowerCase()]; if (t) { var p = t.split('#'); l.replace(p[0] + l.search + '#' + p[1]); } }
+  go(); window.addEventListener('hashchange', go);
+})(location);
+</script>
 <link rel="preload" href="img/uj/home-hu.webp" as="image" type="image/webp">
+<link rel="preload" href="fonts/interdisplay-900.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/uj.css">
 <script>
 /* Motion setup before the first paint. "rm": the visitor asked for reduced motion (everything stands still).
-   "lite": a weak phone or data saver – the same content with fewer, simpler effects. deviceMemory only exists in
-   Chrome-based browsers (most Android phones); iPhones report a capped core count, so they are judged by frame rate later. */
+   "lite": a weak phone or data saver – the same content with fewer, simpler effects ("lite0": decided before the first
+   paint, so the pinned scenes can also be shorter). deviceMemory only exists in Chrome-based browsers (most Android phones);
+   iPhones report a capped core count, so they are judged by frame rate later. */
 (function (d, n, q) {
   var c = n.connection || {}, m = n.deviceMemory, k = n.hardwareConcurrency;
   d.className += ' js';
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
-  if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite';
+  if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
 })(document.documentElement, navigator, location.search);
 </script>
 <script src="config.js"></script>
@@ -45,23 +56,34 @@
 
 <a class="skip" href="#tartalom" data-i="skip">Ugrás a tartalomra</a>
 
-<!-- ============ header ============ -->
+<!-- ============ header: a floating bar with the tabs ============ -->
 <header class="hdr" id="hdr">
-  <a class="logo" href="#top" aria-label="VERDIKT Check">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+  <div class="hdr-in">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
     <b>VERDIKT</b><i>CHECK</i>
-  </a>
-  <div class="lang" role="group" aria-label="Nyelv / Language">
-    <button type="button" data-lang="hu" aria-pressed="true">HU</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </a>
+    <nav class="tabs" aria-label="Oldalak" data-ia="nav_l">
+      <a href="./" data-i="tab_home" aria-current="page">Főoldal</a>
+      <a href="funkciok.html" data-i="tab_feat">Funkciók</a>
+      <a href="butik.html" data-i="tab_btq">Butik</a>
+      <a href="eszkozok.html" data-i="tab_tools">Eszközök</a>
+      <a href="pro.html">PRO</a>
+      <a href="gyik.html" data-i="tab_faq">GYIK</a>
+    </nav>
+    <span class="status"><i aria-hidden="true"></i><span data-i="status">Zárt teszt</span></span>
+    <div class="lang" role="group" aria-label="Nyelv / Language">
+      <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-lime hdr-cta" href="#teszt" data-i="cta_tester">Legyél tesztelő</a>
   </div>
-  <a class="btn btn-lime hdr-cta" href="#teszt" data-i="cta_tester">Legyél tesztelő</a>
 </header>
 
 <main id="top">
 
 <!-- ============ 1. opening ============ -->
-<section class="scene hero" data-scene style="--len:2.4" aria-labelledby="hero-t">
+<section class="scene hero" data-scene style="--len:2.4;--len-m:1.6;--len-l:1.4" aria-labelledby="hero-t">
   <div class="stage">
     <div class="glow hero-glow" aria-hidden="true"></div>
     <div class="hero-bg" aria-hidden="true"><span class="mega">VERDIKT</span></div>
@@ -85,207 +107,77 @@
 
 <div id="tartalom"></div>
 
-<!-- ============ 2. what it is and who it is for ============ -->
-<section class="scene what" data-scene style="--len:2.1" aria-labelledby="what-t">
-  <div class="stage">
-    <div class="wrap">
-      <p class="eyebrow" data-i="what_eye">Mi ez?</p>
-      <h2 class="state" id="what-t">
-        <span data-words data-at="-0.3" data-i="what_1">Láttál egy márkás sneakert Vinteden?</span>
-        <span data-words data-at="0.2" data-i="what_2">Egy kabátot egy Insta-hirdetésben?</span>
-        <span data-words data-at="0.5" class="lime" data-i="what_3">Mielőtt fizetsz, kérd ki a VERDIKT-et.</span>
-      </h2>
-    </div>
-  </div>
-</section>
-
-<section class="sec who" aria-labelledby="who-t">
+<!-- ============ spin the disc: what to photograph, by category ============ -->
+<section class="sec spin" id="korong" aria-labelledby="spin-t">
   <div class="wrap">
-    <h2 class="sr" id="who-t" data-i="who_t">Kinek szól?</h2>
-    <div class="who-grid">
-      <article class="card rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/></svg></span><h3 data-i="who1_t">Aki használtan vesz</h3><p data-i="who1">Mielőtt kifizeted, megtudod, mit mond az AI a címkékről, a varrásról és a logóról.</p></article>
-      <article class="card rv d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5l-7 7a2 2 0 0 1-2.8 0l-7.2-7.2V4h9.3l7.7 7.7a2 2 0 0 1 0 1.8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg></span><h3 data-i="who2_t">Aki elad</h3><p data-i="who2">Becsült érték, javasolt eladási ár és hirdetésíró egy helyen.</p></article>
-      <article class="card rv d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a2 2 0 1 1 2 2c-1.1 0-2 .9-2 2v1L3.6 15.4A1.6 1.6 0 0 0 4.5 18.3h15a1.6 1.6 0 0 0 .9-2.9L12 9.5"/></svg></span><h3 data-i="who3_t">Aki gyűjt</h3><p data-i="who3">Gardrób az értékekkel, ápolási útmutatók és megjelenési naptár.</p></article>
+    <div class="spin-hd">
+      <p class="eyebrow rv" data-i="spin_eye">Fotózási segéd</p>
+      <h2 class="h2" id="spin-t" data-i="spin_t" data-words>Mit fotózz le?</h2>
+      <p class="lead rv d2" data-i="spin_lead">Az app kategóriánként megmutatja, milyen fotók kellenek. 8 kategória – pörgesd meg, és nézd meg.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ 3. numbers (all from the app's code) ============ -->
-<section class="sec nums" aria-labelledby="nums-t">
-  <div class="wrap">
-    <p class="eyebrow rv" data-i="nums_eye">Számokban</p>
-    <h2 class="h2" id="nums-t" data-i="nums_t" data-words>Amit az app ma tud.</h2>
-    <div class="num-grid">
-      <div class="num rv"><b class="count" data-to="510">510</b><span class="nl" data-i="n1">márka a márkaválasztóban</span><small data-i="n1s">és bármilyen más márkát beírhatsz</small></div>
-      <div class="num rv d1"><b class="count" data-to="8">8</b><span class="nl" data-i="n2">termékkategória</span><small data-i="n2s">cipő, pulóver, póló, kabát, táska, sapka, öv és egyéb</small></div>
-      <div class="num rv d2"><b class="count" data-to="4">4</b><span class="nl" data-i="n3">féle ítélet</span><small data-i="n3s">eredeti, minőségi replika, rossz minőségű replika, nem eldönthető</small></div>
-      <div class="num rv d3"><b class="count" data-to="24">24</b><span class="nl" data-i="n4">nyelv</span><small data-i="n4s">a magyar és az angol kézzel írt, a többi 22-t az AI fordítja</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4. how it works: 3 steps ============ -->
-<section class="scene steps how" id="hogyan" data-scene data-steps="3" data-rm="2" style="--len:3.4" aria-labelledby="how-t">
-  <span class="anc" id="how"></span>
-  <div class="stage">
-    <div class="split">
-      <div class="txt">
-        <p class="eyebrow" data-i="how_eye">Így működik</p>
-        <h2 class="h2" id="how-t" data-i="how_t" data-words>Három lépés. Kb. egy perc.</h2>
-        <ol class="stx">
-          <li data-s="0" class="on"><em>01</em><h3 data-i="how1_t">Fotózd le</h3><p data-i="how1">2–8 fotó. A fotózási segéd megmutatja, mit fotózz: oldalnézet, talp, címke, logó, varrás.</p></li>
-          <li data-s="1"><em>02</em><h3 data-i="how2_t">Az AI átnézi</h3><p data-i="how2">Felismeri a terméket, és részletenként megvizsgálja a címkéket, a varrást, a logót és a kellékeket.</p></li>
-          <li data-s="2"><em>03</em><h3 data-i="how3_t">Megkapod a verdiktet</h3><p data-i="how3">Ítélet bizonyossággal és indoklással – és ha nem lehet dönteni, azt is megmondja.</p></li>
-        </ol>
-        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i></div>
+    <div class="dk" data-disc>
+      <div class="dk-l">
+        <p class="dk-cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span data-i="spin_cap">Húzd vagy pörgesd meg a korongot</span></p>
+        <div class="dk-stage" tabindex="0" role="group" aria-label="Kategóriák korongja: a jobbra és balra nyíllal forgathatod." data-ia="dk_l">
+          <i class="dk-spot" aria-hidden="true"></i>
+          <div class="dk-plate" aria-hidden="true"><i class="dk-edge"></i><i class="dk-top"></i></div>
+          <div class="dk-items" aria-hidden="true">
+          <span class="dk-it" data-k="0"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 64 C9 54 12 44 18 40 L30 33 C34 31 38 32 40 36 L46 46 C50 50 58 52 68 54 L84 57 C91 58 94 62 94 66 L9 66 Z"/><path d="M7 66 H96 V71 C96 74 94 76 91 76 H12 C9 76 7 74 7 71 Z"/><path d="M33 38 L41 44 M37 34 L44 40"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_shoes">Cipő</b></span>
+          <span class="dk-it" data-k="1"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 28 C31 12 69 12 67 28"/><path d="M33 28 C40 36 60 36 67 28"/><path d="M33 28 L22 33 L11 78 L22 81 L29 52 V90 H71 V52 L78 81 L89 78 L78 33 L67 28"/><path d="M37 66 H63 L67 82 H33 Z"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_hoodie">Pulóver</b></span>
+          <span class="dk-it" data-k="2"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 16 L41 12 C43 19 57 19 59 12 L70 16 L88 32 L78 43 L71 37 V88 H29 V37 L22 43 L12 32 Z"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_tshirt">Póló</b></span>
+          <span class="dk-it" data-k="3"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 14 L50 22 L64 14 L80 22 L92 80 L80 83 L72 46 V90 H28 V46 L20 83 L8 80 L20 22 Z"/><path d="M50 22 V90"/><path d="M36 14 L42 34 L50 22 M64 14 L58 34 L50 22"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_jacket">Kabát</b></span>
+          <span class="dk-it" data-k="4"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 40 H82 L88 86 H12 Z"/><path d="M35 40 C35 18 65 18 65 40"/><path d="M15 56 H85"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_bag">Táska</b></span>
+          <span class="dk-it" data-k="5"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 62 C14 38 30 28 46 28 C62 28 74 40 76 60 Z"/><path d="M76 60 C84 59 94 61 96 65 C88 68 60 67 14 62"/><path d="M46 28 C40 36 38 48 38 61 M46 28 C54 36 58 48 59 61"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_cap">Sapka</b></span>
+          <span class="dk-it" data-k="6"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 42 H26 M6 58 H26 M6 42 V58"/><path d="M46 42 H84 L94 50 L84 58 H46"/><rect x="26" y="33" width="20" height="34" rx="6"/><path d="M30 50 H58"/><circle cx="66" cy="50" r="2.4"/><circle cx="76" cy="50" r="2.4"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_belt">Öv</b></span>
+          <span class="dk-it" data-k="7"><i class="dk-sh"></i><span class="dk-b"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 18 H82 V60 L50 92 L18 60 L18 40 Z" transform="rotate(45 50 50)"/><circle cx="50" cy="30" r="4"/></svg><i class="dk-ring"></i></span><b class="dk-lb" data-i="c_other">Egyéb</b></span>
+          </div>
+        </div>
+        <div class="dk-nav">
+          <button type="button" class="dk-btn" data-d="-1" aria-label="Előző kategória" data-ia="dk_prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="dk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <button type="button" class="dk-btn" data-d="1" aria-label="Következő kategória" data-ia="dk_next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
-      <div class="ph-wrap" aria-hidden="true">
-        <i class="glow"></i>
-        <div class="phone"><div class="screen">
-          <img class="on" data-s="0" src="img/uj/photos-hu.webp" data-img="photos" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="1" src="img/uj/analyze-hu.webp" data-img="analyze" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="2" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
-        </div></div>
+      <div class="dk-r">
+        <div class="dk-info" aria-live="off" aria-atomic="true">
+          <p class="dk-k"><span data-i="dk_cat">Kategória</span> <span class="dk-n">1</span> / 8 · <b class="dk-name">Cipő</b></p>
+          <p class="dk-sub" data-i="dk_shoot">Ezt fotózd le:</p>
+          <ol class="dk-list"><li>Oldalnézet</li><li>Talp</li><li>Belső címke</li><li>Logó</li><li>Varrás</li><li>Dobozcímke</li></ol>
+        </div>
+        <a class="btn btn-lime btn-big dk-cta" href="#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ 5. Link-csekk ============ -->
-<section class="scene steps link" id="link" data-scene data-steps="3" data-rm="1" style="--len:3.4" aria-labelledby="link-t">
-  <span class="anc" id="linkcsekk"></span>
-  <div class="stage">
-    <div class="split flip">
-      <div class="txt">
-        <p class="eyebrow"><span data-i="link_eye">Link-csekk</span> <span class="pro">PRO</span></p>
-        <h2 class="h2" id="link-t" data-i="link_t" data-words>Láttál egy hirdetést? Csekkold, mielőtt fizetsz.</h2>
-        <ol class="stx">
-          <li data-s="0" class="on"><em>01</em><h3 data-i="link1_t">Másold be a linket</h3><p data-i="link1">Az app felismeri az oldalt, és a linkből beolvassa a címet, az árat és a fő fotót.</p></li>
-          <li data-s="1"><em>02</em><h3 data-i="link2_t">A többit képernyőképekből</h3><p data-i="link2">Termékfotók, leírás, az eladó profilja és értékelései: megmutatja, miről készíts képernyőképet, és kipipálja, ami megvan.</p></li>
-          <li data-s="2"><em>03</em><h3 data-i="link3_t">Ítélet a termékről és az eladóról</h3><p data-i="link3">Plusz kérdések, amiket érdemes feltenni az eladónak vásárlás előtt.</p></li>
-        </ol>
-        <p class="note" data-i="link_note">15 piacteret és közösségi oldalt ismer fel.</p>
-        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i></div>
-      </div>
-      <div class="ph-wrap" aria-hidden="true">
-        <i class="glow"></i>
-        <div class="phone"><div class="screen">
-          <img class="on" data-s="0" src="img/uj/link-hu.webp" data-img="link" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="1" src="img/uj/link-list-hu.webp" data-img="link-list" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="2" src="img/uj/link-seller-hu.webp" data-img="link-seller" alt="" width="600" height="1267" loading="lazy" decoding="async">
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 6. the result and its reasons ============ -->
-<section class="scene steps res" id="eredmeny" data-scene data-steps="6" data-rm="4" style="--len:5.4" aria-labelledby="res-t">
-  <div class="stage">
-    <div class="split">
-      <div class="txt">
-        <p class="eyebrow" data-i="res_eye">Az eredmény</p>
-        <h2 class="h2" id="res-t" data-i="res_t" data-words>Nem csak ítélet. Indoklás is.</h2>
-        <ul class="vchips" aria-label="Ítéletek">
-          <li class="v-ok on" data-s="0" data-i="v1">Eredeti</li>
-          <li class="v-hq" data-s="1,4" data-i="v2">Minőségi replika</li>
-          <li class="v-lq" data-s="2" data-i="v3">Rossz minőségű replika</li>
-          <li class="v-inc" data-s="3,5" data-i="v4">Nem eldönthető</li>
-        </ul>
-        <ol class="stx">
-          <li data-s="0,1,2,3" class="on"><em>01</em><h3 data-i="res1_t">Ítélet és bizonyosság</h3><p data-i="res1">Négyféle ítélet, és mellette, mennyire biztos benne az AI.</p></li>
-          <li data-s="4"><em>02</em><h3 data-i="res2_t">Ha replika, megmondja, miért</h3><p data-i="res2">Jelről jelre: melyik fotón, mit lát ezen a darabon, és milyen az eredetin.</p></li>
-          <li data-s="5"><em>03</em><h3 data-i="res3_t">Ha bizonytalan, megmondja, milyen fotó kell még</h3><p data-i="res3">Pontosan leírja, mit fotózz le. Ha pótolod, egyszer ingyen újranézi az összes fotót.</p></li>
-        </ol>
-        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i><i data-s="4"></i><i data-s="5"></i></div>
-      </div>
-      <div class="ph-wrap" aria-hidden="true">
-        <i class="glow g-ok on" data-s="0"></i><i class="glow g-hq" data-s="1,4"></i><i class="glow g-lq" data-s="2"></i><i class="glow g-inc" data-s="3,5"></i>
-        <div class="phone"><span class="tag" data-i="sample">Mintaeredmény</span><div class="screen">
-          <img class="on" data-s="0" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="1" src="img/uj/replica-hu.webp" data-img="replica" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="2" src="img/uj/lowrep-hu.webp" data-img="lowrep" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="3" src="img/uj/unsure-hu.webp" data-img="unsure" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="4" src="img/uj/reasons-hu.webp" data-img="reasons" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="5" src="img/uj/morephotos-hu.webp" data-img="morephotos" alt="" width="600" height="1267" loading="lazy" decoding="async">
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec disc-sec">
-  <div class="wrap">
-    <p class="disc rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span data-i="disc">Az ítélet fotók alapján készült AI-becslés, nem hivatalos hitelesítés. Az app nem igazolja egy termék eredetiségét.</span></p>
-  </div>
-</section>
-
-<!-- ============ 7. the six PRO tools ============ -->
-<section class="sec tools" id="eszkozok" aria-labelledby="tools-t">
-  <span class="anc" id="tools"></span>
-  <div class="wrap">
-    <p class="eyebrow rv"><span data-i="tools_eye">Eszköztár</span> <span class="pro">PRO</span></p>
-    <h2 class="h2" id="tools-t" data-i="tools_t" data-words>Hat eszköz. Minden helyzetre.</h2>
-    <p class="lead rv d2" data-i="tools_lead">Húzd oldalra a kártyákat.</p>
-  </div>
-  <div class="rail" tabindex="0" role="region" aria-labelledby="tools-t">
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-refund-hu.webp" data-img="t-refund" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">01</span><h3 data-i="tb1t">Visszatérítés-segéd</h3><p data-i="tb1">Replikát kaptál? 4 lépésben megírja a panaszt a Vintednek, a PayPalnak vagy a bankodnak, és mellé teszi az ellenőrzés jelentését PDF-ben.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-pickup-hu.webp" data-img="t-pickup" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">02</span><h3 data-i="tb2t">Gyors átvétel</h3><p data-i="tb2">Személyes átvételnél: 30 másodperces ellenőrzőlista és gyors fotós csekk, még mielőtt kifizeted.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-resell-hu.webp" data-img="t-resell" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">03</span><h3 data-i="tb4t">Reseller mód</h3><p data-i="tb4">Vételár, eladási ár, díjak és profit darabonként, készletlistával – ha adsz-veszel, mindig látod, mennyit hozott.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-drops-hu.webp" data-img="t-drops" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">04</span><h3 data-i="tb3t">Megjelenési naptár</h3><p data-i="tb3">Közelgő sneaker- és streetwear-megjelenések képpel, bolti árral és becsült viszonteladói árral – a kedvenc márkáidra szűrve.</p></div></article>
-    <article class="tcard"><div class="tshot"><img src="img/uj/t-care-hu.webp" data-img="t-care" alt="" width="600" height="1267" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">05</span><h3 data-i="tb5t">Ápolás</h3><p data-i="tb5">Tisztítási és tárolási útmutató minden darabhoz, emlékeztetővel – a jól ápolt darab az értékét is megtartja.</p></div></article>
-    <article class="tcard"><div class="tshot doc"><img src="img/uj/t-ins-hu.webp" data-img="t-ins" alt="" width="600" height="849" loading="lazy" decoding="async"></div><div class="tbody"><span class="tn">06</span><h3 data-i="tb6t">Biztosítási jelentés</h3><p data-i="tb6">A gardróbod egyetlen PDF-ben, értékekkel és fotókkal – lakásbiztosításhoz vagy kárbejelentéshez.</p></div></article>
-  </div>
-</section>
-
-<!-- ============ 8. cleaning helper ============ -->
-<section class="sec clean" id="tisztitas" aria-labelledby="clean-t">
-  <div class="wrap split">
-    <div class="txt">
-      <p class="eyebrow rv"><span data-i="clean_eye">Tisztítás-segéd</span> <span class="pro">PRO</span></p>
-      <h2 class="h2" id="clean-t" data-i="clean_t" data-words>Tisztítás lépésről lépésre.</h2>
-      <p class="lead rv d2" data-i="clean_lead">Anyag szerint, kis animációkkal és időzítővel. Az Ápolás eszköz része.</p>
-      <div class="cstats rv d2">
-        <div><b class="count" data-to="12">12</b><span data-i="cs1">útmutató</span></div>
-        <div><b>3–6</b><span data-i="cs2">lépés</span></div>
-        <div><b>5–20</b><span data-i="cs3">perc</span></div>
-      </div>
-      <ul class="chips rv d3">
-        <li data-i="cg1">Bőr sneaker</li><li data-i="cg2">Velúr / nubuk</li><li data-i="cg3">Vászon / háló sneaker</li><li data-i="cg4">Talp és szélek</li>
-        <li data-i="cg5">Szagtalanítás</li><li data-i="cg6">Pamut pulóver / póló</li><li data-i="cg7">Gyapjú / kötött pulóver</li><li data-i="cg8">Pehelykabát</li>
-        <li data-i="cg9">Technikai kabát</li><li data-i="cg10">Bőr táska / öv</li><li data-i="cg11">Baseball sapka</li><li data-i="cg12">Tárolás</li>
+    <details class="dk-all" open>
+      <summary data-i="dk_all">Mind a 8 kategória egy listában</summary>
+      <ul class="dk-grid">
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 64 C9 54 12 44 18 40 L30 33 C34 31 38 32 40 36 L46 46 C50 50 58 52 68 54 L84 57 C91 58 94 62 94 66 L9 66 Z"/><path d="M7 66 H96 V71 C96 74 94 76 91 76 H12 C9 76 7 74 7 71 Z"/><path d="M33 38 L41 44 M37 34 L44 40"/></svg></span><b data-i="c_shoes">Cipő</b><ol><li data-i="s_side">Oldalnézet</li><li data-i="s_sole">Talp</li><li data-i="s_insole">Belső címke</li><li data-i="s_logo">Logó</li><li data-i="s_stitch">Varrás</li><li data-i="s_box">Dobozcímke</li></ol></li>
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 28 C31 12 69 12 67 28"/><path d="M33 28 C40 36 60 36 67 28"/><path d="M33 28 L22 33 L11 78 L22 81 L29 52 V90 H71 V52 L78 81 L89 78 L78 33 L67 28"/><path d="M37 66 H63 L67 82 H33 Z"/></svg></span><b data-i="c_hoodie">Pulóver</b><ol><li data-i="s_front">Elölnézet</li><li data-i="s_neck">Nyakcímke</li><li data-i="s_care">Mosási címke</li><li data-i="s_logo">Logó</li><li data-i="s_stitch">Varrás</li><li data-i="s_zip">Cipzár, kellékek</li></ol></li>
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 16 L41 12 C43 19 57 19 59 12 L70 16 L88 32 L78 43 L71 37 V88 H29 V37 L22 43 L12 32 Z"/></svg></span><b data-i="c_tshirt">Póló</b><ol><li data-i="s_front">Elölnézet</li><li data-i="s_neck">Nyakcímke</li><li data-i="s_care">Mosási címke</li><li data-i="s_logo">Logó</li><li data-i="s_stitch">Varrás</li></ol></li>
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 14 L50 22 L64 14 L80 22 L92 80 L80 83 L72 46 V90 H28 V46 L20 83 L8 80 L20 22 Z"/><path d="M50 22 V90"/><path d="M36 14 L42 34 L50 22 M64 14 L58 34 L50 22"/></svg></span><b data-i="c_jacket">Kabát</b><ol><li data-i="s_front">Elölnézet</li><li data-i="s_neck">Nyakcímke</li><li data-i="s_care">Mosási címke</li><li data-i="s_logo">Logó</li><li data-i="s_zip">Cipzár, kellékek</li><li data-i="s_stitch">Varrás</li></ol></li>
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 40 H82 L88 86 H12 Z"/><path d="M35 40 C35 18 65 18 65 40"/><path d="M15 56 H85"/></svg></span><b data-i="c_bag">Táska</b><ol><li data-i="s_front">Elölnézet</li><li data-i="s_logo">Logó</li><li data-i="s_inside">Belső címke / kód</li><li data-i="s_hardware">Fém kellékek</li><li data-i="s_stitch">Varrás</li><li data-i="s_dust">Porzsák / doboz</li></ol></li>
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 62 C14 38 30 28 46 28 C62 28 74 40 76 60 Z"/><path d="M76 60 C84 59 94 61 96 65 C88 68 60 67 14 62"/><path d="M46 28 C40 36 38 48 38 61 M46 28 C54 36 58 48 59 61"/></svg></span><b data-i="c_cap">Sapka</b><ol><li data-i="s_front">Elölnézet</li><li data-i="s_inside">Belső címke / kód</li><li data-i="s_logo">Logó</li><li data-i="s_stitch">Varrás</li><li data-i="s_back">Hátoldal</li></ol></li>
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 42 H26 M6 58 H26 M6 42 V58"/><path d="M46 42 H84 L94 50 L84 58 H46"/><rect x="26" y="33" width="20" height="34" rx="6"/><path d="M30 50 H58"/><circle cx="66" cy="50" r="2.4"/><circle cx="76" cy="50" r="2.4"/></svg></span><b data-i="c_belt">Öv</b><ol><li data-i="s_front">Elölnézet</li><li data-i="s_hardware">Fém kellékek</li><li data-i="s_logo">Logó</li><li data-i="s_inside">Belső címke / kód</li><li data-i="s_stitch">Varrás</li><li data-i="s_back">Hátoldal</li></ol></li>
+          <li><span class="dk-gi"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 18 H82 V60 L50 92 L18 60 L18 40 Z" transform="rotate(45 50 50)"/><circle cx="50" cy="30" r="4"/></svg></span><b data-i="c_other">Egyéb</b><ol><li data-i="s_front">Elölnézet</li><li data-i="s_inside">Belső címke / kód</li><li data-i="s_logo">Logó</li><li data-i="s_stitch">Varrás</li></ol></li>
       </ul>
-      <p class="fine rv" data-i="clean_fine">Általános útmutató – mindig nézd meg a darab kezelési címkéjét és a gyártó ajánlását.</p>
-    </div>
-    <div class="ph-wrap rv" aria-hidden="true">
-      <div class="phone tilt"><div class="screen cycle">
-        <img class="on" src="img/uj/clean-hu.webp" data-img="clean" alt="" width="600" height="1267" loading="lazy" decoding="async">
-        <img src="img/uj/clean2-hu.webp" data-img="clean2" alt="" width="600" height="1267" loading="lazy" decoding="async">
-      </div></div>
-    </div>
+    </details>
   </div>
 </section>
 
-<!-- ============ 9. free or PRO ============ -->
-<section class="sec plans" id="pro" aria-labelledby="plans-t">
+<!-- ============ more: one card for each of the other tabs ============ -->
+<section class="sec more" aria-labelledby="more-t">
   <div class="wrap">
-    <p class="eyebrow rv" data-i="plans_eye">Ingyen vagy PRO</p>
-    <h2 class="h2" id="plans-t" data-i="plans_t" data-words>Kezdd ingyen. Válts, ha kell.</h2>
-    <div class="tbl rv d2" role="table" aria-labelledby="plans-t">
-      <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader" data-i="col_free">Ingyen</span><span role="columnheader" class="pcol">PRO</span></div>
-      <div class="tr" role="row"><span role="rowheader" data-i="r1">AI-ellenőrzés fotókból</span><span role="cell" data-i="r1f">1 / telefon</span><span role="cell" class="pcol" data-i="r1p">Teljes eredmény</span></div>
-      <div class="tr" role="row"><span role="rowheader" data-i="r2">Ítélet és bizonyosság</span><span role="cell"><i class="yes" aria-label="igen" data-ia="yes"></i></span><span role="cell" class="pcol"><i class="yes" aria-label="igen" data-ia="yes"></i></span></div>
-      <div class="tr" role="row"><span role="rowheader" data-i="r3">Indoklás jelről jelre</span><span role="cell" data-i="r3f">Csak összesítés</span><span role="cell" class="pcol"><i class="yes" aria-label="igen" data-ia="yes"></i></span></div>
-      <div class="tr" role="row"><span role="rowheader" data-i="r4">Ár-érték ítélet és eladási ár</span><span role="cell"><i class="no" aria-label="nem" data-ia="no"></i></span><span role="cell" class="pcol"><i class="yes" aria-label="igen" data-ia="yes"></i></span></div>
-      <div class="tr" role="row"><span role="rowheader" data-i="r5">Link-csekk</span><span role="cell"><i class="no" aria-label="nem" data-ia="no"></i></span><span role="cell" class="pcol"><i class="yes" aria-label="igen" data-ia="yes"></i></span></div>
-      <div class="tr" role="row"><span role="rowheader" data-i="r6">Videós ellenőrzés</span><span role="cell"><i class="no" aria-label="nem" data-ia="no"></i></span><span role="cell" class="pcol"><i class="yes" aria-label="igen" data-ia="yes"></i></span></div>
-      <div class="tr" role="row"><span role="rowheader" data-i="r7">A 6 eszköz és a tisztítás-segéd</span><span role="cell"><i class="no" aria-label="nem" data-ia="no"></i></span><span role="cell" class="pcol"><i class="yes" aria-label="igen" data-ia="yes"></i></span></div>
+    <p class="eyebrow rv" data-i="more_eye">Fedezd fel</p>
+    <h2 class="h2" id="more-t" data-i="more_t" data-words>Több, mint egy ítélet.</h2>
+    <div class="go-grid">
+      <a class="go rv" href="funkciok.html#video"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></span><span class="go-x"><span class="go-t"><b data-i="go1_t">Videós ellenőrzés</b> <span class="pro">PRO</span></span><span class="go-p" data-i="go1">Vedd körbe a darabot: az AI a videó 6 legélesebb pillanatát is megnézi.</span></span><span class="go-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="go rv d1" href="funkciok.html#link"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span><span class="go-x"><span class="go-t"><b data-i="go2_t">Link-csekk</b> <span class="pro">PRO</span></span><span class="go-p" data-i="go2">Másold be a hirdetés linkjét, a többit képernyőképekből nézi át.</span></span><span class="go-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="go rv d2" href="butik.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L5 4h14l1.5 5.5"/><path d="M3.5 9.5c0 1.5 1.2 2.5 2.7 2.5s2.6-1 2.6-2.5c0 1.5 1.2 2.5 2.6 2.5s2.6-1 2.6-2.5c0 1.5 1.2 2.5 2.6 2.5s2.8-1 2.8-2.5"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></span><span class="go-x"><span class="go-t"><b data-i="go3_t">Saját butik</b></span><span class="go-p" data-i="go3">A nyilvános gardróbod kirakattal, 12 stílusban berendezve.</span></span><span class="go-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="go rv d3" href="pro.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></span><span class="go-x"><span class="go-t"><b data-i="go4_t">PRO</b></span><span class="go-p" data-i="go4">Mit kapsz ingyen, és mit ad hozzá a PRO – egy táblázatban.</span></span><span class="go-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
-    <p class="plans-note rv" data-i="plans_note">A PRO 3 napig ingyen kipróbálható. Előfizetés nélkül egy-egy ellenőrzést kredittel is feloldhatsz (1 kredit = 1 teljes ellenőrzés). Az árakat vásárlás előtt a Google Play mutatja.</p>
   </div>
 </section>
 
-<!-- ============ 10. testers + Google Play ============ -->
+<!-- ============ testers + Google Play ============ -->
 <section class="sec tester" id="teszt" aria-labelledby="teszt-t">
   <span class="anc" id="beta"></span>
   <div class="wrap">
@@ -318,33 +210,13 @@
   </div>
 </section>
 
-<!-- ============ 11. FAQ ============ -->
-<section class="sec faq" id="gyik" aria-labelledby="faq-t">
-  <span class="anc" id="faq"></span>
-  <div class="wrap narrow">
-    <p class="eyebrow rv" data-i="faq_eye">GYIK</p>
-    <h2 class="h2" id="faq-t" data-i="faq_t" data-words>Kérdésed van? Itt a válasz.</h2>
-    <div class="qa rv d2">
-      <details><summary data-i="q1">Biztosan megmondja, hogy eredeti?</summary><p data-i="a1">Nem. Az eredmény fotók alapján készült AI-becslés, nem hivatalos hitelesítés. Megmondja, mennyire biztos benne, és ha a fotókból nem lehet dönteni, „nem eldönthető” ítéletet ad, és leírja, milyen fotó kell még.</p></details>
-      <details><summary data-i="q2">Mennyibe kerül?</summary><p data-i="a2">Telefononként 1 ellenőrzés ingyenes, az ítélettel. A teljes eredményhez PRO előfizetés vagy kredit kell; a PRO 3 napig ingyen kipróbálható. Az árakat vásárlás előtt a Google Play mutatja.</p></details>
-      <details><summary data-i="q3">Mit tud ellenőrizni?</summary><p data-i="a3">Márkás cipőt, pulóvert, pólót, kabátot, táskát, sapkát, övet és egyéb darabokat. A márkaválasztóban 510 márka van, de bármilyen márkát beírhatsz.</p></details>
-      <details><summary data-i="q4">Hogyan működik a Link-csekk?</summary><p data-i="a4">Bemásolod a hirdetés linkjét: az app a címet, az árat és a fő fotót olvassa be belőle. A többit – a termékfotókat, a leírást, az eladó profilját és értékeléseit – a te képernyőképeidből nézi át.</p></details>
-      <details><summary data-i="q5">Mi lesz a fotóimmal?</summary><p data-i-html="a5">Az elemzéshez biztonságos kapcsolaton az AI-szolgáltatónkhoz (Anthropic) kerülnek. Részletek az <a href="privacy.html">adatvédelmi tájékoztatóban</a>.</p></details>
-      <details><summary data-i="q6">Milyen telefonon működik?</summary><p data-i="a6">Androidon. Most zárt tesztben van a Google Play-en – jelentkezz tesztelőnek, és elsők között kipróbálhatod.</p></details>
-      <details><summary data-i="q7">Milyen nyelveken érhető el?</summary><p data-i="a7">24 nyelven. A magyar és az angol szöveg kézzel írt, a többi 22 nyelvre az app az első kiválasztáskor AI-val fordít.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ final: a glowing closing scene ============ -->
-<section class="scene final" data-scene style="--len:2" aria-labelledby="fin-t">
-  <div class="stage">
-    <div class="glow fin-glow" aria-hidden="true"></div>
-    <div class="wrap">
-      <h2 class="mega-t" id="fin-t"><span class="f1" data-i="fin_1" data-words data-at="-0.25">Mielőtt fizetsz,</span> <span class="f2 lime">VERDIKT.</span></h2>
-      <i class="fin-line" aria-hidden="true"></i>
-      <a class="btn btn-lime btn-big fin-cta" href="#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
+<!-- ============ final: a glowing closing line ============ -->
+<section class="sec final" data-reveal aria-labelledby="fin-t">
+  <div class="glow fin-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="mega-t" id="fin-t"><span class="f1" data-i="fin_1" data-words>Mielőtt fizetsz,</span> <span class="f2 lime">VERDIKT.</span></h2>
+    <i class="fin-line" aria-hidden="true"></i>
+    <a class="btn btn-lime btn-big fin-cta" href="#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 </main>
@@ -352,7 +224,7 @@
 <!-- ============ footer ============ -->
 <footer class="foot">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="VERDIKT Check">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
       <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
       <b>VERDIKT</b><i>CHECK</i>
     </a>
@@ -361,9 +233,10 @@
     <div class="soc">
       <a href="https://www.tiktok.com/@verdiktcheck" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 4v3.2a8 8 0 0 1-4-1.2v6.3A5.7 5.7 0 1 1 11 9.6v3.3a2.5 2.5 0 1 0 2.4 2.5V3h3.2z"/></svg></a>
       <a href="https://www.instagram.com/verdikt_check" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/share/1CXCY94wpp/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2z"/></svg></a>
     </div>
     <nav class="links" aria-label="Jogi információk" data-ia="legal">
-      <a href="#gyik" data-i="faq_eye">GYIK</a>
+      <a href="gyik.html" data-i="faq_eye">GYIK</a>
       <a href="terms.html" data-i="l_terms">Felhasználási feltételek</a>
       <a href="privacy.html" data-i="l_privacy">Adatvédelem</a>
       <a href="delete-account.html" data-i="l_delete">Fiók törlése</a>
