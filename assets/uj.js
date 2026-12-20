@@ -391,7 +391,7 @@
   function Disc(root) {
     var stage = root.querySelector('.dk-stage'), top = root.querySelector('.dk-top'), its = $$('.dk-it', root);
     var info = root.querySelector('.dk-info'), nEl = root.querySelector('.dk-n'), nameEl = root.querySelector('.dk-name'), list = root.querySelector('.dk-list');
-    var dots = $$('.dk-dots i', root), cats = $$('.dk-grid > li', root.parentNode), all = root.parentNode.querySelector('.dk-all');
+    var host = root.closest('section') || root.parentNode, dots = $$('.dk-dots i', root), cats = $$('.dk-grid > li', host), all = host.querySelector('.dk-all');
     var N = its.length, STEP = 360 / N, th = 0, target = 0, raf = 0, last = 0, front = -1, W = 0, H = 0;
     var anim = true, autoOn = true, vis = false, autoT = 0, slow = false, drag = null;
     function size() { W = stage.clientWidth; H = stage.clientHeight; }
@@ -502,11 +502,44 @@
     stage.addEventListener('lostpointercapture', function () { if (drag) { drag = null; root.classList.remove('drag'); target = Math.round(th / STEP) * STEP; kick(); } });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; auto(); }, { threshold: 0.35 }).observe(stage);
     document.addEventListener('visibilitychange', auto);
-    window.addEventListener('resize', function () { size(); place(); });
-    size(); place();
+
+    /* wide screens: the disc and its list stay in the middle of the screen for a short stretch (1.2 screens),
+       and scrolling turns it through the 8 categories. Not on phones, in the light mode or with reduced motion. */
+    var pinEl = root.parentNode.classList.contains('dk-pin') ? root.parentNode : null, pin = null, pinIdx = -1, pinTick = false;
+    function pinSetup() {
+      if (!pinEl) return;
+      pinEl.classList.remove('on'); pinEl.style.height = ''; pin = null; pinIdx = -1;
+      var d = document.documentElement, vh = window.innerHeight, hb = document.querySelector('.hdr');
+      var hdr = hb ? Math.max(0, hb.getBoundingClientRect().bottom) : 0, h = root.offsetHeight, room = vh - hdr;
+      if (!anim || window.innerWidth < 900 || d.classList.contains('lite0') || h + 32 > room) return;
+      var run = Math.round(vh * 1.2), top = Math.round(hdr + (room - h) / 2);
+      pinEl.style.setProperty('--dk-top', top + 'px');
+      pinEl.style.height = (h + run) + 'px';
+      pinEl.classList.add('on');
+      pin = { top: top, run: run };
+      pinScroll();
+    }
+    function pinScroll() {
+      pinTick = false;
+      if (!pin) return;
+      var q = (pin.top - pinEl.getBoundingClientRect().top) / pin.run, i = Math.round(Math.min(1, Math.max(0, q)) * (N - 1));
+      if (i === pinIdx) return;
+      var first = pinIdx < 0; pinIdx = i;
+      if (first && q <= 0) return; // opened above the disc: it may keep turning by itself until the visitor scrolls to it
+      autoOn = false; clearTimeout(autoT); slow = false;
+      var b = -i * STEP; b += Math.round((th - b) / 360) * 360; target = b; // the nearest way round
+      kick();
+    }
+    if (pinEl) window.addEventListener('scroll', function () { if (pin && !pinTick) { pinTick = true; requestAnimationFrame(pinScroll); } }, { passive: true });
+    var pinT = 0;
+    function pinLater() { clearTimeout(pinT); pinT = setTimeout(pinSetup, 120); }
+    window.addEventListener('resize', function () { size(); place(); pinLater(); });
+    window.addEventListener('load', pinLater);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pinLater);
+    size(); place(); pinSetup();
     return {
-      motion: function (on) { anim = on; if (all) all.open = !on; if (!on) { clearTimeout(autoT); th = target = Math.round(target / STEP) * STEP; place(); } else auto(); },
-      lang: function () { render(); }
+      motion: function (on) { anim = on; if (all) all.open = !on; if (!on) { clearTimeout(autoT); th = target = Math.round(target / STEP) * STEP; place(); } else auto(); pinSetup(); },
+      lang: function () { render(); pinLater(); }
     };
   }
   var discEl = document.querySelector('[data-disc]'), disc = discEl ? Disc(discEl) : null;
