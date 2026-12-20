@@ -165,6 +165,61 @@
   </div>
 </section>
 
+<!-- ============ the 4 verdicts on a slider ============ -->
+<section class="sec vsl" id="itelet" aria-labelledby="vs-t">
+  <div class="wrap">
+    <div class="spin-hd">
+      <p class="eyebrow rv" data-i="vs_eye">A 4 ítélet</p>
+      <h2 class="h2" id="vs-t" data-i="vs_t" data-words>Mit jelent az ítélet?</h2>
+      <p class="lead rv d2" data-i="vs_lead">Húzd a csúszkát: ezt mondja az app a négy ítéletről, és ezt adja hozzá a teljes eredmény.</p>
+    </div>
+    <div class="vs" data-vs style="--c:#C8F04A">
+      <div class="vs-glow" aria-hidden="true"><i style="--g:#C8F04A" class="on"></i><i style="--g:#FFB020"></i><i style="--g:#FF5A4E"></i><i style="--g:#9FB2CC"></i></div>
+      <div class="vs-ctl">
+        <p class="dk-cap vs-cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span data-i="vs_cap">Húzd a csúszkát</span></p>
+        <input class="vs-in" type="range" min="0" max="300" step="1" value="0" aria-label="Ítélet" data-ia="vs_l" aria-valuetext="Eredeti">
+        <div class="vs-stops">
+          <button type="button" data-v="0" aria-pressed="true" class="on"><i style="--g:#C8F04A"></i><span data-i="vs0">Eredeti</span></button>
+          <button type="button" data-v="1" aria-pressed="false"><i style="--g:#FFB020"></i><span data-i="vs1">Minőségi replika</span></button>
+          <button type="button" data-v="2" aria-pressed="false"><i style="--g:#FF5A4E"></i><span data-i="vs2">Rossz minőségű replika</span></button>
+          <button type="button" data-v="3" aria-pressed="false"><i style="--g:#9FB2CC"></i><span data-i="vs3">Nem eldönthető</span></button>
+        </div>
+      </div>
+      <div class="vs-cards">
+        <article class="vs-card on" data-v="0" style="--g:#C8F04A">
+          <p class="vs-k"><span class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span data-i="vs_k">Ítélet</span> 1 / 4</span></p>
+          <h3 class="vs-n" data-i="vs0">Eredeti</h3>
+          <p class="vs-q" data-i="vs0_q">„A látható részletek az eredetinek felelnek meg.”</p>
+          <p class="vs-sub"><span data-i="vs_full">A teljes eredményben</span> <span class="pro">PRO</span></p>
+          <ul class="vs-l"><li data-i="vs0_a">Indoklás: miért tűnik eredetinek.</li><li data-i="vs0_b">Ellenőrzési igazolás eladáshoz, kóddal – ez is AI-becslés.</li></ul>
+        </article>
+        <article class="vs-card" data-v="1" style="--g:#FFB020" aria-hidden="true">
+          <p class="vs-k"><span class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><span><span data-i="vs_k">Ítélet</span> 2 / 4</span></p>
+          <h3 class="vs-n" data-i="vs1">Minőségi replika</h3>
+          <p class="vs-q" data-i="vs1_q">„Jó minőségű másolat – nem eredeti termék.”</p>
+          <p class="vs-sub"><span data-i="vs_full">A teljes eredményben</span> <span class="pro">PRO</span></p>
+          <ul class="vs-l"><li data-i="vs1_a">Az árulkodó jelek a fotóidon: döntő, erős vagy kisebb jel.</li><li data-i="vs_rf">Visszatérítés-segéd: megírja a panaszt a Vintednek, a PayPalnak vagy a banknak.</li></ul>
+        </article>
+        <article class="vs-card" data-v="2" style="--g:#FF5A4E" aria-hidden="true">
+          <p class="vs-k"><span class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><span><span data-i="vs_k">Ítélet</span> 3 / 4</span></p>
+          <h3 class="vs-n" data-i="vs2">Rossz minőségű replika</h3>
+          <p class="vs-q" data-i="vs2_q">„Könnyen felismerhető másolat.”</p>
+          <p class="vs-sub"><span data-i="vs_full">A teljes eredményben</span> <span class="pro">PRO</span></p>
+          <ul class="vs-l"><li data-i="vs2_a">Jelről jelre: mi látszik ezen a darabon, és milyen az eredetin.</li><li data-i="vs_rf">Visszatérítés-segéd: megírja a panaszt a Vintednek, a PayPalnak vagy a banknak.</li></ul>
+        </article>
+        <article class="vs-card" data-v="3" style="--g:#9FB2CC" aria-hidden="true">
+          <p class="vs-k"><span class="vs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9.2a3.1 3.1 0 1 1 4.3 2.9c-.8.4-1.3 1-1.3 1.9v.6"/><path d="M12 18.2v.3"/></svg></span><span><span data-i="vs_k">Ítélet</span> 4 / 4</span></p>
+          <h3 class="vs-n" data-i="vs3">Nem eldönthető</h3>
+          <p class="vs-q" data-i="vs3_q">„A fotók alapján nem lehet felelősen dönteni.”</p>
+          <p class="vs-sub"><span data-i="vs_full">A teljes eredményben</span> <span class="pro">PRO</span></p>
+          <ul class="vs-l"><li data-i="vs3_a">Megmondja, milyen fotó kell még.</li><li data-i="vs3_b">Ha pótolod, egyszer ingyen újranézi az összes fotót.</li></ul>
+        </article>
+      </div>
+        <p class="vs-note"><span data-i="vs_note">Az ítélet és a bizonyosság az ingyenes ellenőrzésben is látszik. Az eredmény mindig AI-becslés, nem hivatalos hitelesítés.</span> <a href="funkciok.html#eredmeny" data-i="vs_more">Így néz ki az appban →</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ more: one card for each of the other tabs ============ -->
 <section class="sec more" aria-labelledby="more-t">
   <div class="wrap">

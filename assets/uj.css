@@ -568,6 +568,57 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
 html.js:not(.rm) .d1{transition-delay:.08s}html.js:not(.rm) .d2{transition-delay:.16s}html.js:not(.rm) .d3{transition-delay:.24s}
 
 /* reduced motion: nothing moves */
+/* ---------- the 4 verdicts on a slider (home) ---------- */
+.vs{--c:#C8F04A;position:relative;isolation:isolate;overflow:hidden;display:grid;gap:22px;margin-top:22px;padding:20px 18px 22px;border:1px solid var(--line2);border-radius:28px;background:linear-gradient(160deg,var(--card2),var(--card))}
+.vs-glow{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.vs-glow i{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;background:radial-gradient(70% 55% at 85% 0%,var(--g),transparent 70%)}
+.vs-glow i.on{opacity:.2}
+.vs-cap{justify-content:flex-start}
+.vs-in{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:8px 0 0;background:transparent;cursor:pointer;touch-action:pan-y}
+.vs-in::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#C8F04A,#FFB020 33.3%,#FF5A4E 66.6%,#9FB2CC)}
+.vs-in::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#C8F04A,#FFB020 33.3%,#FF5A4E 66.6%,#9FB2CC)}
+.vs-in::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 3px 12px rgba(0,0,0,.55)}
+.vs-in::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 3px 12px rgba(0,0,0,.55)}
+.vs-in:focus{outline:none}
+.vs-in:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:14px}
+.vs-stops{display:flex;justify-content:space-between;margin:2px -7px 0}
+.vs-stops button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:44px;min-height:44px;padding:8px 0 0;background:none;border:0;color:var(--fg2);font:600 13px/1.2 var(--f-b);cursor:pointer;border-radius:12px}
+.vs-stops button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.vs-stops i{width:12px;height:12px;border-radius:50%;background:var(--g);opacity:.45;transition:transform .3s ease,opacity .3s ease}
+.vs-stops button.on i{opacity:1;transform:scale(1.35)}
+.vs-stops button.on{color:var(--fg)}
+.vs-stops span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vs-note{font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.vs-note a{color:var(--fg);font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+.vs-cards{display:grid}
+.vs-card{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transform:translate3d(0,10px,0);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
+.vs-card.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.vs-k{display:flex;align-items:center;gap:10px;font:700 12px/1.3 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
+.vs-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor}
+.vs-ic svg{width:18px;height:18px}
+.vs-n{margin:12px 0 8px;font:900 clamp(28px,8.4vw,46px)/1.02 var(--f-d);letter-spacing:-.03em;color:var(--g);overflow-wrap:break-word;hyphens:manual}
+.vs-q{font-size:16px;line-height:1.5;color:var(--fg)}
+.vs-sub{display:flex;align-items:center;gap:8px;margin:18px 0 6px;font-weight:700;font-size:13.5px;color:var(--fg2)}
+.vs-l{list-style:none}
+.vs-l li{position:relative;padding:10px 0 10px 24px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.vs-l li::before{content:"";position:absolute;left:3px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--g)}
+html:not(.js) .vs-in,html:not(.js) .vs-stops,html:not(.js) .vs-cap{display:none}
+html:not(.js) .vs-cards{gap:26px}
+html:not(.js) .vs-card{grid-area:auto;opacity:1;visibility:visible;transform:none}
+html.rm .vs-card,html.rm .vs-glow i,html.rm .vs-stops i{transition:none}
+@media (min-width:600px){
+  .vs-stops span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;text-align:center;max-width:9.5em}
+  .vs-stops{margin:2px -18px 0}
+  .vs-stops button{min-width:66px}
+}
+@media (min-width:900px){
+  .vs{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:'ctl cards' 'note cards';gap:28px 56px;align-items:center;margin-top:30px;padding:44px 44px 40px}
+  .vs-ctl{grid-area:ctl;align-self:end}
+  .vs-cards{grid-area:cards}
+  .vs-note{grid-area:note;align-self:start;border-top:0;padding-top:0}
+  .vs-glow i{background:radial-gradient(55% 70% at 90% 10%,var(--g),transparent 70%)}
+  .vs-q{font-size:18px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

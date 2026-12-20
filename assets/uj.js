@@ -36,7 +36,7 @@
     v1: 'Authentic', v2: 'High-quality replica', v3: 'Low-quality replica', v4: 'Inconclusive', vlist: 'Verdicts',
     res1_t: 'Verdict and certainty', res1: 'Four kinds of verdict, with how sure the AI is.',
     res2_t: 'If it’s a replica, it says why', res2: 'Sign by sign: which photo, what it sees on this item and what a genuine one looks like.',
-    res3_t: 'If unsure, it says which photos it needs', res3: 'It describes exactly what to shoot. Add them, and it looks at all the photos again once, free.',
+    res3_t: 'If unsure, it says which photos it needs', res3: 'In the full result it says exactly what to shoot. Add them, and it looks at all the photos again once, free.',
     sample: 'Sample result',
     disc: 'The verdict is an AI estimate based on photos, not an official authentication. The app does not certify that an item is genuine.',
     tools_eye: 'Toolbox', tools_t: 'Six tools. For every situation.', tools_lead: 'Swipe the cards sideways.',
@@ -90,6 +90,15 @@
     spin_eye: 'Photo helper', spin_t: 'What should you shoot?', spin_lead: 'For each category, the app shows which photos it needs. 8 categories – give it a spin and see.',
     spin_cap: 'Drag or spin the disc', dk_l: 'Category disc: turn it with the left and right arrow keys.', dk_prev: 'Previous category', dk_next: 'Next category',
     dk_cat: 'Category', dk_shoot: 'Shoot these:', dk_all: 'All 8 categories as a list',
+    // home: the 4 verdicts on a slider (names and one-line meanings are the app's own)
+    vs_eye: 'The 4 verdicts', vs_t: 'What does the verdict mean?', vs_lead: 'Drag the slider: what the app says about each of the four verdicts, and what the full result adds.',
+    vs_cap: 'Drag the slider', vs_l: 'Verdict', vs_k: 'Verdict', vs_full: 'In the full result',
+    vs0: 'Authentic', vs0_q: '“The visible details match the genuine product.”', vs0_a: 'The reasons why it looks genuine.', vs0_b: 'A check certificate with a code for selling it – also an AI estimate.',
+    vs1: 'High-quality replica', vs1_q: '“A well-made copy – not the genuine product.”', vs1_a: 'The telltale signs in your photos: decisive, strong or minor.',
+    vs2: 'Low-quality replica', vs2_q: '“An easy-to-spot copy.”', vs2_a: 'Sign by sign: what this item shows and what a genuine one looks like.',
+    vs_rf: 'Refund helper: it writes the complaint to Vinted, PayPal or your bank.',
+    vs3: 'Inconclusive', vs3_q: '“The photos aren’t enough for a reliable call.”', vs3_a: 'It says which photos it still needs.', vs3_b: 'Add them, and it looks at all the photos again once, free.',
+    vs_note: 'The verdict and the confidence show in the free check too. The result is always an AI estimate, not an official authentication.', vs_more: 'See it in the app →',
     c_shoes: 'Shoes', c_hoodie: 'Hoodie', c_tshirt: 'T-shirt', c_jacket: 'Jacket', c_bag: 'Bag', c_cap: 'Cap', c_belt: 'Belt', c_other: 'Other',
     s_side: 'Side view', s_sole: 'Sole', s_insole: 'Inside label', s_logo: 'Logo', s_stitch: 'Stitching', s_box: 'Box label', s_front: 'Front', s_neck: 'Neck label',
     s_care: 'Care label', s_zip: 'Zip & hardware', s_inside: 'Inside label / code', s_hardware: 'Hardware', s_dust: 'Dust bag / box', s_back: 'Back',
@@ -542,8 +551,43 @@
       lang: function () { render(); pinLater(); }
     };
   }
+  /* the 4 verdicts on a slider: dragging moves freely, letting go settles on the nearest verdict */
+  function Verdicts(root) {
+    var inp = root.querySelector('.vs-in'), cards = $$('.vs-card', root), stops = $$('.vs-stops button', root), glows = $$('.vs-glow i', root), cur = -1;
+    function show(i) {
+      if (i === cur) return;
+      cur = i;
+      cards.forEach(function (c, k) { var on = k === i; c.classList.toggle('on', on); if (on) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); if ('inert' in c) c.inert = !on; });
+      stops.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      glows.forEach(function (g, k) { g.classList.toggle('on', k === i); });
+      root.style.setProperty('--c', cards[i].style.getPropertyValue('--g'));
+      inp.setAttribute('aria-valuetext', cards[i].querySelector('.vs-n').textContent + ' (' + (i + 1) + ' / 4)');
+    }
+    function at() { return Math.max(0, Math.min(3, Math.round(+inp.value / 100))); }
+    function snap() { var i = at(); inp.value = String(i * 100); show(i); }
+    // a finger that lands on the bar and then scrolls the page must not change the verdict: the browser cancels
+    // the pointer when it takes the move for a scroll, and the verdict from before the touch comes back
+    var before = null;
+    inp.addEventListener('pointerdown', function () { before = cur; });
+    inp.addEventListener('pointercancel', function () { if (before !== null) { inp.value = String(before * 100); show(before); before = null; } });
+    inp.addEventListener('input', function () { show(at()); });
+    inp.addEventListener('change', function () { if (before === null || inp.matches(':active')) snap(); });
+    inp.addEventListener('pointerup', function () { before = null; snap(); });
+    inp.addEventListener('blur', snap);
+    inp.addEventListener('keydown', function (e) {
+      var i = at(), k = e.key, n = null;
+      if (k === 'ArrowRight' || k === 'ArrowUp' || k === 'PageUp') n = Math.min(3, i + 1);
+      else if (k === 'ArrowLeft' || k === 'ArrowDown' || k === 'PageDown') n = Math.max(0, i - 1);
+      else if (k === 'Home') n = 0; else if (k === 'End') n = 3;
+      if (n !== null) { e.preventDefault(); inp.value = String(n * 100); show(n); }
+    });
+    stops.forEach(function (b, k) { b.addEventListener('click', function () { inp.value = String(k * 100); show(k); }); });
+    show(at());
+    return { lang: function () { var i = cur; cur = -1; show(i < 0 ? 0 : i); } };
+  }
   var discEl = document.querySelector('[data-disc]'), disc = discEl ? Disc(discEl) : null;
-  window.__vkDisc = function () { if (disc) disc.lang(); };
+  var vsEl = document.querySelector('[data-vs]'), vsl = vsEl ? Verdicts(vsEl) : null;
+  window.__vkDisc = function () { if (disc) disc.lang(); if (vsl) vsl.lang(); };
 
   var ro = window.ResizeObserver ? new ResizeObserver(function () { remeasure(); }) : null;
   function enable() {
