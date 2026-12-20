@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="hu" data-page="butik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saját butik – VERDIKT Check</title>
+<meta name="description" content="A nyilvános gardróbod a profilodon saját butikként jelenik meg: kirakat, 3 pódium, 12 stílus és 11 fül a berendezéshez.">
+<meta name="theme-color" content="#0B0C0F">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://verdiktcheck.com/butik.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://verdiktcheck.com/butik.html">
+<meta property="og:title" content="Saját butik – VERDIKT Check">
+<meta property="og:description" content="A nyilvános gardróbod a profilodon saját butikként jelenik meg: kirakat, 3 pódium, 12 stílus és 11 fül a berendezéshez.">
+<meta property="og:image" content="https://verdiktcheck.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/interdisplay-900.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/uj.css">
+<script>
+/* Motion setup before the first paint. "rm": the visitor asked for reduced motion (everything stands still).
+   "lite": a weak phone or data saver – the same content with fewer, simpler effects ("lite0": decided before the first
+   paint, so the pinned scenes can also be shorter). deviceMemory only exists in Chrome-based browsers (most Android phones);
+   iPhones report a capped core count, so they are judged by frame rate later. */
+(function (d, n, q) {
+  var c = n.connection || {}, m = n.deviceMemory, k = n.hardwareConcurrency;
+  d.className += ' js';
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
+  if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
+  /* big screens (4K and similar): uj.css scales the whole page up ("bigz"), but only where the browser zooms
+     screen-height units the standard way, which the page relies on */
+  try {
+    if (innerWidth >= 1800 && innerHeight >= 1125 && 'zoom' in d.style) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50vh;zoom:2;visibility:hidden;pointer-events:none';
+      d.appendChild(t);
+      var h = t.getBoundingClientRect().height;
+      d.removeChild(t);
+      if (Math.abs(h - innerHeight) < 2) d.className += ' bigz';
+    }
+  } catch (e) {}
+})(document.documentElement, navigator, location.search);
+</script>
+<script src="config.js"></script>
+<script>
+/* Sign-up mode from config.js, before the first paint: signup 'notify' shows the "tell me when it's out" form,
+   testers: false closes the tester sign-up, signup 'closed' shows only "coming soon". */
+(function (S, d) {
+  var m = (S && S.signup) || 'tester';
+  if (m === 'notify') d.className += ' notify-mode' + (S.testers === false ? ' beta-closed' : '');
+  if (m === 'closed') d.className += ' all-closed beta-closed';
+})(window.SITE, document.documentElement);
+</script>
+</head>
+<body>
+
+<a class="skip" href="#tartalom" data-i="skip">Ugrás a tartalomra</a>
+
+<!-- ============ header: a floating bar with the tabs ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+    <b>VERDIKT</b><i>CHECK</i>
+    </a>
+    <nav class="tabs" aria-label="Oldalak" data-ia="nav_l">
+      <a href="./" data-i="tab_home">Főoldal</a>
+      <a href="funkciok.html" data-i="tab_feat">Funkciók</a>
+      <a href="butik.html" data-i="tab_btq" aria-current="page">Butik</a>
+      <a href="eszkozok.html" data-i="tab_tools">Eszközök</a>
+      <a href="pro.html">PRO</a>
+      <a href="gyik.html" data-i="tab_faq">GYIK</a>
+    </nav>
+    <span class="status"><i aria-hidden="true"></i><span data-i="status">Zárt teszt</span></span>
+    <div class="lang" role="group" aria-label="Nyelv / Language">
+      <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-lime hdr-cta" href="./#teszt" data-i="cta_tester">Legyél tesztelő</a>
+  </div>
+</header>
+
+<main id="top">
+<div id="tartalom"></div>
+
+<!-- ============ page head ============ -->
+<section class="phead" aria-labelledby="ph-t">
+  <div class="glow ph-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow"><span data-i="bp_eye">Saját butik</span></p>
+    <h1 class="h1p" id="ph-t" data-i="bp_t" data-words>A gardróbod, kirakattal.</h1>
+    <p class="lead" data-i="bp_lead">A nyilvános gardróbod a profilodon saját butikként jelenik meg – és te rendezed be.</p>
+  </div>
+</section>
+
+<!-- ============ own boutique: the shop window, the styles, the screens taking turns ============ -->
+<section class="sec btq" id="butik" aria-labelledby="btq-t">
+  <div class="wrap split">
+    <div class="txt">
+      <h2 class="sr" id="btq-t" data-i="btq_t">A butik röviden</h2>
+      <div class="cstats rv">
+        <div><b class="count" data-to="12">12</b><span data-i="bs1">stílus</span></div>
+        <div><b class="count" data-to="11">11</b><span data-i="bs2">fül a berendezéshez</span></div>
+        <div><b class="count" data-to="3">3</b><span data-i="bs3">pódium a kirakatban</span></div>
+      </div>
+      <h3 class="chip-t rv" data-i="bs_styles">A 12 stílus</h3>
+      <ul class="chips styles rv d1"><li><span data-i="th1">Sneaker labor</span></li><li><span data-i="th2">Utca</span></li><li><span data-i="th3">Vintage</span></li><li><span data-i="th4">Galéria</span></li><li><span data-i="th5">Tokió</span></li><li><span data-i="th6">Miami</span></li><li><span data-i="th7">Garázs</span></li><li><span data-i="th8">Játékterem</span></li><li class="pc"><span data-i="th9">Luxus</span> <span class="pro">PRO</span></li><li class="pc"><span data-i="th10">Trezor</span> <span class="pro">PRO</span></li><li class="pc"><span data-i="th11">Holo</span> <span class="pro">PRO</span></li><li class="pc"><span data-i="th12">Űr</span> <span class="pro">PRO</span></li></ul>
+      <p class="fine rv d1" data-i="bs_pro">A butik ingyenes, de néhány elem PRO: például a Luxus, a Trezor, a Holo és az Űr stílus, a LED-fények, valamint az arany és az üveg pódium.</p>
+    </div>
+    <div class="ph-wrap rv" aria-hidden="true">
+      <i class="glow"></i>
+      <div class="phone tilt"><div class="screen cycle">
+        <img class="on" src="img/uj/butik-hu.webp" srcset="img/uj/butik-hu.webp 600w, img/uj/butik-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="butik" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        <img src="img/uj/butik-in-hu.webp" srcset="img/uj/butik-in-hu.webp 600w, img/uj/butik-in-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="butik-in" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        <img src="img/uj/butik-styles-hu.webp" srcset="img/uj/butik-styles-hu.webp 600w, img/uj/butik-styles-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="butik-styles" alt="" width="600" height="1267" loading="lazy" decoding="async">
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bfacts" aria-labelledby="bf-t">
+  <div class="wrap">
+    <h2 class="h2" id="bf-t" data-i="bf_t" data-words>Kirakat kint, pódiumok bent.</h2>
+    <div class="bf-grid">
+      <article class="card rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L5 4h14l1.5 5.5"/><path d="M3.5 9.5c0 1.5 1.2 2.5 2.7 2.5s2.6-1 2.6-2.5c0 1.5 1.2 2.5 2.6 2.5s2.6-1 2.6-2.5c0 1.5 1.2 2.5 2.6 2.5s2.8-1 2.8-2.5"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></span><h3 data-i="bf1_t">A kirakat</h3><p data-i="bf1">A butiknak felirata és előtetője van. A kirakatban 3 pódiumon állnak a kitűzött vagy a legértékesebb darabjaid, a többi a polcra kerül. Kint NYITVA tábla lóg, az ajtóban Verdi áll. Ha a gardróbot csak te látod, a tábla ZÁRVA.</p></article>
+      <article class="card rv d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/><path d="M2.5 21h19M14.5 12.5v.01"/></svg></span><h3 data-i="bf2_t">Be is lehet lépni</h3><p data-i="bf2">Bent a pódiumokon a kiemelt darabok állnak, és van cipőfal, akasztó és polc. Egy darabra koppintva közelről látszik, az AI-becsléssel és azzal a megjegyzéssel, hogy ez nem hivatalos hitelesítés. A látogatók Verdi-lájkot adhatnak, kívánságlistára menthetik a darabot, vagy elindíthatják a saját ellenőrzésüket.</p></article>
+      <article class="card rv d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3 data-i="bf3_t">Te rendezed be</h3><p data-i="bf3">A berendezésnek 11 füle van:</p><ul class="chips mini"><li data-i="bt1">Fotók</li><li data-i="bt2">Stílus</li><li data-i="bt3">Háttér</li><li data-i="bt4">LED</li><li data-i="bt5">Fény</li><li data-i="bt6">Pódium</li><li data-i="bt7">Előtető</li><li data-i="bt8">Felirat</li><li data-i="bt9">Betű</li><li data-i="bt10">Verdi</li><li data-i="bt11">Kirakat</li></ul></article>
+    </div>
+    <p class="disc rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span data-i="bf4">A ranglistán csak a márka, a típus és a becsült érték látszik – fotó soha.</span></p>
+  </div>
+</section>
+
+
+<!-- ============ try it first ============ -->
+<section class="sec band" aria-labelledby="band-t">
+  <div class="wrap">
+    <div class="tbox bandbox rv">
+      <p class="eyebrow" data-i="t_eye">Zárt teszt · Android</p>
+      <h2 class="h2" id="band-t" data-i="t_t">Próbáld ki elsőként.</h2>
+      <div class="ctas">
+        <a class="btn btn-lime btn-big" href="./#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5l14 8.5-14 8.5z"/><path d="M5 3.5l9.5 12M5 20.5L14.5 8.5"/></svg><span><small data-i="soon">Hamarosan</small><b>Google Play</b></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      <b>VERDIKT</b><i>CHECK</i>
+    </a>
+    <p class="tag" data-i="foot_tag">Eredeti vagy replika? Derítsük ki.</p>
+    <a class="mail" data-site="email" href="mailto:support@verdiktcheck.com">support@verdiktcheck.com</a>
+    <div class="soc">
+      <a href="https://www.tiktok.com/@verdiktcheck" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 4v3.2a8 8 0 0 1-4-1.2v6.3A5.7 5.7 0 1 1 11 9.6v3.3a2.5 2.5 0 1 0 2.4 2.5V3h3.2z"/></svg></a>
+      <a href="https://www.instagram.com/verdikt_check" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/share/1CXCY94wpp/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2z"/></svg></a>
+    </div>
+    <nav class="links" aria-label="Jogi információk" data-ia="legal">
+      <a href="gyik.html" data-i="faq_eye">GYIK</a>
+      <a href="terms.html" data-i="l_terms">Felhasználási feltételek</a>
+      <a href="privacy.html" data-i="l_privacy">Adatvédelem</a>
+      <a href="delete-account.html" data-i="l_delete">Fiók törlése</a>
+      <a href="child-safety.html" data-i="l_child">Gyermekvédelem</a>
+      <a href="verify.html" data-i="l_verify">Tanúsítvány ellenőrzése</a>
+      <a href="terms.html#impresszum" data-i="l_imp">Impresszum</a>
+    </nav>
+    <p class="copy"><span>© <span id="year">2026</span> VERDIKT Check · </span><span data-i="indep">Független szolgáltatás, egyik márkával sem áll kapcsolatban.</span></p>
+    <p class="copy" data-i="foot_disc">Az eredmény AI-becslés, nem hivatalos hitelesítés.</p>
+  </div>
+</footer>
+
+<script src="assets/uj.js"></script>
+</body>
+</html>

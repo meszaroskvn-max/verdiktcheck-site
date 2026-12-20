@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="hu" data-page="gyik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GYIK – VERDIKT Check</title>
+<meta name="description" content="Gyakori kérdések a VERDIKT Check appról: mennyire biztos, mennyibe kerül, mit tud ellenőrizni, hogyan működik a Link-csekk, a videós ellenőrzés és a saját butik.">
+<meta name="theme-color" content="#0B0C0F">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://verdiktcheck.com/gyik.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://verdiktcheck.com/gyik.html">
+<meta property="og:title" content="GYIK – VERDIKT Check">
+<meta property="og:description" content="Gyakori kérdések a VERDIKT Check appról: mennyire biztos, mennyibe kerül, mit tud ellenőrizni, hogyan működik a Link-csekk, a videós ellenőrzés és a saját butik.">
+<meta property="og:image" content="https://verdiktcheck.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/interdisplay-900.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/uj.css">
+<script>
+/* Motion setup before the first paint. "rm": the visitor asked for reduced motion (everything stands still).
+   "lite": a weak phone or data saver – the same content with fewer, simpler effects ("lite0": decided before the first
+   paint, so the pinned scenes can also be shorter). deviceMemory only exists in Chrome-based browsers (most Android phones);
+   iPhones report a capped core count, so they are judged by frame rate later. */
+(function (d, n, q) {
+  var c = n.connection || {}, m = n.deviceMemory, k = n.hardwareConcurrency;
+  d.className += ' js';
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
+  if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
+  /* big screens (4K and similar): uj.css scales the whole page up ("bigz"), but only where the browser zooms
+     screen-height units the standard way, which the page relies on */
+  try {
+    if (innerWidth >= 1800 && innerHeight >= 1125 && 'zoom' in d.style) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50vh;zoom:2;visibility:hidden;pointer-events:none';
+      d.appendChild(t);
+      var h = t.getBoundingClientRect().height;
+      d.removeChild(t);
+      if (Math.abs(h - innerHeight) < 2) d.className += ' bigz';
+    }
+  } catch (e) {}
+})(document.documentElement, navigator, location.search);
+</script>
+<script src="config.js"></script>
+<script>
+/* Sign-up mode from config.js, before the first paint: signup 'notify' shows the "tell me when it's out" form,
+   testers: false closes the tester sign-up, signup 'closed' shows only "coming soon". */
+(function (S, d) {
+  var m = (S && S.signup) || 'tester';
+  if (m === 'notify') d.className += ' notify-mode' + (S.testers === false ? ' beta-closed' : '');
+  if (m === 'closed') d.className += ' all-closed beta-closed';
+})(window.SITE, document.documentElement);
+</script>
+</head>
+<body>
+
+<a class="skip" href="#tartalom" data-i="skip">Ugrás a tartalomra</a>
+
+<!-- ============ header: a floating bar with the tabs ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+    <b>VERDIKT</b><i>CHECK</i>
+    </a>
+    <nav class="tabs" aria-label="Oldalak" data-ia="nav_l">
+      <a href="./" data-i="tab_home">Főoldal</a>
+      <a href="funkciok.html" data-i="tab_feat">Funkciók</a>
+      <a href="butik.html" data-i="tab_btq">Butik</a>
+      <a href="eszkozok.html" data-i="tab_tools">Eszközök</a>
+      <a href="pro.html">PRO</a>
+      <a href="gyik.html" data-i="tab_faq" aria-current="page">GYIK</a>
+    </nav>
+    <span class="status"><i aria-hidden="true"></i><span data-i="status">Zárt teszt</span></span>
+    <div class="lang" role="group" aria-label="Nyelv / Language">
+      <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-lime hdr-cta" href="./#teszt" data-i="cta_tester">Legyél tesztelő</a>
+  </div>
+</header>
+
+<main id="top">
+<div id="tartalom"></div>
+
+<!-- ============ page head ============ -->
+<section class="phead" id="gyik" aria-labelledby="ph-t">
+  <span class="anc" id="faq"></span>
+  <div class="glow ph-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow"><span data-i="faq_eye">GYIK</span></p>
+    <h1 class="h1p" id="ph-t" data-i="faq_t" data-words>Kérdésed van? Itt a válasz.</h1>
+    <p class="lead" data-i-html="gp_lead">Nem találod a választ? Írj nekünk: <a data-site="email" href="mailto:support@verdiktcheck.com">support@verdiktcheck.com</a></p>
+  </div>
+</section>
+
+<!-- ============ the questions ============ -->
+<section class="sec faq" aria-labelledby="ph-t">
+    <div class="wrap narrow">
+        <div class="qa rv d2">
+      <details><summary data-i="q1">Biztosan megmondja, hogy eredeti?</summary><p data-i="a1">Nem. Az eredmény fotók alapján készült AI-becslés, nem hivatalos hitelesítés. Megmondja, mennyire biztos benne, és ha a fotókból nem lehet dönteni, „nem eldönthető” ítéletet ad, és leírja, milyen fotó kell még.</p></details>
+      <details><summary data-i="q2">Mennyibe kerül?</summary><p data-i-html="a2">Telefononként 1 ellenőrzés ingyenes, az ítélettel és a bizonyossággal. A PRO-val napi 60 ellenőrzésig mindig teljes eredményt kapsz, és megnyílik többek között a videós ellenőrzés, a Link-csekk és az Eszköztár. A PRO 3 napig ingyen kipróbálható; előfizetés nélkül egy-egy ellenőrzést kredittel is feloldhatsz. Az árakat vásárlás előtt a Google Play mutatja. Minden részlet a <a href="pro.html">PRO oldalon</a>.</p></details>
+      <details><summary data-i="q3">Mit tud ellenőrizni?</summary><p data-i="a3">Márkás cipőt, pulóvert, pólót, kabátot, táskát, sapkát, övet és egyéb darabokat. A márkaválasztóban 510 márka van, de bármilyen márkát beírhatsz.</p></details>
+      <details><summary data-i="q4">Hogyan működik a Link-csekk?</summary><p data-i="a4">Bemásolod a hirdetés linkjét: az app a címet, az árat és a fő fotót olvassa be belőle. A többit – a termékfotókat, a leírást, az eladó profilját és értékeléseit – a te képernyőképeidből nézi át.</p></details>
+      <details><summary data-i="q8">Mi az a videós ellenőrzés?</summary><p data-i="a8">PRO funkció: a fotók mellé egy rövid videót is adhatsz, amelyben 10–20 másodperc alatt lassan körbeveszed a darabot. Az app a videó teljes hosszából kiválasztja a 6 legélesebb pillanatot, és az AI a fotók mellett ezeket is megnézi, így több szögből látja a darabot. Maga a videó nem töltődik fel, csak a kiválasztott képkockák mennek az elemzéshez.</p></details>
+      <details><summary data-i="q9">Mi az a saját butik?</summary><p data-i="a9">A nyilvános gardróbod a profilodon saját butikként jelenik meg: kirakattal, 3 pódiummal és polccal, 12 stílusban berendezhetően. A látogatók be is léphetnek, közelről megnézhetik a darabokat az AI-becsléssel, Verdi-lájkot adhatnak, vagy kívánságlistára menthetik őket. A butik ingyenes, néhány stílus és elem PRO. A ranglistán fotó soha nem látszik.</p></details>
+      <details><summary data-i="q5">Mi lesz a fotóimmal?</summary><p data-i-html="a5">Az elemzéshez biztonságos kapcsolaton az AI-szolgáltatónkhoz (Anthropic) kerülnek. Részletek az <a href="privacy.html">adatvédelmi tájékoztatóban</a>.</p></details>
+      <details><summary data-i="q6">Milyen telefonon működik?</summary><p data-i="a6">Androidon. Most zárt tesztben van a Google Play-en – jelentkezz tesztelőnek, és elsők között kipróbálhatod.</p></details>
+      <details><summary data-i="q7">Milyen nyelveken érhető el?</summary><p data-i="a7">24 nyelven. A magyar és az angol szöveg kézzel írt, a többi 22 nyelvre az app az első kiválasztáskor AI-val fordít.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ try it first ============ -->
+<section class="sec band" aria-labelledby="band-t">
+  <div class="wrap">
+    <div class="tbox bandbox rv">
+      <p class="eyebrow" data-i="t_eye">Zárt teszt · Android</p>
+      <h2 class="h2" id="band-t" data-i="t_t">Próbáld ki elsőként.</h2>
+      <div class="ctas">
+        <a class="btn btn-lime btn-big" href="./#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5l14 8.5-14 8.5z"/><path d="M5 3.5l9.5 12M5 20.5L14.5 8.5"/></svg><span><small data-i="soon">Hamarosan</small><b>Google Play</b></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      <b>VERDIKT</b><i>CHECK</i>
+    </a>
+    <p class="tag" data-i="foot_tag">Eredeti vagy replika? Derítsük ki.</p>
+    <a class="mail" data-site="email" href="mailto:support@verdiktcheck.com">support@verdiktcheck.com</a>
+    <div class="soc">
+      <a href="https://www.tiktok.com/@verdiktcheck" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 4v3.2a8 8 0 0 1-4-1.2v6.3A5.7 5.7 0 1 1 11 9.6v3.3a2.5 2.5 0 1 0 2.4 2.5V3h3.2z"/></svg></a>
+      <a href="https://www.instagram.com/verdikt_check" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/share/1CXCY94wpp/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2z"/></svg></a>
+    </div>
+    <nav class="links" aria-label="Jogi információk" data-ia="legal">
+      <a href="gyik.html" data-i="faq_eye">GYIK</a>
+      <a href="terms.html" data-i="l_terms">Felhasználási feltételek</a>
+      <a href="privacy.html" data-i="l_privacy">Adatvédelem</a>
+      <a href="delete-account.html" data-i="l_delete">Fiók törlése</a>
+      <a href="child-safety.html" data-i="l_child">Gyermekvédelem</a>
+      <a href="verify.html" data-i="l_verify">Tanúsítvány ellenőrzése</a>
+      <a href="terms.html#impresszum" data-i="l_imp">Impresszum</a>
+    </nav>
+    <p class="copy"><span>© <span id="year">2026</span> VERDIKT Check · </span><span data-i="indep">Független szolgáltatás, egyik márkával sem áll kapcsolatban.</span></p>
+    <p class="copy" data-i="foot_disc">Az eredmény AI-becslés, nem hivatalos hitelesítés.</p>
+  </div>
+</footer>
+
+<script src="assets/uj.js"></script>
+</body>
+</html>

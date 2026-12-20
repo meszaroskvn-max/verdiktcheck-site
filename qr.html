@@ -127,6 +127,12 @@ h2{font-family:var(--f-d);font-weight:900;font-size:clamp(32px,8.6vw,42px);line-
 .soc.tt::before{background:radial-gradient(35% 35% at 20% 15%,rgba(37,244,238,.45),transparent 70%),radial-gradient(40% 40% at 85% 90%,rgba(254,44,85,.45),transparent 70%)}
 .soc.ig::before{background:radial-gradient(40% 40% at 15% 90%,rgba(255,170,40,.5),transparent 70%),radial-gradient(40% 40% at 85% 15%,rgba(170,60,220,.5),transparent 70%)}
 .soc>*{position:relative}
+.soc.fb{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0}
+.soc.fb::before{background:radial-gradient(30% 70% at 8% 50%,rgba(24,119,242,.55),transparent 70%),radial-gradient(35% 80% at 95% 50%,rgba(24,119,242,.3),transparent 70%)}
+.soc.fb .sico{flex:none;animation-delay:-1.2s}
+.fbt{min-width:0;display:flex;flex-direction:column}
+.soc.fb .sname{margin-top:0;padding-top:0}
+.soc.fb .sgo{align-self:flex-start;margin-top:10px}
 .sico{width:58px;height:58px;border-radius:15px;box-shadow:0 12px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);animation:wob 5s ease-in-out infinite}
 .soc.ig .sico{animation-delay:-2.5s}
 @keyframes wob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
@@ -197,7 +203,7 @@ h2{font-family:var(--f-d);font-weight:900;font-size:clamp(32px,8.6vw,42px);line-
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;background:var(--fg);color:var(--ink);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 
-@media (max-width:359px){.soc{padding:13px;min-height:182px}.sname{font-size:18px}.stamp{font-size:18px}.say{font-size:13px}}
+@media (max-width:359px){.soc{padding:13px;min-height:182px}.soc.fb{min-height:0;gap:11px}.soc.fb .sico{width:50px;height:50px}.sname{font-size:18px}.stamp{font-size:18px}.say{font-size:13px}}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
   .verdi-box,.final-verdi,.sico,.track,.btn::after,.dot,.sweep{animation:none}
@@ -333,6 +339,11 @@ h2{font-family:var(--f-d);font-weight:900;font-size:clamp(32px,8.6vw,42px);line-
         <span class="sname">Instagram</span>
         <span class="shandle">@verdikt_check</span>
         <span class="sgo">Követés <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="soc fb rv d3" href="https://www.facebook.com/share/1CXCY94wpp/" target="_blank" rel="noopener">
+        <svg class="sico" viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" rx="15" fill="#1877F2"/><path fill="#fff" transform="translate(5 6) scale(2)" d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2z"/></svg>
+        <span class="fbt"><span class="sname">Facebook</span><span class="shandle">VERDIKT Check</span>
+        <span class="sgo">Követés <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
       </a>
     </div>
     <div class="minor">

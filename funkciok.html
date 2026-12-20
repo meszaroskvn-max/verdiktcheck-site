@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="hu" data-page="funkciok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Funkciók – VERDIKT Check</title>
+<meta name="description" content="Így működik az ellenőrzés fotókból, a videós ellenőrzés, a Link-csekk – és így néz ki az eredmény, indoklással. AI-becslés, nem hivatalos hitelesítés.">
+<meta name="theme-color" content="#0B0C0F">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://verdiktcheck.com/funkciok.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://verdiktcheck.com/funkciok.html">
+<meta property="og:title" content="Funkciók – VERDIKT Check">
+<meta property="og:description" content="Így működik az ellenőrzés fotókból, a videós ellenőrzés, a Link-csekk – és így néz ki az eredmény, indoklással. AI-becslés, nem hivatalos hitelesítés.">
+<meta property="og:image" content="https://verdiktcheck.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/interdisplay-900.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/uj.css">
+<script>
+/* Motion setup before the first paint. "rm": the visitor asked for reduced motion (everything stands still).
+   "lite": a weak phone or data saver – the same content with fewer, simpler effects ("lite0": decided before the first
+   paint, so the pinned scenes can also be shorter). deviceMemory only exists in Chrome-based browsers (most Android phones);
+   iPhones report a capped core count, so they are judged by frame rate later. */
+(function (d, n, q) {
+  var c = n.connection || {}, m = n.deviceMemory, k = n.hardwareConcurrency;
+  d.className += ' js';
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
+  if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
+  /* big screens (4K and similar): uj.css scales the whole page up ("bigz"), but only where the browser zooms
+     screen-height units the standard way, which the page relies on */
+  try {
+    if (innerWidth >= 1800 && innerHeight >= 1125 && 'zoom' in d.style) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50vh;zoom:2;visibility:hidden;pointer-events:none';
+      d.appendChild(t);
+      var h = t.getBoundingClientRect().height;
+      d.removeChild(t);
+      if (Math.abs(h - innerHeight) < 2) d.className += ' bigz';
+    }
+  } catch (e) {}
+})(document.documentElement, navigator, location.search);
+</script>
+<script src="config.js"></script>
+<script>
+/* Sign-up mode from config.js, before the first paint: signup 'notify' shows the "tell me when it's out" form,
+   testers: false closes the tester sign-up, signup 'closed' shows only "coming soon". */
+(function (S, d) {
+  var m = (S && S.signup) || 'tester';
+  if (m === 'notify') d.className += ' notify-mode' + (S.testers === false ? ' beta-closed' : '');
+  if (m === 'closed') d.className += ' all-closed beta-closed';
+})(window.SITE, document.documentElement);
+</script>
+</head>
+<body>
+
+<a class="skip" href="#tartalom" data-i="skip">Ugrás a tartalomra</a>
+
+<!-- ============ header: a floating bar with the tabs ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+    <b>VERDIKT</b><i>CHECK</i>
+    </a>
+    <nav class="tabs" aria-label="Oldalak" data-ia="nav_l">
+      <a href="./" data-i="tab_home">Főoldal</a>
+      <a href="funkciok.html" data-i="tab_feat" aria-current="page">Funkciók</a>
+      <a href="butik.html" data-i="tab_btq">Butik</a>
+      <a href="eszkozok.html" data-i="tab_tools">Eszközök</a>
+      <a href="pro.html">PRO</a>
+      <a href="gyik.html" data-i="tab_faq">GYIK</a>
+    </nav>
+    <span class="status"><i aria-hidden="true"></i><span data-i="status">Zárt teszt</span></span>
+    <div class="lang" role="group" aria-label="Nyelv / Language">
+      <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-lime hdr-cta" href="./#teszt" data-i="cta_tester">Legyél tesztelő</a>
+  </div>
+</header>
+
+<main id="top">
+<div id="tartalom"></div>
+
+<!-- ============ page head ============ -->
+<section class="phead" aria-labelledby="ph-t">
+  <div class="glow ph-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow"><span data-i="fp_eye">Funkciók</span></p>
+    <h1 class="h1p" id="ph-t" data-i="fp_t" data-words>Fotó, videó, link. Egy verdikt.</h1>
+    <p class="lead" data-i="fp_lead">Így működik az ellenőrzés, a videós ellenőrzés és a Link-csekk – és így néz ki az eredmény.</p>
+    <ul class="jump" aria-label="Ezen az oldalon" data-ia="jump_l"><li><a href="#hogyan" data-i="how_eye">Így működik</a></li><li><a href="#video" data-i="video_eye">Videós ellenőrzés</a></li><li><a href="#link" data-i="link_eye">Link-csekk</a></li><li><a href="#eredmeny" data-i="res_eye">Az eredmény</a></li></ul>
+  </div>
+</section>
+
+<section class="sec who" aria-labelledby="who-t">
+  <div class="wrap">
+    <h2 class="sr" id="who-t" data-i="who_t">Kinek szól?</h2>
+    <div class="who-grid">
+      <article class="card rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/></svg></span><h3 data-i="who1_t">Aki használtan vesz</h3><p data-i="who1">Mielőtt kifizeted, megtudod, mit mond az AI a címkékről, a varrásról és a logóról.</p></article>
+      <article class="card rv d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5l-7 7a2 2 0 0 1-2.8 0l-7.2-7.2V4h9.3l7.7 7.7a2 2 0 0 1 0 1.8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg></span><h3 data-i="who2_t">Aki elad</h3><p data-i="who2">Becsült érték, javasolt eladási ár és hirdetésíró egy helyen.</p></article>
+      <article class="card rv d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a2 2 0 1 1 2 2c-1.1 0-2 .9-2 2v1L3.6 15.4A1.6 1.6 0 0 0 4.5 18.3h15a1.6 1.6 0 0 0 .9-2.9L12 9.5"/></svg></span><h3 data-i="who3_t">Aki gyűjt</h3><p data-i="who3">Gardrób az értékekkel, ápolási útmutatók és megjelenési naptár.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. numbers (all from the app's code) ============ -->
+<section class="sec nums" aria-labelledby="nums-t">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i="nums_eye">Számokban</p>
+    <h2 class="h2" id="nums-t" data-i="nums_t" data-words>Amit az app ma tud.</h2>
+    <div class="num-grid">
+      <div class="num rv"><b class="count" data-to="510">510</b><span class="nl" data-i="n1">márka a márkaválasztóban</span><small data-i="n1s">és bármilyen más márkát beírhatsz</small></div>
+      <div class="num rv d1"><b class="count" data-to="8">8</b><span class="nl" data-i="n2">termékkategória</span><small data-i="n2s">cipő, pulóver, póló, kabát, táska, sapka, öv és egyéb</small></div>
+      <div class="num rv d2"><b class="count" data-to="4">4</b><span class="nl" data-i="n3">féle ítélet</span><small data-i="n3s">eredeti, minőségi replika, rossz minőségű replika, nem eldönthető</small></div>
+      <div class="num rv d3"><b class="count" data-to="24">24</b><span class="nl" data-i="n4">nyelv</span><small data-i="n4s">a magyar és az angol kézzel írt, a többi 22-t az AI fordítja</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. how it works: 3 steps ============ -->
+<section class="scene steps how" id="hogyan" data-scene data-steps="3" data-rm="2" style="--len:3.4;--len-m:2.3;--len-l:2" aria-labelledby="how-t">
+  <span class="anc" id="how"></span>
+  <div class="stage">
+    <div class="split">
+      <div class="txt">
+        <p class="eyebrow" data-i="how_eye">Így működik</p>
+        <h2 class="h2" id="how-t" data-i="how_t" data-words>Három lépés. Kb. egy perc.</h2>
+        <ol class="stx">
+          <li data-s="0" class="on"><em>01</em><h3 data-i="how1_t">Fotózd le</h3><p data-i="how1">2–8 fotó. A fotózási segéd megmutatja, mit fotózz: oldalnézet, talp, címke, logó, varrás.</p></li>
+          <li data-s="1"><em>02</em><h3 data-i="how2_t">Az AI átnézi</h3><p data-i="how2">Felismeri a terméket, és részletenként megvizsgálja a címkéket, a varrást, a logót és a kellékeket.</p></li>
+          <li data-s="2"><em>03</em><h3 data-i="how3_t">Megkapod a verdiktet</h3><p data-i="how3">Ítélet bizonyossággal és indoklással – és ha nem lehet dönteni, azt is megmondja.</p></li>
+        </ol>
+        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i></div>
+      </div>
+      <div class="ph-wrap" aria-hidden="true">
+        <i class="glow"></i>
+        <div class="phone"><div class="screen">
+          <img class="on" data-s="0" src="img/uj/photos-hu.webp" srcset="img/uj/photos-hu.webp 600w, img/uj/photos-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="photos" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/analyze-hu.webp" srcset="img/uj/analyze-hu.webp 600w, img/uj/analyze-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="analyze" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/result-hu.webp" srcset="img/uj/result-hu.webp 600w, img/uj/result-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ video check ============ -->
+<section class="scene steps video" id="video" data-scene data-steps="3" data-rm="1" style="--len:3.4;--len-m:2.3;--len-l:2" aria-labelledby="video-t">
+  <div class="stage">
+    <div class="split flip">
+      <div class="txt">
+        <p class="eyebrow"><span data-i="video_eye">Videós ellenőrzés</span> <span class="pro">PRO</span></p>
+        <h2 class="h2" id="video-t" data-i="video_t" data-words>Vedd körbe. Több szög, pontosabb verdikt.</h2>
+        <ol class="stx">
+          <li data-s="0" class="on"><em>01</em><h3 data-i="vid1_t">Vedd körbe a darabot</h3><p data-i="vid1">A fotók mellé videót is adhatsz: 10–20 másodperc alatt lassan vedd körbe – minden oldalát, a talpat, a címkét, a logót. Felveheted az appban, vagy választhatsz a galériából (3 másodperctől 3 percig).</p></li>
+          <li data-s="1"><em>02</em><h3 data-i="vid2_t">A 6 legélesebb pillanat</h3><p data-i="vid2">Az app a videó teljes hosszából kiválasztja a 6 legélesebb pillanatot, a sötét vagy elmosódott részeket kihagyja. Maga a videó nem töltődik fel, csak ezek a képkockák.</p></li>
+          <li data-s="2"><em>03</em><h3 data-i="vid3_t">Több szög, pontosabb ítélet</h3><p data-i="vid3">Az AI a fotók mellett ezeket is megnézi, így több szögből látja a darabot, és pontosabb a verdikt. Az eredményben látszik is: „Videó: 6 kocka”.</p></li>
+        </ol>
+        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i></div>
+      </div>
+      <div class="ph-wrap" aria-hidden="true">
+        <i class="glow"></i>
+        <div class="phone"><div class="screen">
+          <img class="on" data-s="0" src="img/uj/video-card-hu.webp" srcset="img/uj/video-card-hu.webp 600w, img/uj/video-card-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="video-card" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/video-frames-hu.webp" srcset="img/uj/video-frames-hu.webp 600w, img/uj/video-frames-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="video-frames" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/video-result-hu.webp" srcset="img/uj/video-result-hu.webp 600w, img/uj/video-result-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="video-result" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Link-csekk ============ -->
+<section class="scene steps link" id="link" data-scene data-steps="3" data-rm="1" style="--len:3.4;--len-m:2.3;--len-l:2" aria-labelledby="link-t">
+  <span class="anc" id="linkcsekk"></span>
+  <div class="stage">
+    <div class="split">
+      <div class="txt">
+        <p class="eyebrow"><span data-i="link_eye">Link-csekk</span> <span class="pro">PRO</span></p>
+        <h2 class="h2" id="link-t" data-i="link_t" data-words>Láttál egy hirdetést? Csekkold, mielőtt fizetsz.</h2>
+        <ol class="stx">
+          <li data-s="0" class="on"><em>01</em><h3 data-i="link1_t">Másold be a linket</h3><p data-i="link1">Az app felismeri az oldalt, és a linkből beolvassa a címet, az árat és a fő fotót.</p></li>
+          <li data-s="1"><em>02</em><h3 data-i="link2_t">A többit képernyőképekből</h3><p data-i="link2">Termékfotók, leírás, az eladó profilja és értékelései: megmutatja, miről készíts képernyőképet, és kipipálja, ami megvan.</p></li>
+          <li data-s="2"><em>03</em><h3 data-i="link3_t">Ítélet a termékről és az eladóról</h3><p data-i="link3">Plusz kérdések, amiket érdemes feltenni az eladónak vásárlás előtt.</p></li>
+        </ol>
+        <p class="note" data-i="link_note">15 piacteret és közösségi oldalt ismer fel.</p>
+        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i></div>
+      </div>
+      <div class="ph-wrap" aria-hidden="true">
+        <i class="glow"></i>
+        <div class="phone"><div class="screen">
+          <img class="on" data-s="0" src="img/uj/link-hu.webp" srcset="img/uj/link-hu.webp 600w, img/uj/link-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="link" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/link-list-hu.webp" srcset="img/uj/link-list-hu.webp 600w, img/uj/link-list-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="link-list" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/link-seller-hu.webp" srcset="img/uj/link-seller-hu.webp 600w, img/uj/link-seller-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="link-seller" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ the result and its reasons ============ -->
+<section class="scene steps res" id="eredmeny" data-scene data-steps="6" data-rm="4" style="--len:5.4;--len-m:3.6;--len-l:3" aria-labelledby="res-t">
+  <div class="stage">
+    <div class="split flip">
+      <div class="txt">
+        <p class="eyebrow" data-i="res_eye">Az eredmény</p>
+        <h2 class="h2" id="res-t" data-i="res_t" data-words>Nem csak ítélet. Indoklás is.</h2>
+        <ul class="vchips" aria-label="Ítéletek">
+          <li class="v-ok on" data-s="0" data-i="v1">Eredeti</li>
+          <li class="v-hq" data-s="1,4" data-i="v2">Minőségi replika</li>
+          <li class="v-lq" data-s="2" data-i="v3">Rossz minőségű replika</li>
+          <li class="v-inc" data-s="3,5" data-i="v4">Nem eldönthető</li>
+        </ul>
+        <ol class="stx">
+          <li data-s="0,1,2,3" class="on"><em>01</em><h3 data-i="res1_t">Ítélet és bizonyosság</h3><p data-i="res1">Négyféle ítélet, és mellette, mennyire biztos benne az AI.</p></li>
+          <li data-s="4"><em>02</em><h3 data-i="res2_t">Ha replika, megmondja, miért</h3><p data-i="res2">Jelről jelre: melyik fotón, mit lát ezen a darabon, és milyen az eredetin.</p></li>
+          <li data-s="5"><em>03</em><h3 data-i="res3_t">Ha bizonytalan, megmondja, milyen fotó kell még</h3><p data-i="res3">A teljes eredményben pontosan leírja, mit fotózz le. Ha pótolod, egyszer ingyen újranézi az összes fotót.</p></li>
+        </ol>
+        <div class="bars" aria-hidden="true"><i data-s="0"></i><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i><i data-s="4"></i><i data-s="5"></i></div>
+      </div>
+      <div class="ph-wrap" aria-hidden="true">
+        <i class="glow g-ok on" data-s="0"></i><i class="glow g-hq" data-s="1,4"></i><i class="glow g-lq" data-s="2"></i><i class="glow g-inc" data-s="3,5"></i>
+        <div class="phone"><span class="tag" data-i="sample">Mintaeredmény</span><div class="screen">
+          <img class="on" data-s="0" src="img/uj/result-hu.webp" srcset="img/uj/result-hu.webp 600w, img/uj/result-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/replica-hu.webp" srcset="img/uj/replica-hu.webp 600w, img/uj/replica-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="replica" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/lowrep-hu.webp" srcset="img/uj/lowrep-hu.webp 600w, img/uj/lowrep-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="lowrep" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="3" src="img/uj/unsure-hu.webp" srcset="img/uj/unsure-hu.webp 600w, img/uj/unsure-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="unsure" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="4" src="img/uj/reasons-hu.webp" srcset="img/uj/reasons-hu.webp 600w, img/uj/reasons-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="reasons" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="5" src="img/uj/morephotos-hu.webp" srcset="img/uj/morephotos-hu.webp 600w, img/uj/morephotos-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 70vw" data-img="morephotos" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec disc-sec">
+  <div class="wrap">
+    <p class="disc rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span data-i="disc">Az ítélet fotók alapján készült AI-becslés, nem hivatalos hitelesítés. Az app nem igazolja egy termék eredetiségét.</span></p>
+  </div>
+</section>
+
+<!-- ============ try it first ============ -->
+<section class="sec band" aria-labelledby="band-t">
+  <div class="wrap">
+    <div class="tbox bandbox rv">
+      <p class="eyebrow" data-i="t_eye">Zárt teszt · Android</p>
+      <h2 class="h2" id="band-t" data-i="t_t">Próbáld ki elsőként.</h2>
+      <div class="ctas">
+        <a class="btn btn-lime btn-big" href="./#teszt"><span data-i="cta_tester">Legyél tesztelő</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5l14 8.5-14 8.5z"/><path d="M5 3.5l9.5 12M5 20.5L14.5 8.5"/></svg><span><small data-i="soon">Hamarosan</small><b>Google Play</b></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="VERDIKT Check – Főoldal" data-ia="logo_l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8F04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      <b>VERDIKT</b><i>CHECK</i>
+    </a>
+    <p class="tag" data-i="foot_tag">Eredeti vagy replika? Derítsük ki.</p>
+    <a class="mail" data-site="email" href="mailto:support@verdiktcheck.com">support@verdiktcheck.com</a>
+    <div class="soc">
+      <a href="https://www.tiktok.com/@verdiktcheck" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 4v3.2a8 8 0 0 1-4-1.2v6.3A5.7 5.7 0 1 1 11 9.6v3.3a2.5 2.5 0 1 0 2.4 2.5V3h3.2z"/></svg></a>
+      <a href="https://www.instagram.com/verdikt_check" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/share/1CXCY94wpp/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2z"/></svg></a>
+    </div>
+    <nav class="links" aria-label="Jogi információk" data-ia="legal">
+      <a href="gyik.html" data-i="faq_eye">GYIK</a>
+      <a href="terms.html" data-i="l_terms">Felhasználási feltételek</a>
+      <a href="privacy.html" data-i="l_privacy">Adatvédelem</a>
+      <a href="delete-account.html" data-i="l_delete">Fiók törlése</a>
+      <a href="child-safety.html" data-i="l_child">Gyermekvédelem</a>
+      <a href="verify.html" data-i="l_verify">Tanúsítvány ellenőrzése</a>
+      <a href="terms.html#impresszum" data-i="l_imp">Impresszum</a>
+    </nav>
+    <p class="copy"><span>© <span id="year">2026</span> VERDIKT Check · </span><span data-i="indep">Független szolgáltatás, egyik márkával sem áll kapcsolatban.</span></p>
+    <p class="copy" data-i="foot_disc">Az eredmény AI-becslés, nem hivatalos hitelesítés.</p>
+  </div>
+</footer>
+
+<script src="assets/uj.js"></script>
+</body>
+</html>
