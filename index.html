@@ -26,7 +26,7 @@
   go(); window.addEventListener('hashchange', go);
 })(location);
 </script>
-<link rel="preload" href="img/uj/home-hu.webp" as="image" type="image/webp">
+<link rel="preload" href="img/uj/home-hu.webp" as="image" type="image/webp" imagesrcset="img/uj/home-hu.webp 600w, img/uj/home-hu-1080.webp 1080w" imagesizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw">
 <link rel="preload" href="fonts/interdisplay-900.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/uj.css">
 <script>
@@ -39,6 +39,18 @@
   d.className += ' js';
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
   if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
+  /* big screens (4K and similar): uj.css scales the whole page up ("bigz"), but only where the browser zooms
+     screen-height units the standard way, which the page relies on */
+  try {
+    if (innerWidth >= 1800 && innerHeight >= 1125 && 'zoom' in d.style) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50vh;zoom:2;visibility:hidden;pointer-events:none';
+      d.appendChild(t);
+      var h = t.getBoundingClientRect().height;
+      d.removeChild(t);
+      if (Math.abs(h - innerHeight) < 2) d.className += ' bigz';
+    }
+  } catch (e) {}
 })(document.documentElement, navigator, location.search);
 </script>
 <script src="config.js"></script>
@@ -99,7 +111,7 @@
       <p class="fine" data-i="disc_short">Az eredmény AI-becslés, nem hivatalos hitelesítés.</p>
     </div>
     <div class="ph-wrap hero-ph" aria-hidden="true">
-      <div class="phone"><div class="screen"><img class="on" src="img/uj/home-hu.webp" data-img="home" alt="" width="600" height="1267" fetchpriority="high"></div></div>
+      <div class="phone"><div class="screen"><img class="on" src="img/uj/home-hu.webp" srcset="img/uj/home-hu.webp 600w, img/uj/home-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="home" alt="" width="600" height="1267" fetchpriority="high"></div></div>
     </div>
     <span class="hint" aria-hidden="true"><i></i><span data-i="scroll">Görgess</span></span>
   </div>

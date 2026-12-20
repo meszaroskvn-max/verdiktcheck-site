@@ -28,6 +28,18 @@
   d.className += ' js';
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
   if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
+  /* big screens (4K and similar): uj.css scales the whole page up ("bigz"), but only where the browser zooms
+     screen-height units the standard way, which the page relies on */
+  try {
+    if (innerWidth >= 1800 && innerHeight >= 1125 && 'zoom' in d.style) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50vh;zoom:2;visibility:hidden;pointer-events:none';
+      d.appendChild(t);
+      var h = t.getBoundingClientRect().height;
+      d.removeChild(t);
+      if (Math.abs(h - innerHeight) < 2) d.className += ' bigz';
+    }
+  } catch (e) {}
 })(document.documentElement, navigator, location.search);
 </script>
 <script src="config.js"></script>

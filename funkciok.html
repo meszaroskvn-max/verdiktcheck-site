@@ -28,6 +28,18 @@
   d.className += ' js';
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
   if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
+  /* big screens (4K and similar): uj.css scales the whole page up ("bigz"), but only where the browser zooms
+     screen-height units the standard way, which the page relies on */
+  try {
+    if (innerWidth >= 1800 && innerHeight >= 1125 && 'zoom' in d.style) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50vh;zoom:2;visibility:hidden;pointer-events:none';
+      d.appendChild(t);
+      var h = t.getBoundingClientRect().height;
+      d.removeChild(t);
+      if (Math.abs(h - innerHeight) < 2) d.className += ' bigz';
+    }
+  } catch (e) {}
 })(document.documentElement, navigator, location.search);
 </script>
 <script src="config.js"></script>
@@ -126,9 +138,9 @@
       <div class="ph-wrap" aria-hidden="true">
         <i class="glow"></i>
         <div class="phone"><div class="screen">
-          <img class="on" data-s="0" src="img/uj/photos-hu.webp" data-img="photos" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="1" src="img/uj/analyze-hu.webp" data-img="analyze" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="2" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img class="on" data-s="0" src="img/uj/photos-hu.webp" srcset="img/uj/photos-hu.webp 600w, img/uj/photos-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="photos" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/analyze-hu.webp" srcset="img/uj/analyze-hu.webp 600w, img/uj/analyze-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="analyze" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/result-hu.webp" srcset="img/uj/result-hu.webp 600w, img/uj/result-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>
@@ -152,9 +164,9 @@
       <div class="ph-wrap" aria-hidden="true">
         <i class="glow"></i>
         <div class="phone"><div class="screen">
-          <img class="on" data-s="0" src="img/uj/video-card-hu.webp" data-img="video-card" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="1" src="img/uj/video-frames-hu.webp" data-img="video-frames" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="2" src="img/uj/video-result-hu.webp" data-img="video-result" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img class="on" data-s="0" src="img/uj/video-card-hu.webp" srcset="img/uj/video-card-hu.webp 600w, img/uj/video-card-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="video-card" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/video-frames-hu.webp" srcset="img/uj/video-frames-hu.webp 600w, img/uj/video-frames-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="video-frames" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/video-result-hu.webp" srcset="img/uj/video-result-hu.webp 600w, img/uj/video-result-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="video-result" alt="" width="600" height="1267" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>
@@ -180,9 +192,9 @@
       <div class="ph-wrap" aria-hidden="true">
         <i class="glow"></i>
         <div class="phone"><div class="screen">
-          <img class="on" data-s="0" src="img/uj/link-hu.webp" data-img="link" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="1" src="img/uj/link-list-hu.webp" data-img="link-list" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="2" src="img/uj/link-seller-hu.webp" data-img="link-seller" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img class="on" data-s="0" src="img/uj/link-hu.webp" srcset="img/uj/link-hu.webp 600w, img/uj/link-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="link" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/link-list-hu.webp" srcset="img/uj/link-list-hu.webp 600w, img/uj/link-list-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="link-list" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/link-seller-hu.webp" srcset="img/uj/link-seller-hu.webp 600w, img/uj/link-seller-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="link-seller" alt="" width="600" height="1267" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>
@@ -212,12 +224,12 @@
       <div class="ph-wrap" aria-hidden="true">
         <i class="glow g-ok on" data-s="0"></i><i class="glow g-hq" data-s="1,4"></i><i class="glow g-lq" data-s="2"></i><i class="glow g-inc" data-s="3,5"></i>
         <div class="phone"><span class="tag" data-i="sample">Mintaeredmény</span><div class="screen">
-          <img class="on" data-s="0" src="img/uj/result-hu.webp" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="1" src="img/uj/replica-hu.webp" data-img="replica" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="2" src="img/uj/lowrep-hu.webp" data-img="lowrep" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="3" src="img/uj/unsure-hu.webp" data-img="unsure" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="4" src="img/uj/reasons-hu.webp" data-img="reasons" alt="" width="600" height="1267" loading="lazy" decoding="async">
-          <img data-s="5" src="img/uj/morephotos-hu.webp" data-img="morephotos" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img class="on" data-s="0" src="img/uj/result-hu.webp" srcset="img/uj/result-hu.webp 600w, img/uj/result-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="result" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="1" src="img/uj/replica-hu.webp" srcset="img/uj/replica-hu.webp 600w, img/uj/replica-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="replica" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="2" src="img/uj/lowrep-hu.webp" srcset="img/uj/lowrep-hu.webp 600w, img/uj/lowrep-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="lowrep" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="3" src="img/uj/unsure-hu.webp" srcset="img/uj/unsure-hu.webp 600w, img/uj/unsure-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="unsure" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="4" src="img/uj/reasons-hu.webp" srcset="img/uj/reasons-hu.webp 600w, img/uj/reasons-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="reasons" alt="" width="600" height="1267" loading="lazy" decoding="async">
+          <img data-s="5" src="img/uj/morephotos-hu.webp" srcset="img/uj/morephotos-hu.webp 600w, img/uj/morephotos-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="morephotos" alt="" width="600" height="1267" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>

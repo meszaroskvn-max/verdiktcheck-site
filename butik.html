@@ -28,6 +28,18 @@
   d.className += ' js';
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' rm'; } catch (e) {}
   if (/[?&]fx=lite/.test(q) || (!/[?&]fx=full/.test(q) && (c.saveData || (m && (m <= 2 || (k && k <= 4)))))) d.className += ' lite lite0';
+  /* big screens (4K and similar): uj.css scales the whole page up ("bigz"), but only where the browser zooms
+     screen-height units the standard way, which the page relies on */
+  try {
+    if (innerWidth >= 1800 && innerHeight >= 1125 && 'zoom' in d.style) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:50vh;zoom:2;visibility:hidden;pointer-events:none';
+      d.appendChild(t);
+      var h = t.getBoundingClientRect().height;
+      d.removeChild(t);
+      if (Math.abs(h - innerHeight) < 2) d.className += ' bigz';
+    }
+  } catch (e) {}
 })(document.documentElement, navigator, location.search);
 </script>
 <script src="config.js"></script>
@@ -99,9 +111,9 @@
     <div class="ph-wrap rv" aria-hidden="true">
       <i class="glow"></i>
       <div class="phone tilt"><div class="screen cycle">
-        <img class="on" src="img/uj/butik-hu.webp" data-img="butik" alt="" width="600" height="1267" loading="lazy" decoding="async">
-        <img src="img/uj/butik-in-hu.webp" data-img="butik-in" alt="" width="600" height="1267" loading="lazy" decoding="async">
-        <img src="img/uj/butik-styles-hu.webp" data-img="butik-styles" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        <img class="on" src="img/uj/butik-hu.webp" srcset="img/uj/butik-hu.webp 600w, img/uj/butik-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="butik" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        <img src="img/uj/butik-in-hu.webp" srcset="img/uj/butik-in-hu.webp 600w, img/uj/butik-in-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="butik-in" alt="" width="600" height="1267" loading="lazy" decoding="async">
+        <img src="img/uj/butik-styles-hu.webp" srcset="img/uj/butik-styles-hu.webp 600w, img/uj/butik-styles-hu-1080.webp 1080w" sizes="(min-width: 3240px) and (min-height: 2025px) 820px, (min-width: 2160px) and (min-height: 1350px) 640px, (min-width: 900px) 360px, 78vw" data-img="butik-styles" alt="" width="600" height="1267" loading="lazy" decoding="async">
       </div></div>
     </div>
   </div>

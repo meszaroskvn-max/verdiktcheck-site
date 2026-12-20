@@ -200,7 +200,14 @@
     $$('[data-ia]').forEach(function (el) { var v = D[el.getAttribute('data-ia')]; if (v != null) el.setAttribute('aria-label', v); });
     $$('[data-iph]').forEach(function (el) { var v = D[el.getAttribute('data-iph')]; if (v != null) el.setAttribute('placeholder', v); });
     $$('.vchips').forEach(function (el) { el.setAttribute('aria-label', D.vlist); });
-    $$('[data-img]').forEach(function (im) { var s = 'img/uj/' + im.getAttribute('data-img') + '-' + cur + '.webp'; if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
+    // phone screens in the page's language; 1080 px wide copies only where the screen needs them, never in the light mode
+    var small = doc.classList.contains('lite0');
+    $$('[data-img]').forEach(function (im) {
+      var b = 'img/uj/' + im.getAttribute('data-img') + '-' + cur, s = b + '.webp', ss = b + '.webp 600w, ' + b + '-1080.webp 1080w';
+      if (small) { if (im.hasAttribute('srcset')) im.removeAttribute('srcset'); }
+      else if (im.getAttribute('srcset') !== ss) im.setAttribute('srcset', ss);
+      if (im.getAttribute('src') !== s) im.setAttribute('src', s);
+    });
     if (window.__vkSplit) window.__vkSplit();
     document.title = D._title;
     if (md) md.setAttribute('content', D._desc);
@@ -397,13 +404,14 @@
      Items sit on an ellipse; only their transform and opacity change. Drag sideways (or use the buttons / arrow keys)
      to turn it; on a touch screen an up-and-down swipe still scrolls the page (touch-action: pan-y). Until someone
      touches it, it turns by itself, one category at a time, while it is on screen. */
+  function zoomOf() { var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 ? z : 1; }
   function Disc(root) {
     var stage = root.querySelector('.dk-stage'), top = root.querySelector('.dk-top'), its = $$('.dk-it', root);
     var info = root.querySelector('.dk-info'), nEl = root.querySelector('.dk-n'), nameEl = root.querySelector('.dk-name'), list = root.querySelector('.dk-list');
     var host = root.closest('section') || root.parentNode, dots = $$('.dk-dots i', root), cats = $$('.dk-grid > li', host), all = host.querySelector('.dk-all');
-    var N = its.length, STEP = 360 / N, th = 0, target = 0, raf = 0, last = 0, front = -1, W = 0, H = 0;
+    var N = its.length, STEP = 360 / N, th = 0, target = 0, raf = 0, last = 0, front = -1, W = 0, H = 0, Wv = 0;
     var anim = true, autoOn = true, vis = false, autoT = 0, slow = false, drag = null;
-    function size() { W = stage.clientWidth; H = stage.clientHeight; }
+    function size() { W = stage.clientWidth; H = stage.clientHeight; Wv = stage.getBoundingClientRect().width || W; }
     function place() {
       if (!W) size();
       var Rx = W * 0.41, Ry = W * 0.41 * 0.34, cx = W / 2, cy = H * 0.56, S = W * 0.21;
@@ -490,7 +498,7 @@
       }
       var dt = Math.max(1, e.timeStamp - p.t);
       p.v = 0.7 * p.v + 0.3 * ((e.clientX - p.lx) / dt); p.lx = e.clientX; p.t = e.timeStamp;
-      th = p.th + dx / (W || 300) * 150; target = th;
+      th = p.th + dx / (Wv || 300) * 150; target = th;
       if (!raf) { if (anim) { last = 0; raf = requestAnimationFrame(loop); } else place(); }
       e.preventDefault();
     });
@@ -499,7 +507,7 @@
       stage._p = null; root.classList.remove('drag');
       if (p.on) {
         drag = null; slow = false;
-        var proj = th + (anim ? p.v * 110 / (W || 300) * 150 : 0);
+        var proj = th + (anim ? p.v * 110 / (Wv || 300) * 150 : 0);
         target = Math.round(proj / STEP) * STEP;
         kick();
       } else if (e.type === 'pointerup' && p.it) { // a tap on a category brings it to the front
@@ -518,12 +526,13 @@
     function pinSetup() {
       if (!pinEl) return;
       pinEl.classList.remove('on'); pinEl.style.height = ''; pin = null; pinIdx = -1;
-      var d = document.documentElement, vh = window.innerHeight, hb = document.querySelector('.hdr');
-      var hdr = hb ? Math.max(0, hb.getBoundingClientRect().bottom) : 0, h = root.offsetHeight, room = vh - hdr;
+      // sizes on the screen; on big screens the page may be zoomed (html.bigz), so CSS lengths are those divided by z
+      var d = document.documentElement, vh = window.innerHeight, hb = document.querySelector('.hdr'), z = zoomOf();
+      var hdr = hb ? Math.max(0, hb.getBoundingClientRect().bottom) : 0, h = root.getBoundingClientRect().height, room = vh - hdr;
       if (!anim || window.innerWidth < 900 || d.classList.contains('lite0') || h + 32 > room) return;
       var run = Math.round(vh * 1.2), top = Math.round(hdr + (room - h) / 2);
-      pinEl.style.setProperty('--dk-top', top + 'px');
-      pinEl.style.height = (h + run) + 'px';
+      pinEl.style.setProperty('--dk-top', (top / z).toFixed(2) + 'px');
+      pinEl.style.height = ((h + run) / z).toFixed(2) + 'px';
       pinEl.classList.add('on');
       pin = { top: top, run: run };
       pinScroll();
